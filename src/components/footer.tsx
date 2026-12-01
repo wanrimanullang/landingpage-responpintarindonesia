@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/language-context';
 import './enterprise-footer.css';
 
 function getJakartaTime(): string {
@@ -18,6 +19,8 @@ function getJakartaTime(): string {
 }
 
 export function Footer() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   const currentYear = new Date().getFullYear();
   const [jakartaTime, setJakartaTime] = useState<string>(() => getJakartaTime());
 
@@ -78,10 +81,21 @@ export function Footer() {
           </Link>
 
           <p className="rp-footer-desc">
-            Satu dasbor untuk WhatsApp Business API, Instagram DM, Telegram, dan Live Chat —{' '}
-            <span style={{ fontStyle: 'italic', color: 'var(--rp-heading)' }}>
-              dengan tim CS yang bergerak serempak.
-            </span>
+            {isEn ? (
+              <>
+                One dashboard for WhatsApp Business API, Instagram DM, Telegram, and Live Chat —{' '}
+                <span style={{ fontStyle: 'italic', color: 'var(--rp-heading)' }}>
+                  with your customer service team moving in sync.
+                </span>
+              </>
+            ) : (
+              <>
+                Satu dasbor untuk WhatsApp Business API, Instagram DM, Telegram, dan Live Chat —{' '}
+                <span style={{ fontStyle: 'italic', color: 'var(--rp-heading)' }}>
+                  dengan tim CS yang bergerak serempak.
+                </span>
+              </>
+            )}
           </p>
 
           {/* Official Badges Row */}
@@ -91,12 +105,12 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="rp-footer-badge-link"
-              aria-label="Dapatkan ResPin di Google Play"
+              aria-label={isEn ? 'Get ResPin on Google Play' : 'Dapatkan ResPin di Google Play'}
               onClick={handlePlayStoreClick}
             >
               <img
                 src="/badges/google-play.svg"
-                alt="Dapatkan di Google Play"
+                alt={isEn ? 'Get it on Google Play' : 'Dapatkan di Google Play'}
                 className="rp-footer-badge-img"
                 width={122}
                 height={34}
@@ -110,11 +124,11 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rp-footer-badge-link"
-                aria-label="Unduh di App Store"
+                aria-label={isEn ? 'Download on the App Store' : 'Unduh di App Store'}
               >
                 <img
                   src="/badges/app-store.svg"
-                  alt="Unduh di App Store"
+                  alt={isEn ? 'Download on the App Store' : 'Unduh di App Store'}
                   className="rp-footer-badge-img"
                   width={116}
                   height={34}
@@ -126,14 +140,16 @@ export function Footer() {
                 <div className="rp-footer-badge-soon" aria-disabled="true">
                   <img
                     src="/badges/app-store.svg"
-                    alt="Unduh di App Store (Segera hadir)"
+                    alt={isEn ? 'Download on the App Store (Coming soon)' : 'Unduh di App Store (Segera hadir)'}
                     className="rp-footer-badge-img"
                     width={116}
                     height={34}
                     loading="lazy"
                   />
                 </div>
-                <span className="rp-footer-badge-soon-label">Segera hadir</span>
+                <span className="rp-footer-badge-soon-label">
+                  {isEn ? 'Coming soon' : 'Segera hadir'}
+                </span>
               </div>
             )}
 
@@ -172,7 +188,7 @@ export function Footer() {
         {/* 3 Link Columns (7 cols on desktop, 2 cols on mobile) */}
         <div className="rp-footer-links-wrap">
           <div>
-            <p className="rp-footer-col-title">Produk</p>
+            <p className="rp-footer-col-title">{isEn ? 'Product' : 'Produk'}</p>
             <ul className="rp-footer-list">
               <li>
                 <a href="/#features" className="rp-footer-link">Omnichannel Inbox</a>
@@ -197,22 +213,30 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="rp-footer-col-title">Perusahaan</p>
+            <p className="rp-footer-col-title">{isEn ? 'Company' : 'Perusahaan'}</p>
             <ul className="rp-footer-list">
               <li>
-                <Link to="/about" className="rp-footer-link">About Us</Link>
+                <Link to="/about" className="rp-footer-link">
+                  {isEn ? 'About Us' : 'Tentang Kami'}
+                </Link>
               </li>
               <li>
                 <Link to="/blog" className="rp-footer-link">Engineering Blog</Link>
               </li>
               <li>
-                <Link to="/privacy" className="rp-footer-link">Privacy Policy</Link>
+                <Link to="/privacy" className="rp-footer-link">
+                  {isEn ? 'Privacy Policy' : 'Kebijakan Privasi'}
+                </Link>
               </li>
               <li>
-                <Link to="/terms" className="rp-footer-link">Terms of Service</Link>
+                <Link to="/terms" className="rp-footer-link">
+                  {isEn ? 'Terms of Service' : 'Syarat & Ketentuan'}
+                </Link>
               </li>
               <li>
-                <Link to="/delete-account" className="rp-footer-link-dim">Hapus Akun</Link>
+                <Link to="/delete-account" className="rp-footer-link-dim">
+                  {isEn ? 'Delete Account' : 'Hapus Akun'}
+                </Link>
               </li>
             </ul>
           </div>

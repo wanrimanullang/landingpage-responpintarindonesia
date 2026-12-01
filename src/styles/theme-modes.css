@@ -153,11 +153,11 @@ body {
 /* ==========================================================================
    THEME TOGGLE BUTTON IN NAVBAR
    ========================================================================== */
-.rp-theme-toggle {
+.rp-theme-toggle,
+.rp-lang-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
   height: 38px;
   border-radius: 9999px;
   border: 1px solid var(--rp-border-strong);
@@ -172,24 +172,41 @@ body {
     transform 0.2s ease;
 }
 
-.rp-theme-toggle:hover {
+.rp-theme-toggle {
+  width: 38px;
+}
+
+.rp-lang-toggle {
+  gap: 0.35rem;
+  padding-inline: 0.72rem;
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.rp-theme-toggle:hover,
+.rp-lang-toggle:hover {
   border-color: var(--rp-jade-border);
   background-color: var(--rp-jade-soft);
   color: var(--rp-jade);
 }
 
-.rp-theme-toggle:focus-visible {
+.rp-theme-toggle:focus-visible,
+.rp-lang-toggle:focus-visible {
   outline: 2px solid var(--rp-jade);
   outline-offset: 2px;
 }
 
-:root.dark .rp-theme-toggle {
+:root.dark .rp-theme-toggle,
+:root.dark .rp-lang-toggle {
   background-color: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.85);
 }
 
-:root.dark .rp-theme-toggle:hover {
+:root.dark .rp-theme-toggle:hover,
+:root.dark .rp-lang-toggle:hover {
   background-color: rgba(62, 224, 161, 0.12);
   border-color: rgba(62, 224, 161, 0.45);
   color: #3ee0a1;

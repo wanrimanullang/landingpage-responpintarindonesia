@@ -2,11 +2,14 @@
 
 import React, { useState, useRef } from 'react';
 import { useChatbotDemoModal } from '../context/chatbot-demo-context';
+import { useLanguage } from '../context/language-context';
 import { HeroMockup3D } from './hero/HeroMockup3D';
 import './hero-architectural.css';
 
 export function HeroSection() {
   const { openModal } = useChatbotDemoModal();
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   const cardRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 3, y: -6 });
 
@@ -43,18 +46,22 @@ export function HeroSection() {
               </span>
               Live sync
             </span>
-            <span>Platform omnichannel &rarr;</span>
+            <span>{isEn ? 'Omnichannel platform' : 'Platform omnichannel'} &rarr;</span>
           </a>
 
           <h1 className="rp-hero-h1">
-            Satu inbox.
+            {isEn ? 'One inbox.' : 'Satu inbox.'}
             <br />
-            Semua <span className="rp-hero-h1-accent">percakapan.</span>
+            {isEn ? 'Every ' : 'Semua '}
+            <span className="rp-hero-h1-accent">
+              {isEn ? 'conversation.' : 'percakapan.'}
+            </span>
           </h1>
 
           <p className="rp-hero-desc">
-            WhatsApp Business, Instagram DM, Telegram, dan Live Chat dalam satu sistem terpusat.
-            Respon lebih cepat, delegasi tim CS otomatis, konversi naik.
+            {isEn
+              ? 'WhatsApp Business, Instagram DM, Telegram, and Live Chat unified in one central system. Faster replies, automated CS delegation, higher conversions.'
+              : 'WhatsApp Business, Instagram DM, Telegram, dan Live Chat dalam satu sistem terpusat. Respon lebih cepat, delegasi tim CS otomatis, konversi naik.'}
           </p>
 
           {/* 2 Tombol Pill */}
@@ -65,7 +72,7 @@ export function HeroSection() {
               rel="noopener noreferrer"
               className="rp-hero-btn-primary"
             >
-              <span>Mulai sekarang</span>
+              <span>{isEn ? 'Get started' : 'Mulai sekarang'}</span>
               <span className="rp-hero-btn-circle-dark" aria-hidden="true">&rarr;</span>
             </a>
 
@@ -79,7 +86,7 @@ export function HeroSection() {
                   <path d="M2 1.5v9l8-4.5z" />
                 </svg>
               </span>
-              <span>Coba demo</span>
+              <span>{isEn ? 'Try demo' : 'Coba demo'}</span>
             </button>
           </div>
 
@@ -89,7 +96,9 @@ export function HeroSection() {
               <dd className="rp-hero-stat-val">
                 100<span style={{ color: 'var(--rp-jade)' }}>%</span>
               </dd>
-              <dt className="rp-hero-stat-label">Kanal tersinkron</dt>
+              <dt className="rp-hero-stat-label">
+                {isEn ? 'Synced channels' : 'Kanal tersinkron'}
+              </dt>
             </div>
 
             <div className="rp-hero-stat">
@@ -97,14 +106,18 @@ export function HeroSection() {
                 <span style={{ color: 'var(--rp-muted)' }}>&lt;</span>45
                 <span style={{ color: 'var(--rp-jade)' }}>s</span>
               </dd>
-              <dt className="rp-hero-stat-label">Balasan pertama</dt>
+              <dt className="rp-hero-stat-label">
+                {isEn ? 'First response' : 'Balasan pertama'}
+              </dt>
             </div>
 
             <div className="rp-hero-stat">
               <dd className="rp-hero-stat-val">
                 99.98<span style={{ color: 'var(--rp-jade)' }}>%</span>
               </dd>
-              <dt className="rp-hero-stat-label">Uptime sistem</dt>
+              <dt className="rp-hero-stat-label">
+                {isEn ? 'System uptime' : 'Uptime sistem'}
+              </dt>
             </div>
           </dl>
         </div>

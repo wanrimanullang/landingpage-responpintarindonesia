@@ -1,5 +1,6 @@
 import React from 'react';
 import { Reveal } from '../scroll-animations';
+import { useLanguage } from '../../context/language-context';
 import '../enterprise-footer.css';
 
 function EnterpriseServerVisual() {
@@ -107,6 +108,12 @@ function EnterpriseServerVisual() {
 }
 
 export function EnterpriseCtaCard() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
+  const waHref = isEn
+    ? 'https://wa.me/6282189885080?text=Hello%20ResponPintar,%20I%20would%20like%20to%20schedule%20an%20enterprise%20consultation.'
+    : 'https://wa.me/6282189885080?text=Halo%20ResponPintar,%20saya%20ingin%20jadwalkan%20konsultasi%20paket%20enterprise.';
+
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--x', `${e.clientX - rect.left}px`);
@@ -140,24 +147,27 @@ export function EnterpriseCtaCard() {
               </div>
 
               <h3 className="rp-ent-title">
-                Skala besar,
+                {isEn ? 'Built for scale,' : 'Skala besar,'}
                 <br />
-                <span className="rp-ent-title-accent">dirancang khusus.</span>
+                <span className="rp-ent-title-accent">
+                  {isEn ? 'tailored to you.' : 'dirancang khusus.'}
+                </span>
               </h3>
 
               <p className="rp-ent-desc">
-                Multi-nomor, dedicated server, centang hijau WhatsApp, hingga alur tiket sesuai SOP
-                tim Anda — kami rakit bersama, dari nol.
+                {isEn
+                  ? 'Multi-number setups, dedicated servers, official WhatsApp green-tick verification, and custom ticket workflows aligned with your team’s SOP — built together from the ground up.'
+                  : 'Multi-nomor, dedicated server, centang hijau WhatsApp, hingga alur tiket sesuai SOP tim Anda — kami rakit bersama, dari nol.'}
               </p>
 
               <div className="rp-ent-actions">
                 <a
-                  href="https://wa.me/6282189885080?text=Halo%20ResponPintar,%20saya%20ingin%20jadwalkan%20konsultasi%20paket%20enterprise."
+                  href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rp-ent-btn-primary"
                 >
-                  <span>Jadwalkan konsultasi</span>
+                  <span>{isEn ? 'Schedule a consultation' : 'Jadwalkan konsultasi'}</span>
                   <span className="rp-ent-btn-arrow" aria-hidden="true">&rarr;</span>
                 </a>
 
@@ -167,11 +177,13 @@ export function EnterpriseCtaCard() {
                   rel="noopener noreferrer"
                   className="rp-ent-btn-secondary"
                 >
-                  Coba gratis 14 hari
+                  {isEn ? 'Start 14-day free trial' : 'Coba gratis 14 hari'}
                 </a>
               </div>
 
-              <p className="rp-ent-note">Tanpa kartu kredit · Batal kapan saja</p>
+              <p className="rp-ent-note">
+                {isEn ? 'No credit card required · Cancel anytime' : 'Tanpa kartu kredit · Batal kapan saja'}
+              </p>
             </div>
 
             {/* Kolom Kanan (5/12) */}
@@ -188,7 +200,7 @@ export function EnterpriseCtaCard() {
                 </a>
 
                 <a href="tel:+6282189885080" className="rp-ent-contact-row">
-                  <span className="rp-ent-contact-label">Telepon</span>
+                  <span className="rp-ent-contact-label">{isEn ? 'Phone' : 'Telepon'}</span>
                   <span className="rp-ent-contact-val">
                     <span>+62 821-8988-5080</span>
                     <span className="rp-ent-contact-ext" aria-hidden="true">&#8599;</span>
@@ -196,7 +208,7 @@ export function EnterpriseCtaCard() {
                 </a>
 
                 <a
-                  href="https://wa.me/6282189885080?text=Halo%20ResponPintar,%20saya%20ingin%20konsultasi%20paket%20enterprise."
+                  href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rp-ent-contact-row"

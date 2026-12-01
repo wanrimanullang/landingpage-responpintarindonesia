@@ -3,6 +3,7 @@
 import React from 'react';
 import { Reveal } from './scroll-animations';
 import { BlueprintCard } from './blueprint/BlueprintCard';
+import { useLanguage } from '../context/language-context';
 import {
   RetailBlueprintVisual,
   FinanceBlueprintVisual,
@@ -12,6 +13,9 @@ import {
 import './blueprint-bento.css';
 
 export function UseCasesSection() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
+
   return (
     <section id="use-cases" className="rp-bp-section">
       {/* Atmosfer: cahaya radial jade kiri atas + grid 88px + grain */}
@@ -28,24 +32,27 @@ export function UseCasesSection() {
             <Reveal variant="fade" duration={0.65}>
               <div className="rp-bp-eyebrow">
                 <span className="rp-bp-eyebrow-line" aria-hidden="true" />
-                <span>Blueprint Industri</span>
+                <span>{isEn ? 'Industry Blueprints' : 'Blueprint Industri'}</span>
                 <span className="rp-bp-eyebrow-count">/ 04</span>
               </div>
             </Reveal>
 
             <Reveal variant="slide-up" delay={0.08} duration={0.75}>
               <h2 className="rp-bp-title">
-                Dirancang presisi
+                {isEn ? 'Precision-engineered' : 'Dirancang presisi'}
                 <br />
-                <span className="rp-bp-italic rp-bp-jade">untuk bisnis Anda.</span>
+                <span className="rp-bp-italic rp-bp-jade">
+                  {isEn ? 'for your business.' : 'untuk bisnis Anda.'}
+                </span>
               </h2>
             </Reveal>
           </div>
 
           <Reveal variant="slide-up" delay={0.16} duration={0.75} className="rp-bp-header-desc">
             <p className="m-0">
-              Setiap industri punya ritme percakapannya sendiri. Kami sudah menggambar cetak birunya
-              — Anda tinggal menjalankannya.
+              {isEn
+                ? 'Every industry has its own conversational rhythm. We’ve drafted the blueprint — you just launch it.'
+                : 'Setiap industri punya ritme percakapannya sendiri. Kami sudah menggambar cetak birunya — Anda tinggal menjalankannya.'}
             </p>
           </Reveal>
         </header>
@@ -68,7 +75,9 @@ export function UseCasesSection() {
                       <span className="rp-bp-stat-xl">
                         +40<span className="rp-bp-jade">%</span>
                       </span>
-                      <span className="rp-bp-stat-caption">konversi checkout</span>
+                      <span className="rp-bp-stat-caption">
+                        {isEn ? 'checkout conversion' : 'konversi checkout'}
+                      </span>
                     </div>
                   </div>
 
@@ -77,33 +86,42 @@ export function UseCasesSection() {
 
                 <div style={{ marginTop: '2.25rem' }}>
                   <h3 className="rp-bp-card-title-lg">
-                    Automasi pesanan &amp;{' '}
+                    {isEn ? 'Order automation & ' : 'Automasi pesanan & '}
                     <span className="rp-bp-italic" style={{ color: 'var(--rp-text-soft)' }}>
-                      cek resi instan.
+                      {isEn ? 'instant tracking.' : 'cek resi instan.'}
                     </span>
                   </h3>
                   <p className="rp-bp-card-desc" style={{ maxWidth: '36rem' }}>
-                    Pesanan dari Instagram DM dan WhatsApp masuk ke satu inbox. Update resi dan
-                    notifikasi pembayaran terkirim otomatis — tanpa ketik manual satu per satu.
+                    {isEn
+                      ? 'Orders from Instagram DM and WhatsApp land in one unified inbox. Tracking updates and payment notifications go out automatically — zero manual typing.'
+                      : 'Pesanan dari Instagram DM dan WhatsApp masuk ke satu inbox. Update resi dan notifikasi pembayaran terkirim otomatis — tanpa ketik manual satu per satu.'}
                   </p>
                 </div>
 
                 <ul className="rp-bp-points">
                   <li>
                     <span className="rp-bp-arrow" aria-hidden="true">&#8627;</span>
-                    <span>Tanpa antrean saat flash sale &amp; tanggal kembar</span>
+                    <span>
+                      {isEn
+                        ? 'Zero bottlenecks during flash sales & mega campaigns'
+                        : 'Tanpa antrean saat flash sale & tanggal kembar'}
+                    </span>
                   </li>
                   <li>
                     <span className="rp-bp-arrow" aria-hidden="true">&#8627;</span>
-                    <span>Terhubung ke sistem pesanan &amp; katalog produk</span>
+                    <span>
+                      {isEn
+                        ? 'Connected directly to order systems & product catalogs'
+                        : 'Terhubung ke sistem pesanan & katalog produk'}
+                    </span>
                   </li>
                 </ul>
 
                 <div className="rp-bp-footer">
-                  <span>Kanal · WA · IG</span>
+                  <span>{isEn ? 'Channels · WA · IG' : 'Kanal · WA · IG'}</span>
                   <span className="rp-bp-golive">
                     <span className="rp-bp-golive-dot" aria-hidden="true" />
-                    Go-live ± 3 hari
+                    {isEn ? 'Go-live ± 3 days' : 'Go-live ± 3 hari'}
                   </span>
                 </div>
               </div>
@@ -127,33 +145,46 @@ export function UseCasesSection() {
                     60<span className="rp-bp-jade">%</span>
                   </span>
                   <span className="rp-bp-stat-caption">
-                    lebih hemat
-                    <br />
-                    biaya CS
+                    {isEn ? (
+                      <>
+                        lower CS
+                        <br />
+                        operating cost
+                      </>
+                    ) : (
+                      <>
+                        lebih hemat
+                        <br />
+                        biaya CS
+                      </>
+                    )}
                   </span>
                 </div>
 
                 <h3 className="rp-bp-card-title-md" style={{ marginTop: '2rem' }}>
-                  Kualifikasi prospek,{' '}
+                  {isEn ? 'Lead qualification, ' : 'Kualifikasi prospek, '}
                   <span className="rp-bp-italic" style={{ color: 'var(--rp-text-soft)' }}>
-                    eskalasi tepat.
+                    {isEn ? 'smart escalation.' : 'eskalasi tepat.'}
                   </span>
                 </h3>
                 <p className="rp-bp-card-desc">
-                  Saring pesan dari website dan Telegram, lalu serahkan prospek bernilai tinggi ke
-                  account manager secara adil.
+                  {isEn
+                    ? 'Screen inquiries from web chat and Telegram, then route high-value prospects fairly to account managers.'
+                    : 'Saring pesan dari website dan Telegram, lalu serahkan prospek bernilai tinggi ke account manager secara adil.'}
                 </p>
 
                 <div className="rp-bp-tags">
-                  <span className="rp-bp-tag">Respon &lt; 45 dtk</span>
-                  <span className="rp-bp-tag">Enkripsi enterprise</span>
+                  <span className="rp-bp-tag">{isEn ? 'Reply < 45s' : 'Respon < 45 dtk'}</span>
+                  <span className="rp-bp-tag">
+                    {isEn ? 'Enterprise encryption' : 'Enkripsi enterprise'}
+                  </span>
                 </div>
 
                 <div className="rp-bp-footer">
-                  <span>Kanal · Web · TG</span>
+                  <span>{isEn ? 'Channels · Web · TG' : 'Kanal · Web · TG'}</span>
                   <span className="rp-bp-golive">
                     <span className="rp-bp-golive-dot" aria-hidden="true" />
-                    Go-live ± 3 hari
+                    {isEn ? 'Go-live ± 3 days' : 'Go-live ± 3 hari'}
                   </span>
                 </div>
               </div>
@@ -167,7 +198,9 @@ export function UseCasesSection() {
                 <div className="rp-bp-code">
                   <span>BP—03</span>
                   <span className="rp-bp-code-rule" aria-hidden="true" />
-                  <span className="rp-bp-code-industry">Education &amp; Kursus</span>
+                  <span className="rp-bp-code-industry">
+                    {isEn ? 'Education & Courses' : 'Education & Kursus'}
+                  </span>
                 </div>
 
                 <EducationBlueprintVisual />
@@ -177,34 +210,47 @@ export function UseCasesSection() {
                     1.000<span className="rp-bp-jade">+</span>
                   </span>
                   <span className="rp-bp-stat-caption">
-                    pendaftar
-                    <br />
-                    serentak
+                    {isEn ? (
+                      <>
+                        concurrent
+                        <br />
+                        applicants
+                      </>
+                    ) : (
+                      <>
+                        pendaftar
+                        <br />
+                        serentak
+                      </>
+                    )}
                   </span>
                 </div>
 
                 <h3 className="rp-bp-card-title-md" style={{ marginTop: '2rem' }}>
-                  Pendaftaran &amp; konseling{' '}
+                  {isEn ? 'Admissions & advising ' : 'Pendaftaran & konseling '}
                   <span className="rp-bp-italic" style={{ color: 'var(--rp-text-soft)' }}>
-                    tanpa antre.
+                    {isEn ? 'without queues.' : 'tanpa antre.'}
                   </span>
                 </h3>
                 <p className="rp-bp-card-desc">
-                  Layani calon siswa via WhatsApp dan Live Chat. Bagikan biaya, jadwal, dan reminder
-                  seleksi secara massal.
+                  {isEn
+                    ? 'Assist prospective students over WhatsApp and Live Chat. Share tuition, schedules, and admission reminders at scale.'
+                    : 'Layani calon siswa via WhatsApp dan Live Chat. Bagikan biaya, jadwal, dan reminder seleksi secara massal.'}
                 </p>
 
                 <div className="rp-bp-tags">
                   <span className="rp-bp-tag">Multi-admin</span>
-                  <span className="rp-bp-tag">Blast resmi</span>
-                  <span className="rp-bp-tag">Anti-blokir</span>
+                  <span className="rp-bp-tag">
+                    {isEn ? 'Official broadcast' : 'Blast resmi'}
+                  </span>
+                  <span className="rp-bp-tag">{isEn ? 'Ban-safe' : 'Anti-blokir'}</span>
                 </div>
 
                 <div className="rp-bp-footer">
-                  <span>Kanal · WA · Web</span>
+                  <span>{isEn ? 'Channels · WA · Web' : 'Kanal · WA · Web'}</span>
                   <span className="rp-bp-golive">
                     <span className="rp-bp-golive-dot" aria-hidden="true" />
-                    Go-live ± 3 hari
+                    {isEn ? 'Go-live ± 3 days' : 'Go-live ± 3 hari'}
                   </span>
                 </div>
               </div>
@@ -218,7 +264,9 @@ export function UseCasesSection() {
                 <div className="rp-bp-code">
                   <span>BP—04</span>
                   <span className="rp-bp-code-rule" aria-hidden="true" />
-                  <span className="rp-bp-code-industry">Klinik &amp; Healthcare</span>
+                  <span className="rp-bp-code-industry">
+                    {isEn ? 'Clinics & Healthcare' : 'Klinik & Healthcare'}
+                  </span>
                 </div>
 
                 <HealthcareBlueprintVisual />
@@ -229,22 +277,33 @@ export function UseCasesSection() {
                       &minus;35<span className="rp-bp-jade">%</span>
                     </span>
                     <span className="rp-bp-stat-caption">
-                      pasien
-                      <br />
-                      no-show
+                      {isEn ? (
+                        <>
+                          patient
+                          <br />
+                          no-shows
+                        </>
+                      ) : (
+                        <>
+                          pasien
+                          <br />
+                          no-show
+                        </>
+                      )}
                     </span>
                   </div>
 
                   <div>
                     <h3 className="rp-bp-card-title-lg">
-                      Reservasi jadwal &amp;{' '}
+                      {isEn ? 'Appointment booking & ' : 'Reservasi jadwal & '}
                       <span className="rp-bp-italic" style={{ color: 'var(--rp-text-soft)' }}>
-                        pengingat pasien.
+                        {isEn ? 'patient reminders.' : 'pengingat pasien.'}
                       </span>
                     </h3>
                     <p className="rp-bp-card-desc">
-                      Kelola booking dokter dan kirim pengingat otomatis sebelum hari pemeriksaan —
-                      pasien tak lagi lupa atau terlambat.
+                      {isEn
+                        ? 'Manage doctor bookings and send automated reminders ahead of visits — so patients never forget or arrive late.'
+                        : 'Kelola booking dokter dan kirim pengingat otomatis sebelum hari pemeriksaan — pasien tak lagi lupa atau terlambat.'}
                     </p>
                   </div>
                 </div>
@@ -252,19 +311,27 @@ export function UseCasesSection() {
                 <ul className="rp-bp-points">
                   <li>
                     <span className="rp-bp-arrow" aria-hidden="true">&#8627;</span>
-                    <span>Antrean janji temu lebih teratur dan rapi</span>
+                    <span>
+                      {isEn
+                        ? 'Smoother, well-organized appointment queues'
+                        : 'Antrean janji temu lebih teratur dan rapi'}
+                    </span>
                   </li>
                   <li>
                     <span className="rp-bp-arrow" aria-hidden="true">&#8627;</span>
-                    <span>Jawab cepat soal jadwal praktik &amp; fasilitas</span>
+                    <span>
+                      {isEn
+                        ? 'Instant answers on doctor schedules & facilities'
+                        : 'Jawab cepat soal jadwal praktik & fasilitas'}
+                    </span>
                   </li>
                 </ul>
 
                 <div className="rp-bp-footer">
-                  <span>Kanal · WA · Web</span>
+                  <span>{isEn ? 'Channels · WA · Web' : 'Kanal · WA · Web'}</span>
                   <span className="rp-bp-golive">
                     <span className="rp-bp-golive-dot" aria-hidden="true" />
-                    Go-live ± 3 hari
+                    {isEn ? 'Go-live ± 3 days' : 'Go-live ± 3 hari'}
                   </span>
                 </div>
               </div>

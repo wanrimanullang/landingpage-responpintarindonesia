@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { CalendarRange, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/language-context';
 
 export default function DemoPage() {
     const [isLoading, setIsLoading] = useState(true);
+    const { locale } = useLanguage();
+    const isEn = locale === 'en';
 
     return (
         <main className="pt-20 pb-0 min-h-screen flex flex-col">
@@ -16,12 +19,14 @@ export default function DemoPage() {
                             className="inline-flex items-center gap-2 text-muted-foreground hover:text-[var(--brand-primary)] transition-colors"
                         >
                             <ArrowLeft className="w-4 h-4" />
-                            Back to Home
+                            {isEn ? 'Back to Home' : 'Kembali ke Beranda'}
                         </Link>
                     </div>
                     <div className="flex items-center gap-2">
                         <CalendarRange className="w-5 h-5 text-[var(--brand-primary)]" />
-                        <h1 className="text-lg font-semibold">Book a Demo</h1>
+                        <h1 className="text-lg font-semibold">
+                            {isEn ? 'Book a Demo' : 'Jadwalkan Demo'}
+                        </h1>
                     </div>
                     <div className="w-24" />
                 </div>
@@ -64,8 +69,12 @@ export default function DemoPage() {
 
                         {/* Text */}
                         <div className="text-center space-y-2">
-                            <p className="text-lg font-medium text-foreground">Preparing your booking</p>
-                            <p className="text-sm text-muted-foreground">Loading schedule&hellip;</p>
+                            <p className="text-lg font-medium text-foreground">
+                                {isEn ? 'Preparing your booking' : 'Menyiapkan jadwal booking'}
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                                {isEn ? 'Loading schedule…' : 'Memuat kalender…'}
+                            </p>
                         </div>
 
                         {/* Shimmer bar */}
