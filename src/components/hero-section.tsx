@@ -1,106 +1,117 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { useChatbotDemoModal } from '../context/chatbot-demo-context';
-import SignalBadge from './showcase/SignalBadge';
-import ScrollReveal from './showcase/ScrollReveal';
-import { OmnichannelCard3D } from './hero/OmnichannelCard3D';
+import { HeroMockup3D } from './hero/HeroMockup3D';
+import './hero-architectural.css';
 
 export function HeroSection() {
   const { openModal } = useChatbotDemoModal();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ x: 3, y: -6 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.innerWidth < 1024 || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    setTilt({ x: 3 - normY * 6, y: -6 + normX * 6 });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 3, y: -6 });
+  };
 
   return (
-    <section className="landing-hero">
-      <div className="landing-container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Heading, Subtitle, Button Trio */}
-          <div>
-            {/* Top Category Label */}
-            <ScrollReveal>
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#8A9099]">
-                  Respon Pintar / Platform Omnichannel
-                </p>
-                <SignalBadge label="LIVE SYNC" variant="positive" />
-              </div>
-            </ScrollReveal>
+    <section className="rp-hero-section">
+      {/* Latar: radial jade kanan atas, biru samar kiri bawah, grid 88px, grain */}
+      <div aria-hidden="true" className="rp-hero-atmosphere">
+        <div className="rp-hero-aurora-tr" />
+        <div className="rp-hero-aurora-bl" />
+        <div className="rp-hero-grid-bg" />
+        <div className="rp-hero-grain" />
+      </div>
 
-            {/* Headline */}
-            <ScrollReveal delay={80}>
-              <h1 className="text-display font-bold tracking-tight text-[#E9EBEF] mb-4">
-                Satu Inbox.{' '}
-                <span className="chrome-text block">Semua Percakapan.</span>
-              </h1>
-            </ScrollReveal>
+      <div className="rp-hero-container">
+        {/* KIRI: Pesan Utama */}
+        <div className="rp-hero-left">
+          <a href="#features" className="rp-hero-badge">
+            <span className="rp-hero-badge-pill">
+              <span className="rp-hero-ping-wrap" aria-hidden="true">
+                <span className="rp-hero-ping-ring" />
+                <span className="rp-hero-ping-dot" />
+              </span>
+              Live sync
+            </span>
+            <span>Platform omnichannel &rarr;</span>
+          </a>
 
-            {/* Subheadline */}
-            <ScrollReveal delay={160}>
-              <p className="text-base sm:text-lg text-[#AEB4BD] font-normal leading-relaxed max-w-xl mb-8">
-                Kelola pesan WhatsApp Business, Instagram DM, Telegram, dan Live Chat dalam
-                satu sistem terpusat. Respon pelanggan lebih cepat, delegasi tim CS otomatis,
-                dan tingkatkan konversi penjualan bisnis Anda.
-              </p>
-            </ScrollReveal>
+          <h1 className="rp-hero-h1">
+            Satu inbox.
+            <br />
+            Semua <span className="rp-hero-h1-accent">percakapan.</span>
+          </h1>
 
-            {/* Action Buttons Trio — exactly matching the token specification */}
-            <ScrollReveal delay={240}>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                {/* Button 1: Primary (terang + teks gelap) */}
-                <a
-                  href="https://crm.responpintar.com/auth/login"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="landing-btn-primary"
-                >
-                  Mulai Sekarang
-                </a>
+          <p className="rp-hero-desc">
+            WhatsApp Business, Instagram DM, Telegram, dan Live Chat dalam satu sistem terpusat.
+            Respon lebih cepat, delegasi tim CS otomatis, konversi naik.
+          </p>
 
-                {/* Button 2: Secondary (transparan + border) */}
-                <button
-                  onClick={openModal}
-                  className="landing-btn-secondary"
-                >
-                  Coba Demo
-                </button>
+          {/* 2 Tombol Pill */}
+          <div className="rp-hero-actions">
+            <a
+              href="https://crm.responpintar.com/auth/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rp-hero-btn-primary"
+            >
+              <span>Mulai sekarang</span>
+              <span className="rp-hero-btn-circle-dark" aria-hidden="true">&rarr;</span>
+            </a>
 
-                {/* Button 3: Tertiary (teks dengan underline) */}
-                <a
-                  href="#features"
-                  className="landing-btn-tertiary"
-                >
-                  Pelajari fitur
-                </a>
-              </div>
-            </ScrollReveal>
-
-            {/* Stats Telemetry Readout (e: gap 32px, angka besar, label kecil mt-4px) */}
-            <ScrollReveal delay={320}>
-              <div className="landing-stats-grid mt-8">
-                <div>
-                  <div className="landing-stat-value">100%</div>
-                  <div className="landing-stat-label">Channels Synced</div>
-                  <div className="landing-stat-sub">real-time webhook</div>
-                </div>
-                <div>
-                  <div className="landing-stat-value !text-[#8FE3B0]">&lt; 45s</div>
-                  <div className="landing-stat-label">Avg First Reply</div>
-                  <div className="landing-stat-sub">multi-agent speed</div>
-                </div>
-                <div>
-                  <div className="landing-stat-value">99.98%</div>
-                  <div className="landing-stat-label">System Uptime</div>
-                  <div className="landing-stat-sub">SLA production</div>
-                </div>
-              </div>
-            </ScrollReveal>
+            <button
+              type="button"
+              onClick={openModal}
+              className="rp-hero-btn-secondary"
+            >
+              <span className="rp-hero-btn-circle-outline" aria-hidden="true">
+                <svg viewBox="0 0 12 12" style={{ width: '12px', height: '12px', marginLeft: '2px' }} fill="currentColor">
+                  <path d="M2 1.5v9l8-4.5z" />
+                </svg>
+              </span>
+              <span>Coba demo</span>
+            </button>
           </div>
 
-          {/* Right Column: Omnichannel Live Simulation Mockup (Card Token c with 3D Tilt) */}
-          <div className="w-full">
-            <ScrollReveal delay={120}>
-              <OmnichannelCard3D />
-            </ScrollReveal>
-          </div>
+          {/* Statistik 3 Kolom */}
+          <dl className="rp-hero-stats">
+            <div className="rp-hero-stat">
+              <dd className="rp-hero-stat-val">
+                100<span style={{ color: '#3ee0a1' }}>%</span>
+              </dd>
+              <dt className="rp-hero-stat-label">Kanal tersinkron</dt>
+            </div>
+
+            <div className="rp-hero-stat">
+              <dd className="rp-hero-stat-val">
+                <span style={{ color: 'rgba(255,255,255,0.4)' }}>&lt;</span>45
+                <span style={{ color: '#3ee0a1' }}>s</span>
+              </dd>
+              <dt className="rp-hero-stat-label">Balasan pertama</dt>
+            </div>
+
+            <div className="rp-hero-stat">
+              <dd className="rp-hero-stat-val">
+                99.98<span style={{ color: '#3ee0a1' }}>%</span>
+              </dd>
+              <dt className="rp-hero-stat-label">Uptime sistem</dt>
+            </div>
+          </dl>
+        </div>
+
+        {/* KANAN: Mockup Produk 3D Interaktif */}
+        <div className="rp-hero-right">
+          <HeroMockup3D />
         </div>
       </div>
     </section>

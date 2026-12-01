@@ -1,21 +1,31 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
-  Youtube,
-} from 'lucide-react';
-import { EnvelopeIcon, MapPinIcon, PhoneIcon } from '@heroicons/react/24/outline';
-import Logo from '../imports/Logo';
-import ChromeRule from './showcase/ChromeRule';
-import SignalBadge from './showcase/SignalBadge';
+import './enterprise-footer.css';
+
+function getJakartaTime(): string {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return '--:--';
+  }
+}
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const [jakartaTime, setJakartaTime] = useState<string>(() => getJakartaTime());
+
+  useEffect(() => {
+    const update = () => setJakartaTime(getJakartaTime());
+    const id = window.setInterval(update, 30000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const playStoreUrl =
     import.meta.env.NEXT_PUBLIC_PLAYSTORE_URL ||
@@ -35,274 +45,225 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#0B0C0E] text-[#E9EBEF] border-t border-[rgba(255,255,255,0.12)] overflow-hidden">
-      {/* Top Telemetry & Status Bar */}
-      <div className="border-b border-[rgba(255,255,255,0.12)] bg-[#111214]/60">
-        <div className="landing-container py-3 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] text-[#636B76] uppercase tracking-[0.14em]">
-          <div className="flex items-center gap-3">
-            <SignalBadge label="ALL SYSTEMS OPERATIONAL" variant="positive" className="!px-2.5 !py-1 !rounded-[6px]" />
-            <span className="hidden sm:inline">· P95 LATENCY &lt; 380MS</span>
-            <span className="hidden md:inline">· ISO 27001 COMPLIANT</span>
+    <footer className="rp-footer">
+      {/* 1. Status Bar */}
+      <div className="rp-footer-status">
+        <div className="rp-footer-container rp-footer-status-inner">
+          <div className="rp-footer-status-op">
+            <span className="rp-pulse-dot" aria-hidden="true" />
+            <span>All Systems Operational</span>
           </div>
-          <div className="text-[#8A9099]">
-            <span>RESPON PINTAR ORCHESTRATION LAYER v2.4</span>
-          </div>
+          <span>Orchestration Layer v2.4</span>
+          <span>Jakarta · {jakartaTime} WIB</span>
         </div>
       </div>
 
-      {/* Main Footer Content */}
-      <div className="landing-container pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
-          {/* Brand Info (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-3 no-underline">
-              <div className="w-8 h-8 rounded-[6px] border border-[rgba(255,255,255,0.12)] bg-[#111214] p-1 flex items-center justify-center">
-                <Logo />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-[#E9EBEF]">
-                Respon Pintar
-              </span>
-            </Link>
-            <p className="text-sm text-[#AEB4BD] leading-relaxed max-w-sm font-normal">
-              Solusi platform omnichannel terdepan untuk integrasi WhatsApp Business API,
-              Instagram DM, Telegram, dan Live Chat dalam satu dashboard terpusat dengan multi-CS inbox.
-            </p>
-
-            {/* Social Media Links */}
-            <div className="flex items-center gap-2 pt-1">
-              {[
-                { icon: Linkedin, href: 'https://www.linkedin.com/company/109874968/', label: 'LinkedIn' },
-                { icon: Twitter, href: '#', label: 'Twitter' },
-                { icon: Instagram, href: '#', label: 'Instagram' },
-                { icon: Facebook, href: '#', label: 'Facebook' },
-                { icon: Youtube, href: '#', label: 'YouTube' },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  aria-label={s.label}
-                  className="w-8 h-8 rounded-[6px] border border-[rgba(255,255,255,0.12)] bg-white/[0.02] text-[#AEB4BD] hover:text-[#8FE3B0] hover:border-[#8FE3B0]/40 flex items-center justify-center transition-colors"
-                >
-                  <s.icon className="w-4 h-4" />
-                </a>
-              ))}
+      {/* 2. Main 12-Col Grid */}
+      <div className="rp-footer-container rp-footer-main">
+        {/* Brand (5 cols) */}
+        <div className="rp-footer-brand">
+          <Link to="/" className="rp-footer-brand-head">
+            <div className="rp-footer-logo-box">
+              <svg viewBox="0 0 32 32" style={{ width: '24px', height: '24px' }} fill="none" aria-hidden="true">
+                <path
+                  d="M6 5h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"
+                  stroke="#3ee0a1"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+                <path d="M17.5 9 12 16h4l-1.5 5 5.5-7h-4l1.5-5Z" fill="#3ee0a1" />
+              </svg>
             </div>
+            <span className="rp-footer-brand-name">Respon Pintar</span>
+          </Link>
 
-            {/* Download App & Partner Badges (24px spacing from social icons) */}
-            <div className="!mt-6">
-              <p className="label-mono text-[#AEB4BD] text-[12px] uppercase tracking-[0.14em] mb-3">
-                Unduh aplikasi
-              </p>
-              <div className="flex flex-col lg:flex-row lg:flex-wrap items-start gap-4 lg:gap-3">
-                {/* Store badges (Google Play + App Store) */}
-                <div className="flex flex-wrap items-start gap-3">
-                  {/* Google Play */}
-                  <div className="footer-badge-item">
-                    <a
-                      href={playStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="footer-badge-link"
-                      aria-label="Dapatkan ResPin di Google Play"
-                      onClick={handlePlayStoreClick}
-                    >
-                      <img
-                        src="/badges/google-play.svg"
-                        alt="Dapatkan di Google Play"
-                        className="footer-badge-img"
-                        width={138}
-                        height={40}
-                      />
-                    </a>
-                  </div>
+          <p className="rp-footer-desc">
+            Satu dasbor untuk WhatsApp Business API, Instagram DM, Telegram, dan Live Chat —{' '}
+            <span style={{ fontStyle: 'italic', color: 'rgba(255,255,255,0.88)' }}>
+              dengan tim CS yang bergerak serempak.
+            </span>
+          </p>
 
-                  {/* App Store */}
-                  <div className="footer-badge-item">
-                    {appStoreUrl ? (
-                      <a
-                        href={appStoreUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="footer-badge-link"
-                        aria-label="Unduh di App Store"
-                      >
-                        <img
-                          src="/badges/app-store.svg"
-                          alt="Unduh di App Store"
-                          className="footer-badge-img"
-                          width={138}
-                          height={40}
-                        />
-                      </a>
-                    ) : (
-                      <div className="flex flex-col items-start">
-                        <div className="footer-badge-link footer-badge-disabled">
-                          <img
-                            src="/badges/app-store.svg"
-                            alt="Unduh di App Store"
-                            className="footer-badge-img"
-                            width={138}
-                            height={40}
-                          />
-                        </div>
-                        <span className="footer-badge-subtext">Segera hadir</span>
-                      </div>
-                    )}
-                  </div>
+          {/* Official Badges Row */}
+          <div className="rp-footer-badges">
+            <a
+              href={playStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rp-footer-badge-link"
+              aria-label="Dapatkan ResPin di Google Play"
+              onClick={handlePlayStoreClick}
+            >
+              <img
+                src="/badges/google-play.svg"
+                alt="Dapatkan di Google Play"
+                className="rp-footer-badge-img"
+                width={122}
+                height={34}
+                loading="lazy"
+              />
+            </a>
+
+            {appStoreUrl ? (
+              <a
+                href={appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rp-footer-badge-link"
+                aria-label="Unduh di App Store"
+              >
+                <img
+                  src="/badges/app-store.svg"
+                  alt="Unduh di App Store"
+                  className="rp-footer-badge-img"
+                  width={116}
+                  height={34}
+                  loading="lazy"
+                />
+              </a>
+            ) : (
+              <div className="rp-footer-badge-soon-wrap">
+                <div className="rp-footer-badge-soon" aria-disabled="true">
+                  <img
+                    src="/badges/app-store.svg"
+                    alt="Unduh di App Store (Segera hadir)"
+                    className="rp-footer-badge-img"
+                    width={116}
+                    height={34}
+                    loading="lazy"
+                  />
                 </div>
-
-                {/* Meta Tech Provider badge */}
-                <div className="footer-badge-item">
-                  {metaPartnerUrl ? (
-                    <a
-                      href={metaPartnerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="footer-badge-link"
-                      aria-label="Meta Tech Provider"
-                    >
-                      <img
-                        src="/badges/meta-tech-provider.svg"
-                        alt="Meta Tech Provider"
-                        className="footer-badge-img"
-                        width={138}
-                        height={40}
-                      />
-                    </a>
-                  ) : (
-                    <div className="footer-badge-link cursor-default">
-                      <img
-                        src="/badges/meta-tech-provider.svg"
-                        alt="Meta Tech Provider"
-                        className="footer-badge-img"
-                        width={138}
-                        height={40}
-                      />
-                    </div>
-                  )}
-                </div>
+                <span className="rp-footer-badge-soon-label">Segera hadir</span>
               </div>
-            </div>
+            )}
+
+            {metaPartnerUrl ? (
+              <a
+                href={metaPartnerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rp-footer-badge-link"
+                aria-label="Meta Tech Provider"
+              >
+                <img
+                  src="/badges/meta-tech-provider.svg"
+                  alt="Meta Tech Provider"
+                  className="rp-footer-badge-img"
+                  width={122}
+                  height={34}
+                  loading="lazy"
+                />
+              </a>
+            ) : (
+              <div className="rp-footer-badge-link" style={{ cursor: 'default' }}>
+                <img
+                  src="/badges/meta-tech-provider.svg"
+                  alt="Meta Tech Provider"
+                  className="rp-footer-badge-img"
+                  width={122}
+                  height={34}
+                  loading="lazy"
+                />
+              </div>
+            )}
           </div>
+        </div>
 
-          {/* Product Links */}
+        {/* 3 Link Columns (7 cols on desktop, 2 cols on mobile) */}
+        <div className="rp-footer-links-wrap">
           <div>
-            <p className="label-mono text-[#E9EBEF] mb-5 tracking-[0.14em]">
-              Product
-            </p>
-            <ul className="space-y-3 font-mono text-[12px] text-[#AEB4BD]">
+            <p className="rp-footer-col-title">Produk</p>
+            <ul className="rp-footer-list">
               <li>
-                <a href="/#features" className="hover:text-[#8FE3B0] transition-colors">
-                  Omnichannel Inbox
-                </a>
+                <a href="/#features" className="rp-footer-link">Omnichannel Inbox</a>
               </li>
               <li>
-                <a href="/#use-cases" className="hover:text-[#8FE3B0] transition-colors">
-                  Industry Blueprints
-                </a>
+                <a href="/#use-cases" className="rp-footer-link">Industry Blueprints</a>
               </li>
               <li>
-                <a href="/#pricing" className="hover:text-[#8FE3B0] transition-colors">
-                  Pricing Plans
-                </a>
+                <a href="/#pricing" className="rp-footer-link">Pricing Plans</a>
               </li>
               <li>
-                <a href="https://api.responpintar.com" target="_blank" rel="noreferrer" className="hover:text-[#8FE3B0] transition-colors">
+                <a
+                  href="https://api.responpintar.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rp-footer-link"
+                >
                   API &amp; Webhook Docs
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Company Links */}
           <div>
-            <p className="label-mono text-[#E9EBEF] mb-5 tracking-[0.14em]">
-              <><br /></>
-            </p>
-            <ul className="space-y-3 font-mono text-[12px] text-[#AEB4BD]">
+            <p className="rp-footer-col-title">Perusahaan</p>
+            <ul className="rp-footer-list">
               <li>
-                <Link to="/about" className="hover:text-[#8FE3B0] transition-colors">
-                  About Us
-                </Link>
+                <Link to="/about" className="rp-footer-link">About Us</Link>
               </li>
               <li>
-                <Link to="/blog" className="hover:text-[#8FE3B0] transition-colors">
-                  Engineering Blog
-                </Link>
+                <Link to="/blog" className="rp-footer-link">Engineering Blog</Link>
               </li>
               <li>
-                <Link to="/privacy" className="hover:text-[#8FE3B0] transition-colors">
-                  Privacy Policy
-                </Link>
+                <Link to="/privacy" className="rp-footer-link">Privacy Policy</Link>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-[#8FE3B0] transition-colors">
-                  Terms of Service
-                </Link>
+                <Link to="/terms" className="rp-footer-link">Terms of Service</Link>
               </li>
               <li>
-                <Link to="/delete-account" className="hover:text-[#8FE3B0] transition-colors">
-                  Hapus Akun
-                </Link>
+                <Link to="/delete-account" className="rp-footer-link-dim">Hapus Akun</Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <p className="label-mono text-[#E9EBEF] mb-5 tracking-[0.14em]">
-              Direct Dispatch
-            </p>
-            <ul className="space-y-3.5 font-mono text-[12px] text-[#AEB4BD]">
-              <li className="flex items-center gap-2">
-                <EnvelopeIcon className="w-4 h-4 text-[#8FE3B0] shrink-0" />
-                <span className="truncate">support@responpintar.com</span>
+            <p className="rp-footer-col-title">Direct Dispatch</p>
+            <ul className="rp-footer-list">
+              <li>
+                <a href="mailto:support@responpintar.com" className="rp-footer-link">
+                  support@responpintar.com
+                </a>
               </li>
-              <li className="flex items-center gap-2">
-                <PhoneIcon className="w-4 h-4 text-[#8FE3B0] shrink-0" />
-                <span>+62 821-8988-5080</span>
+              <li>
+                <a href="tel:+6282189885080" className="rp-footer-link">
+                  +62 821-8988-5080
+                </a>
               </li>
-              <li className="flex items-start gap-2 text-[11px] leading-relaxed">
-                <MapPinIcon className="w-4 h-4 text-[#8FE3B0] shrink-0 mt-[2px]" />
-                <span>Plaza Aminta 5th Fl/504, South Jakarta 12310</span>
+              <li className="rp-footer-address">
+                Plaza Aminta 5th Fl/504, South Jakarta 12310
               </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <ChromeRule className="opacity-40" />
+      {/* 3. Bottom Bar */}
+      <div className="rp-footer-bottom">
+        <div className="rp-footer-container rp-footer-bottom-inner">
+          <p className="m-0">&copy; {currentYear} Respon Pintar Indonesia</p>
+          <div className="rp-footer-socials">
+            <a
+              href="https://www.linkedin.com/company/109874968/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rp-footer-social-link"
+            >
+              LinkedIn
+            </a>
+            <a href="#" className="rp-footer-social-link">X</a>
+            <a href="#" className="rp-footer-social-link">Instagram</a>
+            <a href="#" className="rp-footer-social-link">Facebook</a>
+            <a href="#" className="rp-footer-social-link">YouTube</a>
+          </div>
+        </div>
+      </div>
 
-      {/* Big Watermark Outline Brand Text */}
-      <div className="py-2 overflow-hidden text-center select-none pointer-events-none">
-        <span
-          className="block font-bold leading-none tracking-tight"
-          style={{
-            fontSize: 'clamp(3rem, 14vw, 12rem)',
-            color: 'transparent',
-            WebkitTextStroke: '1px rgba(244, 245, 247, 0.04)',
-          }}
-        >
-          ResponPintar
+      {/* 4. Giant Outline Wordmark */}
+      <div className="rp-footer-wordmark-wrap" aria-hidden="true">
+        <span className="rp-footer-wordmark">
+          Respon <span className="rp-footer-wordmark-accent">Pintar</span>
         </span>
-      </div>
-
-      {/* Bottom Copyright Bar */}
-      <div className="border-t border-[rgba(255,255,255,0.12)] py-6 bg-[#0B0C0E]">
-        <div className="landing-container flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-[#636B76]">
-          <p>© {currentYear} Respon Pintar Indonesia. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link to="/privacy" className="hover:text-[#AEB4BD] transition-colors">
-              Privacy
-            </Link>
-            <Link to="/terms" className="hover:text-[#AEB4BD] transition-colors">
-              Terms
-            </Link>
-            <Link to="/delete-account" className="hover:text-[#AEB4BD] transition-colors">
-              Hapus Akun
-            </Link>
-          </div>
-        </div>
       </div>
     </footer>
   );

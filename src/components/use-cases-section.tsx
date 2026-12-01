@@ -1,149 +1,275 @@
 'use client';
 
 import React from 'react';
+import { Reveal } from './scroll-animations';
+import { BlueprintCard } from './blueprint/BlueprintCard';
 import {
-  BriefcaseIcon,
-  ShoppingBagIcon,
-  AcademicCapIcon,
-  HeartIcon,
-} from '@heroicons/react/24/outline';
-import ScrollReveal from './showcase/ScrollReveal';
-
-const useCases = [
-  {
-    icon: ShoppingBagIcon,
-    number: '01',
-    industry: 'RETAIL & E-COMMERCE',
-    title: 'Automasi Pesanan & Cek Resi Cepat',
-    description:
-      'Terima pesanan dari Instagram DM dan WhatsApp dalam 1 inbox. Kirim update resi ekspedisi dan notifikasi pembayaran otomatis tanpa ketik manual satu per satu.',
-    benefits: [
-      'Peningkatan konversi checkout hingga +40%',
-      'Eliminasi antrean chat saat flash sale & promo tanggal kembar',
-      'Integrasi langsung ke sistem pesanan dan katalog produk',
-    ],
-  },
-  {
-    icon: BriefcaseIcon,
-    number: '02',
-    industry: 'FINANCE & CORPORATE',
-    title: 'Kualifikasi Prospek & Eskalasi Tiket',
-    description:
-      'Saring pesan masuk dari website dan Telegram, lalu delegasikan prospek bernilai tinggi langsung ke account manager dengan pembagian tugas yang adil.',
-    benefits: [
-      'Hemat hingga 60% biaya operasional customer service',
-      'Waktu respon pertama kurang dari 45 detik',
-      'Keamanan data pelanggan dengan enkripsi standar enterprise',
-    ],
-  },
-  {
-    icon: AcademicCapIcon,
-    number: '03',
-    industry: 'EDUCATION & KURSUS',
-    title: 'Informasi Pendaftaran & Konseling',
-    description:
-      'Layanan calon siswa baru via WhatsApp dan Live Chat website. Bagikan informasi biaya studi, jadwal pendaftaran, dan reminder seleksi secara massal.',
-    benefits: [
-      'Layani ribuan pendaftar bersamaan tanpa kendala nomor diblokir',
-      'Multi-admin CS dapat menjawab dari perangkat berbeda',
-      'Follow-up otomatis calon pendaftar via WhatsApp blast resmi',
-    ],
-  },
-  {
-    icon: HeartIcon,
-    number: '04',
-    industry: 'KLINIK & HEALTHCARE',
-    title: 'Reservasi Jadwal & Pengingat Pasien',
-    description:
-      'Kelola booking jadwal dokter dan kirim pengingat konsultasi otomatis sebelum hari pemeriksaan untuk mencegah pasien lupa atau terlambat datang.',
-    benefits: [
-      'Turunkan angka no-show pasien hingga 35%',
-      'Manajemen antrean janji temu lebih teratur dan rapi',
-      'Respon cepat pertanyaan jadwal praktek dan fasilitas klinik',
-    ],
-  },
-];
+  RetailBlueprintVisual,
+  FinanceBlueprintVisual,
+  EducationBlueprintVisual,
+  HealthcareBlueprintVisual,
+} from './blueprint/BlueprintIllustrations';
+import './blueprint-bento.css';
 
 export function UseCasesSection() {
   return (
-    <section id="use-cases" className="landing-section">
-      <div className="landing-container">
-        {/* Section Header (g: label margin-bottom 16px from title) */}
-        <div className="landing-section-header">
-          <ScrollReveal>
-            <div className="landing-section-label">
-              <span>02 · INDUSTRY BLUEPRINTS</span>
-            </div>
-          </ScrollReveal>
+    <section id="use-cases" className="rp-bp-section">
+      {/* Atmosfer: cahaya radial jade kiri atas + grid 88px + grain */}
+      <div aria-hidden="true" className="rp-bp-atmosphere">
+        <div className="rp-bp-aurora-tl" />
+        <div className="rp-bp-grid-bg" />
+        <div className="rp-bp-grain" />
+      </div>
 
-          <ScrollReveal delay={80}>
-            <h2 className="text-display font-bold tracking-tight text-[#E9EBEF] landing-section-title">
-              Solusi Tepat untuk{' '}
-              <span className="chrome-text block">Berbagai Industri.</span>
-            </h2>
-          </ScrollReveal>
+      <div className="rp-bp-container">
+        {/* Header Section */}
+        <header className="rp-bp-header">
+          <div className="rp-bp-header-left">
+            <Reveal variant="fade" duration={0.65}>
+              <div className="rp-bp-eyebrow">
+                <span className="rp-bp-eyebrow-line" aria-hidden="true" />
+                <span>Blueprint Industri</span>
+                <span className="rp-bp-eyebrow-count">/ 04</span>
+              </div>
+            </Reveal>
 
-          <ScrollReveal delay={160}>
-            <p className="text-base sm:text-lg text-[#AEB4BD] font-normal leading-relaxed max-w-2xl">
-              Dari UMKM berkembang hingga korporasi besar, Respon Pintar membantu tim CS Anda
-              melayani pelanggan lebih cepat, teratur, dan profesional.
+            <Reveal variant="slide-up" delay={0.08} duration={0.75}>
+              <h2 className="rp-bp-title">
+                Dirancang presisi
+                <br />
+                <span className="rp-bp-italic rp-bp-jade">untuk bisnis Anda.</span>
+              </h2>
+            </Reveal>
+          </div>
+
+          <Reveal variant="slide-up" delay={0.16} duration={0.75} className="rp-bp-header-desc">
+            <p className="m-0">
+              Setiap industri punya ritme percakapannya sendiri. Kami sudah menggambar cetak birunya
+              — Anda tinggal menjalankannya.
             </p>
-          </ScrollReveal>
-        </div>
+          </Reveal>
+        </header>
 
-        {/* Use Cases Grid with Cards (Token c: padding 24px, border 1px, radius 12px, gap antar baris 16px) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {useCases.map((useCase, index) => {
-            const Icon = useCase.icon;
-            return (
-              <ScrollReveal key={useCase.number} delay={index * 90}>
-                <div className="landing-card justify-between h-full">
+        {/* Bento Asimetris Papan Catur: 7+5, 5+7 */}
+        <div className="rp-bp-grid">
+          {/* BP-01: Retail & E-Commerce (col-span-7) */}
+          <Reveal variant="slide-up" duration={0.75} className="rp-bp-span-7">
+            <BlueprintCard>
+              <div className="rp-bp-inner">
+                <div className="rp-bp-retail-top">
                   <div>
-                    {/* Header kartu dipisah garis tipis (border-bottom) dengan padding-bottom 16px */}
-                    <div className="landing-card-header mb-4">
-                      <span className="text-[#636B76] font-mono text-xs">{useCase.number} // BLUEPRINT</span>
-                      <span className="landing-badge text-[#AEB4BD] bg-white/[0.02]">
-                        {useCase.industry}
+                    <div className="rp-bp-code">
+                      <span>BP—01</span>
+                      <span className="rp-bp-code-rule" aria-hidden="true" />
+                      <span className="rp-bp-code-industry">Retail &amp; E-Commerce</span>
+                    </div>
+
+                    <div className="rp-bp-stat-row" style={{ marginTop: '2.25rem' }}>
+                      <span className="rp-bp-stat-xl">
+                        +40<span className="rp-bp-jade">%</span>
                       </span>
-                    </div>
-
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="w-10 h-10 rounded-[6px] border border-[rgba(255,255,255,0.12)] bg-[#1a1c1f] flex items-center justify-center text-[#8FE3B0] shrink-0">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-[#E9EBEF] mb-2">
-                          {useCase.title}
-                        </h3>
-                        <p className="text-sm text-[#AEB4BD] leading-relaxed font-normal">
-                          {useCase.description}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Divider line separating description from benefits */}
-                    <div className="border-b border-[rgba(255,255,255,0.08)] my-4" />
-
-                    {/* Benefits List */}
-                    <div className="space-y-3 font-mono text-xs">
-                      {useCase.benefits.map((benefit, idx) => (
-                        <div key={idx} className="flex items-center gap-2.5 text-[#AEB4BD]">
-                          <span className="text-[#8FE3B0] font-bold select-none">▸</span>
-                          <span>{benefit}</span>
-                        </div>
-                      ))}
+                      <span className="rp-bp-stat-caption">konversi checkout</span>
                     </div>
                   </div>
 
-                  {/* Card Footer */}
-                  <div className="pt-4 mt-6 border-t border-[rgba(255,255,255,0.08)] flex items-center justify-between text-xs font-mono text-[#636B76]">
-                    <span>IMPLEMENTASI CEPAT</span>
-                    <span className="text-[#8FE3B0]">OMNICHANNEL CS</span>
+                  <RetailBlueprintVisual />
+                </div>
+
+                <div style={{ marginTop: '2.25rem' }}>
+                  <h3 className="rp-bp-card-title-lg">
+                    Automasi pesanan &amp;{' '}
+                    <span className="rp-bp-italic" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                      cek resi instan.
+                    </span>
+                  </h3>
+                  <p className="rp-bp-card-desc" style={{ maxWidth: '36rem' }}>
+                    Pesanan dari Instagram DM dan WhatsApp masuk ke satu inbox. Update resi dan
+                    notifikasi pembayaran terkirim otomatis — tanpa ketik manual satu per satu.
+                  </p>
+                </div>
+
+                <ul className="rp-bp-points">
+                  <li>
+                    <span className="rp-bp-arrow" aria-hidden="true">&#8627;</span>
+                    <span>Tanpa antrean saat flash sale &amp; tanggal kembar</span>
+                  </li>
+                  <li>
+                    <span className="rp-bp-arrow" aria-hidden="true">&#8627;</span>
+                    <span>Terhubung ke sistem pesanan &amp; katalog produk</span>
+                  </li>
+                </ul>
+
+                <div className="rp-bp-footer">
+                  <span>Kanal · WA · IG</span>
+                  <span className="rp-bp-golive">
+                    <span className="rp-bp-golive-dot" aria-hidden="true" />
+                    Go-live ± 3 hari
+                  </span>
+                </div>
+              </div>
+            </BlueprintCard>
+          </Reveal>
+
+          {/* BP-02: Finance & Corporate (col-span-5) */}
+          <Reveal variant="slide-up" delay={0.08} duration={0.75} className="rp-bp-span-5">
+            <BlueprintCard>
+              <div className="rp-bp-inner">
+                <div className="rp-bp-code">
+                  <span>BP—02</span>
+                  <span className="rp-bp-code-rule" aria-hidden="true" />
+                  <span className="rp-bp-code-industry">Finance &amp; Corporate</span>
+                </div>
+
+                <FinanceBlueprintVisual />
+
+                <div className="rp-bp-stat-row">
+                  <span className="rp-bp-stat-lg">
+                    60<span className="rp-bp-jade">%</span>
+                  </span>
+                  <span className="rp-bp-stat-caption">
+                    lebih hemat
+                    <br />
+                    biaya CS
+                  </span>
+                </div>
+
+                <h3 className="rp-bp-card-title-md" style={{ marginTop: '2rem' }}>
+                  Kualifikasi prospek,{' '}
+                  <span className="rp-bp-italic" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                    eskalasi tepat.
+                  </span>
+                </h3>
+                <p className="rp-bp-card-desc">
+                  Saring pesan dari website dan Telegram, lalu serahkan prospek bernilai tinggi ke
+                  account manager secara adil.
+                </p>
+
+                <div className="rp-bp-tags">
+                  <span className="rp-bp-tag">Respon &lt; 45 dtk</span>
+                  <span className="rp-bp-tag">Enkripsi enterprise</span>
+                </div>
+
+                <div className="rp-bp-footer">
+                  <span>Kanal · Web · TG</span>
+                  <span className="rp-bp-golive">
+                    <span className="rp-bp-golive-dot" aria-hidden="true" />
+                    Go-live ± 3 hari
+                  </span>
+                </div>
+              </div>
+            </BlueprintCard>
+          </Reveal>
+
+          {/* BP-03: Education & Kursus (col-span-5) */}
+          <Reveal variant="slide-up" delay={0.04} duration={0.75} className="rp-bp-span-5">
+            <BlueprintCard>
+              <div className="rp-bp-inner">
+                <div className="rp-bp-code">
+                  <span>BP—03</span>
+                  <span className="rp-bp-code-rule" aria-hidden="true" />
+                  <span className="rp-bp-code-industry">Education &amp; Kursus</span>
+                </div>
+
+                <EducationBlueprintVisual />
+
+                <div className="rp-bp-stat-row">
+                  <span className="rp-bp-stat-lg">
+                    1.000<span className="rp-bp-jade">+</span>
+                  </span>
+                  <span className="rp-bp-stat-caption">
+                    pendaftar
+                    <br />
+                    serentak
+                  </span>
+                </div>
+
+                <h3 className="rp-bp-card-title-md" style={{ marginTop: '2rem' }}>
+                  Pendaftaran &amp; konseling{' '}
+                  <span className="rp-bp-italic" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                    tanpa antre.
+                  </span>
+                </h3>
+                <p className="rp-bp-card-desc">
+                  Layani calon siswa via WhatsApp dan Live Chat. Bagikan biaya, jadwal, dan reminder
+                  seleksi secara massal.
+                </p>
+
+                <div className="rp-bp-tags">
+                  <span className="rp-bp-tag">Multi-admin</span>
+                  <span className="rp-bp-tag">Blast resmi</span>
+                  <span className="rp-bp-tag">Anti-blokir</span>
+                </div>
+
+                <div className="rp-bp-footer">
+                  <span>Kanal · WA · Web</span>
+                  <span className="rp-bp-golive">
+                    <span className="rp-bp-golive-dot" aria-hidden="true" />
+                    Go-live ± 3 hari
+                  </span>
+                </div>
+              </div>
+            </BlueprintCard>
+          </Reveal>
+
+          {/* BP-04: Klinik & Healthcare (col-span-7) */}
+          <Reveal variant="slide-up" delay={0.1} duration={0.75} className="rp-bp-span-7">
+            <BlueprintCard>
+              <div className="rp-bp-inner">
+                <div className="rp-bp-code">
+                  <span>BP—04</span>
+                  <span className="rp-bp-code-rule" aria-hidden="true" />
+                  <span className="rp-bp-code-industry">Klinik &amp; Healthcare</span>
+                </div>
+
+                <HealthcareBlueprintVisual />
+
+                <div className="rp-bp-health-mid">
+                  <div className="rp-bp-stat-row">
+                    <span className="rp-bp-stat-xl">
+                      &minus;35<span className="rp-bp-jade">%</span>
+                    </span>
+                    <span className="rp-bp-stat-caption">
+                      pasien
+                      <br />
+                      no-show
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="rp-bp-card-title-lg">
+                      Reservasi jadwal &amp;{' '}
+                      <span className="rp-bp-italic" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                        pengingat pasien.
+                      </span>
+                    </h3>
+                    <p className="rp-bp-card-desc">
+                      Kelola booking dokter dan kirim pengingat otomatis sebelum hari pemeriksaan —
+                      pasien tak lagi lupa atau terlambat.
+                    </p>
                   </div>
                 </div>
-              </ScrollReveal>
-            );
-          })}
+
+                <ul className="rp-bp-points">
+                  <li>
+                    <span className="rp-bp-arrow" aria-hidden="true">&#8627;</span>
+                    <span>Antrean janji temu lebih teratur dan rapi</span>
+                  </li>
+                  <li>
+                    <span className="rp-bp-arrow" aria-hidden="true">&#8627;</span>
+                    <span>Jawab cepat soal jadwal praktik &amp; fasilitas</span>
+                  </li>
+                </ul>
+
+                <div className="rp-bp-footer">
+                  <span>Kanal · WA · Web</span>
+                  <span className="rp-bp-golive">
+                    <span className="rp-bp-golive-dot" aria-hidden="true" />
+                    Go-live ± 3 hari
+                  </span>
+                </div>
+              </div>
+            </BlueprintCard>
+          </Reveal>
         </div>
       </div>
     </section>

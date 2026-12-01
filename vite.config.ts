@@ -50,6 +50,21 @@
       },
     },
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
+    optimizeDeps: {
+      noDiscovery: true,
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'react-router-dom',
+        'lucide-react',
+        'gsap',
+        'gsap/ScrollTrigger',
+        'lenis',
+      ],
+    },
     build: {
       target: 'esnext',
       outDir: 'build',

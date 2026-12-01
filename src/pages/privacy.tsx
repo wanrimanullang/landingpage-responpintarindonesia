@@ -1,289 +1,433 @@
-import { Shield, Lock, Eye, Users, FileText, Mail, Phone, MapPin } from 'lucide-react';
-import BackgroundScene from '../components/showcase/BackgroundScene';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import './privacy-editorial.css';
+
+const TOC_ITEMS = [
+  { id: 's1', num: '01', label: 'Informasi dikumpulkan' },
+  { id: 's2', num: '02', label: 'Penggunaan informasi' },
+  { id: 's3', num: '03', label: 'Keamanan data' },
+  { id: 's4', num: '04', label: 'Pihak ketiga' },
+  { id: 's5', num: '05', label: 'Hak pemilik data' },
+  { id: 'kontak', num: '→', label: 'Hubungi kami' },
+];
 
 export default function PrivacyPage() {
-  return (
-    <main className="landing-subpage bg-[#0B0C0E] text-[#E9EBEF] relative font-sans selection:bg-[#8FE3B0]/20 selection:text-[#8FE3B0]">
-      {/* Background Interactive Particle Field & Mesh */}
-      <BackgroundScene />
+  const [readProgress, setReadProgress] = useState(0);
+  const [activeId, setActiveId] = useState<string>('s1');
 
-      <div className="landing-container relative z-10">
-        <div className="max-w-4xl mx-auto space-y-12 sm:space-y-14">
-        {/* Header */}
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[rgba(244,245,247,0.12)] bg-[#16181D]/80 text-[#AEB4BD] text-xs font-mono tracking-wider uppercase mb-6 backdrop-blur-md">
-            <Shield className="w-3.5 h-3.5 text-[#8FE3B0]" />
-            <span>Legal & Privacy Compliance</span>
+  useEffect(() => {
+    document.title = 'Kebijakan Privasi — Respon Pintar';
+    const html = document.documentElement;
+
+    const onScroll = () => {
+      const scrollable = html.scrollHeight - html.clientHeight;
+      if (scrollable <= 0) {
+        setReadProgress(0);
+        return;
+      }
+      setReadProgress(Math.min(1, Math.max(0, html.scrollTop / scrollable)));
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Scroll-spy daftar isi via IntersectionObserver
+    const sections = TOC_ITEMS.map((item) => document.getElementById(item.id)).filter(
+      Boolean
+    ) as HTMLElement[];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-28% 0px -60% 0px' }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <main className="rp-privacy">
+      {/* 1. Bar Progres Baca */}
+      <div className="rp-read-bar-wrap rp-no-print" aria-hidden="true">
+        <div
+          className="rp-read-bar-fill"
+          style={{ transform: `scaleX(${readProgress})` }}
+        />
+      </div>
+
+      {/* Atmosfer Background */}
+      <div aria-hidden="true" className="rp-privacy-atmosphere rp-no-print">
+        <div className="rp-privacy-aurora" />
+        <div className="rp-privacy-grid-bg" />
+        <div className="rp-privacy-grain" />
+      </div>
+
+      {/* 2. HERO */}
+      <header className="rp-privacy-container rp-privacy-hero">
+        <div className="rp-privacy-eyebrow">
+          <span className="rp-privacy-eyebrow-line" aria-hidden="true" />
+          <span>Legal &amp; Privacy</span>
+        </div>
+
+        <h1 className="rp-privacy-h1">
+          Kebijakan <span className="rp-privacy-italic-jade">privasi.</span>
+        </h1>
+
+        <p className="rp-privacy-lead">
+          Percakapan pelanggan Anda adalah milik Anda. Halaman ini menjelaskan dengan jelas data apa
+          yang kami kumpulkan, untuk apa, dan bagaimana kami menjaganya.
+        </p>
+
+        {/* Metadata 4 kolom */}
+        <dl className="rp-privacy-meta">
+          <div className="rp-privacy-meta-cell">
+            <dt>Diperbarui</dt>
+            <dd>15 Maret 2025</dd>
+          </div>
+          <div className="rp-privacy-meta-cell">
+            <dt>Entitas</dt>
+            <dd>PT Respon Pintar Indonesia</dd>
+          </div>
+          <div className="rp-privacy-meta-cell">
+            <dt>Regulasi</dt>
+            <dd>UU PDP No. 27/2022</dd>
+          </div>
+          <div className="rp-privacy-meta-cell">
+            <dt>Waktu baca</dt>
+            <dd>&plusmn; 4 menit</dd>
+          </div>
+        </dl>
+      </header>
+
+      {/* 3. RINGKASAN DALAM 30 DETIK */}
+      <div className="rp-privacy-container">
+        <div className="rp-summary-card">
+          <div className="rp-summary-top">
+            <span className="rp-summary-label">Ringkasan dalam 30 detik</span>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="rp-print-btn rp-no-print"
+            >
+              Cetak / Simpan PDF
+            </button>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#E9EBEF] mb-4">
-            Kebijakan <span className="chrome-text">Privasi</span>
-          </h1>
-
-          <p className="text-sm font-mono text-[#636B76] max-w-xl mx-auto">
-            Terakhir diperbarui: 15 Maret 2025 • PT Respon Pintar Indonesia (Omnichannel Customer Service)
-          </p>
-        </div>
-
-        {/* Content Sections */}
-        <div className="space-y-8 sm:space-y-10">
-          {/* Section 1 */}
-          <section className="bg-[#111214]/90 border border-[rgba(244,245,247,0.08)] backdrop-blur-md rounded-2xl p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-all hover:border-[rgba(244,245,247,0.16)]">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#16181D] border border-[rgba(244,245,247,0.12)] flex items-center justify-center flex-shrink-0 text-[#8FE3B0]">
-                <FileText className="w-5 h-5" />
+          <div className="rp-summary-grid">
+            <div className="rp-summary-cell">
+              <div className="rp-summary-cell-title">
+                Tidak <span className="rp-privacy-italic-jade">dijual.</span>
               </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#E9EBEF] mb-2">1. Informasi yang Kami Kumpulkan</h2>
-                <p className="text-[#AEB4BD] text-sm sm:text-base leading-relaxed">
-                  Kami mengumpulkan data yang Anda berikan secara langsung saat menggunakan platform omnichannel Respon Pintar:
-                </p>
-              </div>
+              <p className="rp-summary-cell-desc">
+                Data bisnis dan pesan pelanggan Anda tidak pernah dijual atau disewakan kepada pihak
+                mana pun.
+              </p>
             </div>
-
-            <div className="space-y-6 sm:ml-14">
-              <div className="bg-[#16181D]/60 border border-[rgba(244,245,247,0.06)] rounded-xl p-5">
-                <h3 className="text-base font-semibold text-[#E9EBEF] mb-3">1.1. Informasi yang Anda Berikan:</h3>
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB4BD]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Informasi akun bisnis (nama perusahaan, email kerja, nomor telepon resmi)</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Informasi pembayaran dan tagihan (diproses melalui payment gateway berlisensi PCI-DSS)</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Pesan, berkas, dan data kontak pelanggan yang dikelola melalui integrasi WhatsApp, Instagram, Telegram, dan Live Chat</span>
-                  </li>
-                </ul>
+            <div className="rp-summary-cell">
+              <div className="rp-summary-cell-title">
+                Ter<span className="rp-privacy-italic-jade">enkripsi.</span>
               </div>
-
-              <div className="bg-[#16181D]/60 border border-[rgba(244,245,247,0.06)] rounded-xl p-5">
-                <h3 className="text-base font-semibold text-[#E9EBEF] mb-3">1.2. Informasi yang Dikumpulkan Secara Otomatis:</h3>
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB4BD]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Log aktivitas platform, waktu respon agen (SLA), dan metrik interaksi percakapan</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Data perangkat dan browser agen CS untuk keperluan audit keamanan</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Kuki sesi (session cookies) untuk otentikasi login aman</span>
-                  </li>
-                </ul>
-              </div>
+              <p className="rp-summary-cell-desc">
+                Enkripsi TLS 1.3 saat transmisi (in-transit) dan AES-256 saat penyimpanan (at-rest).
+              </p>
             </div>
-          </section>
-
-          {/* Section 2 */}
-          <section className="bg-[#111214]/90 border border-[rgba(244,245,247,0.08)] backdrop-blur-md rounded-2xl p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-all hover:border-[rgba(244,245,247,0.16)]">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#16181D] border border-[rgba(244,245,247,0.12)] flex items-center justify-center flex-shrink-0 text-[#8FE3B0]">
-                <Eye className="w-5 h-5" />
+            <div className="rp-summary-cell">
+              <div className="rp-summary-cell-title">
+                Ter<span className="rp-privacy-italic-jade">isolasi.</span>
               </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#E9EBEF] mb-2">2. Penggunaan Informasi</h2>
-                <p className="text-[#AEB4BD] text-sm sm:text-base leading-relaxed">
-                  Informasi yang kami kumpulkan digunakan secara eksklusif untuk tujuan operasional omnichannel:
-                </p>
-              </div>
+              <p className="rp-summary-cell-desc">
+                Isolasi database multi-tenant sehingga data percakapan antar perusahaan tidak pernah
+                bercampur.
+              </p>
             </div>
-
-            <div className="space-y-6 sm:ml-14">
-              <div className="bg-[#16181D]/60 border border-[rgba(244,245,247,0.06)] rounded-xl p-5">
-                <h3 className="text-base font-semibold text-[#E9EBEF] mb-3">2.1. Tujuan Utama Layanan:</h3>
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB4BD]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Menyalurkan pesan real-time dari WhatsApp, Instagram, Telegram ke inbox terpadu agen CS Anda</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Menjalankan auto-assignment tiket pesan ke tim customer service yang tersedia</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Menampilkan profil riwayat transaksi pelanggan (CRM sync) kepada agen saat percakapan berlangsung</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Menyediakan analitik performa CS dan laporan Service Level Agreement (SLA)</span>
-                  </li>
-                </ul>
+            <div className="rp-summary-cell">
+              <div className="rp-summary-cell-title">
+                <span className="rp-privacy-italic-jade">Patuh</span> UU PDP.
               </div>
-
-              <div className="bg-[#16181D]/60 border border-[rgba(244,245,247,0.06)] rounded-xl p-5">
-                <h3 className="text-base font-semibold text-[#E9EBEF] mb-3">2.2. Keamanan & Kepatuhan:</h3>
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB4BD]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Pencegahan penipuan, akses ilegal, atau serangan siber ke sistem backend omnichannel</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Kepatuhan terhadap regulasi UU Perlindungan Data Pribadi (UU PDP No. 27/2022)</span>
-                  </li>
-                </ul>
-              </div>
+              <p className="rp-summary-cell-desc">
+                Memenuhi regulasi UU Perlindungan Data Pribadi No. 27/2022 beserta hak penuh pemilik
+                data.
+              </p>
             </div>
-          </section>
-
-          {/* Section 3 */}
-          <section className="bg-[#111214]/90 border border-[rgba(244,245,247,0.08)] backdrop-blur-md rounded-2xl p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-all hover:border-[rgba(244,245,247,0.16)]">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#16181D] border border-[rgba(244,245,247,0.12)] flex items-center justify-center flex-shrink-0 text-[#8FE3B0]">
-                <Lock className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#E9EBEF] mb-2">3. Perlindungan & Keamanan Data</h2>
-                <p className="text-[#AEB4BD] text-sm sm:text-base leading-relaxed">
-                  Kami menerapkan standar keamanan data enterprise untuk menjaga kerahasiaan percakapan pelanggan bisnis Anda:
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-6 sm:ml-14">
-              <div className="bg-[#16181D]/60 border border-[rgba(244,245,247,0.06)] rounded-xl p-5">
-                <h3 className="text-base font-semibold text-[#E9EBEF] mb-3">3.1. Keamanan Teknis:</h3>
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB4BD]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Enkripsi TLS 1.3 saat transmisi data (in-transit) dan enkripsi AES-256 untuk penyimpanan (at-rest)</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Isolasi database multi-tenant sehingga data percakapan antar perusahaan tidak pernah bercampur</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Pemantauan keamanan 24/7 dan pencadangan data otomatis terenkripsi harian</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="bg-[#16181D]/60 border border-[rgba(244,245,247,0.06)] rounded-xl p-5">
-                <h3 className="text-base font-semibold text-[#E9EBEF] mb-3">3.2. Akses & Tata Kelola:</h3>
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB4BD]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Akses internal berbasis Role-Based Access Control (RBAC) dengan prinsip need-to-know ketat</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Audit keamanan berkala dan peninjauan log akses secara berkala</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 4 */}
-          <section className="bg-[#111214]/90 border border-[rgba(244,245,247,0.08)] backdrop-blur-md rounded-2xl p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-all hover:border-[rgba(244,245,247,0.16)]">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#16181D] border border-[rgba(244,245,247,0.12)] flex items-center justify-center flex-shrink-0 text-[#8FE3B0]">
-                <Users className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#E9EBEF] mb-2">4. Pembagian Data ke Pihak Ketiga</h2>
-                <p className="text-[#AEB4BD] text-sm sm:text-base leading-relaxed">
-                  Kami berkomitmen penuh <strong>tidak pernah menjual atau menyewakan</strong> data bisnis maupun pesan pelanggan Anda kepada pihak mana pun. Data hanya dibagikan untuk kepentingan teknis:
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-6 sm:ml-14">
-              <div className="bg-[#16181D]/60 border border-[rgba(244,245,247,0.06)] rounded-xl p-5">
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB4BD]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Penyedia Channel Resmi (Meta Cloud API untuk WhatsApp & Instagram DM, Telegram Bot API) sesuai kebutuhan transmisi pesan</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Penyedia Infrastruktur Cloud Berstandar ISO 27001 / SOC 2 dengan perjanjian kerahasiaan ketat</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Kewajiban hukum resmi dari instansi pemerintah yang berwenang sesuai undang-undang Republik Indonesia</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 5 */}
-          <section className="bg-[#111214]/90 border border-[rgba(244,245,247,0.08)] backdrop-blur-md rounded-2xl p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-all hover:border-[rgba(244,245,247,0.16)]">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#16181D] border border-[rgba(244,245,247,0.12)] flex items-center justify-center flex-shrink-0 text-[#8FE3B0]">
-                <Shield className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#E9EBEF] mb-2">5. Hak Pemilik Data (Data Rights)</h2>
-                <p className="text-[#AEB4BD] text-sm sm:text-base leading-relaxed">
-                  Sesuai UU PDP Republik Indonesia, pengguna platform dan pelanggan memiliki hak penuh atas data pribadinya:
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4 sm:ml-14">
-              <div className="bg-[#16181D]/60 border border-[rgba(244,245,247,0.06)] rounded-xl p-5">
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#AEB4BD]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Hak untuk mengakses dan meminta salinan ekspor data riwayat kontak</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Hak untuk memperbarui dan mengoreksi data profil yang tidak akurat</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#8FE3B0] mt-1 font-bold">•</span>
-                    <span>Hak untuk mengajukan penghapusan akun dan pemusnahan data permanen melalui formulir khusus di <a href="/delete-account" className="underline underline-offset-4 text-[#E9EBEF] hover:text-[#8FE3B0] transition">Halaman Hapus Akun</a></span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* Contact Section */}
-          <section className="bg-[#111214]/90 border border-[rgba(244,245,247,0.12)] backdrop-blur-md rounded-2xl p-8 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
-            <h2 className="text-2xl font-bold mb-3 text-center text-[#E9EBEF]">Kontak Petugas Perlindungan Data</h2>
-            <p className="text-sm sm:text-base text-[#AEB4BD] text-center mb-8 max-w-xl mx-auto">
-              Jika Anda memiliki pertanyaan mengenai kebijakan privasi atau ingin menjalankan hak atas data Anda, hubungi tim kami:
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
-              <div className="flex flex-col items-center gap-2 bg-[#16181D]/80 rounded-xl p-5 border border-[rgba(244,245,247,0.08)] text-center">
-                <Mail className="w-5 h-5 text-[#8FE3B0]" />
-                <p className="text-xs font-mono uppercase tracking-wider text-[#636B76]">Email</p>
-                <a href="mailto:support@responpintar.com" className="text-sm text-[#E9EBEF] hover:underline">
-                  support@responpintar.com
-                </a>
-              </div>
-
-              <div className="flex flex-col items-center gap-2 bg-[#16181D]/80 rounded-xl p-5 border border-[rgba(244,245,247,0.08)] text-center">
-                <Phone className="w-5 h-5 text-[#8FE3B0]" />
-                <p className="text-xs font-mono uppercase tracking-wider text-[#636B76]">WhatsApp Support</p>
-                <a href="https://wa.me/6282189885080" target="_blank" rel="noopener noreferrer" className="text-sm text-[#E9EBEF] hover:underline">
-                  +62 821-8988-5080
-                </a>
-              </div>
-
-              <div className="flex flex-col items-center gap-2 bg-[#16181D]/80 rounded-xl p-5 border border-[rgba(244,245,247,0.08)] text-center">
-                <MapPin className="w-5 h-5 text-[#8FE3B0]" />
-                <p className="text-xs font-mono uppercase tracking-wider text-[#636B76]">Kantor</p>
-                <p className="text-xs sm:text-sm text-[#AEB4BD] text-center">Plaza Aminta Lt. 5, Jl. TB Simatupang, Jakarta Selatan</p>
-              </div>
-            </div>
-          </section>
+          </div>
         </div>
       </div>
-    </div>
-  </main>
-);
+
+      {/* 4. ISI DOKUMEN */}
+      <div className="rp-privacy-container rp-doc-layout">
+        {/* Kiri: Daftar Isi Sticky (Desktop) & Dropdown (Mobile) */}
+        <aside className="rp-doc-aside rp-no-print">
+          <details className="rp-toc-mobile">
+            <summary>
+              <span>Daftar Isi</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <nav className="rp-toc-list" style={{ marginTop: '0.85rem' }} aria-label="Daftar isi kebijakan privasi">
+              {TOC_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`rp-toc-link ${activeId === item.id ? 'is-active' : ''}`}
+                >
+                  <span className="rp-toc-num">{item.num}</span>
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </nav>
+          </details>
+
+          <nav className="rp-toc-desktop" aria-label="Daftar isi kebijakan privasi">
+            <div className="rp-toc-title">Daftar isi</div>
+            <div className="rp-toc-list">
+              {TOC_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`rp-toc-link ${activeId === item.id ? 'is-active' : ''}`}
+                >
+                  <span className="rp-toc-num">{item.num}</span>
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+        </aside>
+
+        {/* Kanan: Isi Hukum Lengkap (Verbatim) */}
+        <article className="rp-doc-article">
+          {/* 01 */}
+          <section id="s1" className="rp-doc-section">
+            <div className="rp-doc-sec-head">
+              <span className="rp-doc-sec-num">01</span>
+              <h2 className="rp-doc-h2">Informasi yang Kami Kumpulkan</h2>
+            </div>
+            <p className="rp-doc-intro">
+              Kami mengumpulkan data yang Anda berikan secara langsung saat menggunakan platform
+              omnichannel Respon Pintar:
+            </p>
+
+            <h3 className="rp-doc-h3">1.1 — Informasi yang Anda Berikan</h3>
+            <ul className="rp-doc-points">
+              <li>Informasi akun bisnis (nama perusahaan, email kerja, nomor telepon resmi)</li>
+              <li>
+                Informasi pembayaran dan tagihan (diproses melalui payment gateway berlisensi
+                PCI-DSS)
+              </li>
+              <li>
+                Pesan, berkas, dan data kontak pelanggan yang dikelola melalui integrasi WhatsApp,
+                Instagram, Telegram, dan Live Chat
+              </li>
+            </ul>
+
+            <h3 className="rp-doc-h3">1.2 — Informasi yang Dikumpulkan Secara Otomatis</h3>
+            <ul className="rp-doc-points">
+              <li>Log aktivitas platform, waktu respon agen (SLA), dan metrik interaksi percakapan</li>
+              <li>Data perangkat dan browser agen CS untuk keperluan audit keamanan</li>
+              <li>Kuki sesi (session cookies) untuk otentikasi login aman</li>
+            </ul>
+          </section>
+
+          {/* 02 */}
+          <section id="s2" className="rp-doc-section">
+            <div className="rp-doc-sec-head">
+              <span className="rp-doc-sec-num">02</span>
+              <h2 className="rp-doc-h2">Penggunaan Informasi</h2>
+            </div>
+            <p className="rp-doc-intro">
+              Informasi yang kami kumpulkan digunakan secara eksklusif untuk tujuan operasional
+              omnichannel:
+            </p>
+
+            <h3 className="rp-doc-h3">2.1 — Tujuan Utama Layanan</h3>
+            <ul className="rp-doc-points">
+              <li>
+                Menyalurkan pesan real-time dari WhatsApp, Instagram, Telegram ke inbox terpadu agen
+                CS Anda
+              </li>
+              <li>
+                Menjalankan auto-assignment tiket pesan ke tim customer service yang tersedia
+              </li>
+              <li>
+                Menampilkan profil riwayat transaksi pelanggan (CRM sync) kepada agen saat
+                percakapan berlangsung
+              </li>
+              <li>Menyediakan analitik performa CS dan laporan Service Level Agreement (SLA)</li>
+            </ul>
+
+            <h3 className="rp-doc-h3">2.2 — Keamanan &amp; Kepatuhan</h3>
+            <ul className="rp-doc-points">
+              <li>
+                Pencegahan penipuan, akses ilegal, atau serangan siber ke sistem backend omnichannel
+              </li>
+              <li>Kepatuhan terhadap regulasi UU Perlindungan Data Pribadi (UU PDP No. 27/2022)</li>
+            </ul>
+          </section>
+
+          {/* 03 */}
+          <section id="s3" className="rp-doc-section">
+            <div className="rp-doc-sec-head">
+              <span className="rp-doc-sec-num">03</span>
+              <h2 className="rp-doc-h2">Perlindungan &amp; Keamanan Data</h2>
+            </div>
+            <p className="rp-doc-intro">
+              Kami menerapkan standar keamanan data enterprise untuk menjaga kerahasiaan percakapan
+              pelanggan bisnis Anda:
+            </p>
+
+            {/* Sorotan Teknis 3 Sel */}
+            <div className="rp-sec3-grid">
+              <div className="rp-sec3-cell">
+                <div className="rp-sec3-label">In-transit</div>
+                <div className="rp-sec3-val">
+                  TLS <span style={{ color: 'var(--rp-jade)' }}>1.3</span>
+                </div>
+              </div>
+              <div className="rp-sec3-cell">
+                <div className="rp-sec3-label">At-rest</div>
+                <div className="rp-sec3-val">
+                  AES-<span style={{ color: 'var(--rp-jade)' }}>256</span>
+                </div>
+              </div>
+              <div className="rp-sec3-cell">
+                <div className="rp-sec3-label">Pemantauan</div>
+                <div className="rp-sec3-val">
+                  <span style={{ color: 'var(--rp-jade)' }}>24/7</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 className="rp-doc-h3">3.1 — Keamanan Teknis</h3>
+            <ul className="rp-doc-points">
+              <li>
+                Enkripsi TLS 1.3 saat transmisi data (in-transit) dan enkripsi AES-256 untuk
+                penyimpanan (at-rest)
+              </li>
+              <li>
+                Isolasi database multi-tenant sehingga data percakapan antar perusahaan tidak pernah
+                bercampur
+              </li>
+              <li>Pemantauan keamanan 24/7 dan pencadangan data otomatis terenkripsi harian</li>
+            </ul>
+
+            <h3 className="rp-doc-h3">3.2 — Akses &amp; Tata Kelola</h3>
+            <ul className="rp-doc-points">
+              <li>
+                Akses internal berbasis Role-Based Access Control (RBAC) dengan prinsip need-to-know
+                ketat
+              </li>
+              <li>Audit keamanan berkala dan peninjauan log akses secara berkala</li>
+            </ul>
+          </section>
+
+          {/* 04 */}
+          <section id="s4" className="rp-doc-section">
+            <div className="rp-doc-sec-head">
+              <span className="rp-doc-sec-num">04</span>
+              <h2 className="rp-doc-h2">Pembagian Data ke Pihak Ketiga</h2>
+            </div>
+
+            <blockquote className="rp-doc-quote">
+              Kami{' '}
+              <span className="rp-privacy-italic-jade">
+                tidak pernah menjual atau menyewakan
+              </span>{' '}
+              data bisnis maupun pesan pelanggan Anda.
+            </blockquote>
+
+            <p className="rp-doc-intro">
+              Kami berkomitmen penuh tidak pernah menjual atau menyewakan data bisnis maupun pesan
+              pelanggan Anda kepada pihak mana pun. Data hanya dibagikan untuk kepentingan teknis:
+            </p>
+
+            <ul className="rp-doc-points" style={{ marginTop: '1.5rem' }}>
+              <li>
+                Penyedia Channel Resmi (Meta Cloud API untuk WhatsApp &amp; Instagram DM, Telegram
+                Bot API) sesuai kebutuhan transmisi pesan
+              </li>
+              <li>
+                Penyedia Infrastruktur Cloud Berstandar ISO 27001 / SOC 2 dengan perjanjian
+                kerahasiaan ketat
+              </li>
+              <li>
+                Kewajiban hukum resmi dari instansi pemerintah yang berwenang sesuai undang-undang
+                Republik Indonesia
+              </li>
+            </ul>
+          </section>
+
+          {/* 05 */}
+          <section id="s5" className="rp-doc-section">
+            <div className="rp-doc-sec-head">
+              <span className="rp-doc-sec-num">05</span>
+              <h2 className="rp-doc-h2">Hak Pemilik Data (Data Rights)</h2>
+            </div>
+            <p className="rp-doc-intro">
+              Sesuai UU PDP Republik Indonesia, pengguna platform dan pelanggan memiliki hak penuh
+              atas data pribadinya:
+            </p>
+
+            <ul className="rp-doc-points" style={{ marginTop: '1.5rem' }}>
+              <li>Hak untuk mengakses dan meminta salinan ekspor data riwayat kontak</li>
+              <li>Hak untuk memperbarui dan mengoreksi data profil yang tidak akurat</li>
+              <li>
+                Hak untuk mengajukan penghapusan akun dan pemusnahan data permanen melalui formulir
+                khusus di{' '}
+                <Link to="/delete-account" className="rp-doc-inline-link">
+                  Halaman Hapus Akun
+                </Link>
+              </li>
+            </ul>
+          </section>
+
+          {/* Penutup Kontak */}
+          <section id="kontak" className="rp-privacy-contact">
+            <div className="rp-summary-label">Ada pertanyaan soal data Anda?</div>
+            <h2 className="rp-doc-h2" style={{ marginTop: '1.25rem' }}>
+              Hubungi tim <span className="rp-privacy-italic-jade">privasi kami.</span>
+            </h2>
+            <p className="rp-doc-intro" style={{ fontSize: '15px' }}>
+              Jika Anda memiliki pertanyaan mengenai kebijakan privasi atau ingin menjalankan hak
+              atas data Anda, hubungi tim kami:
+            </p>
+
+            <div className="rp-privacy-contact-rows">
+              <a href="mailto:support@responpintar.com" className="rp-privacy-contact-row">
+                <span className="rp-privacy-contact-key">Email</span>
+                <span style={{ fontSize: '15px' }}>
+                  support@responpintar.com <span aria-hidden="true">&#8599;</span>
+                </span>
+              </a>
+              <a
+                href="https://wa.me/6282189885080"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rp-privacy-contact-row"
+              >
+                <span className="rp-privacy-contact-key">WhatsApp Support</span>
+                <span style={{ fontSize: '15px' }}>
+                  +62 821-8988-5080 <span aria-hidden="true">&#8599;</span>
+                </span>
+              </a>
+              <div className="rp-privacy-contact-row">
+                <span className="rp-privacy-contact-key">Alamat</span>
+                <span style={{ fontSize: '15px', color: 'rgba(255,255,255,0.7)', textAlign: 'right' }}>
+                  Plaza Aminta 5th Fl/504, South Jakarta 12310
+                </span>
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+  );
 }
