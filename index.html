@@ -1,9 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F8FAF9" />
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') theme = stored;
+      } catch (e) {}
+      var isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.dataset.theme = theme;
+      var cs = document.querySelector('meta[name="color-scheme"]');
+      if (cs) cs.content = theme;
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.content = isDark ? '#07090A' : '#F8FAF9';
+    })();
+  </script>
 
   <!-- Canonical -->
   <link rel="canonical" href="https://responpintar.com/" />
@@ -26,7 +44,6 @@
   <meta name="keywords"
     content="AI, Customer Service, Chatbot, Indonesia, ResponPintar, Automation, WhatsApp Business" />
   <meta name="author" content="Respon Pintar Indonesia" />
-  <meta name="theme-color" content="#14956F" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
@@ -77,7 +94,7 @@
   </script>
 </head>
 
-<body style="background-color: #07090A; color: #E9EBEF;">
+<body>
   <div id="root"></div>
   <div data-id="6ad35d3e5aa47ae80d228cfe" id="vf_root_"></div>
   <script defer src="https://api.responpintar.com/uploads/widget.js"></script>

@@ -78,7 +78,7 @@ export function UseCasesSection() {
                 <div style={{ marginTop: '2.25rem' }}>
                   <h3 className="rp-bp-card-title-lg">
                     Automasi pesanan &amp;{' '}
-                    <span className="rp-bp-italic" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                    <span className="rp-bp-italic" style={{ color: 'var(--rp-text-soft)' }}>
                       cek resi instan.
                     </span>
                   </h3>
@@ -135,7 +135,7 @@ export function UseCasesSection() {
 
                 <h3 className="rp-bp-card-title-md" style={{ marginTop: '2rem' }}>
                   Kualifikasi prospek,{' '}
-                  <span className="rp-bp-italic" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                  <span className="rp-bp-italic" style={{ color: 'var(--rp-text-soft)' }}>
                     eskalasi tepat.
                   </span>
                 </h3>
@@ -185,7 +185,7 @@ export function UseCasesSection() {
 
                 <h3 className="rp-bp-card-title-md" style={{ marginTop: '2rem' }}>
                   Pendaftaran &amp; konseling{' '}
-                  <span className="rp-bp-italic" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                  <span className="rp-bp-italic" style={{ color: 'var(--rp-text-soft)' }}>
                     tanpa antre.
                   </span>
                 </h3>
@@ -238,7 +238,7 @@ export function UseCasesSection() {
                   <div>
                     <h3 className="rp-bp-card-title-lg">
                       Reservasi jadwal &amp;{' '}
-                      <span className="rp-bp-italic" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                      <span className="rp-bp-italic" style={{ color: 'var(--rp-text-soft)' }}>
                         pengingat pasien.
                       </span>
                     </h3>

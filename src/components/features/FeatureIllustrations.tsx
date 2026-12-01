@@ -12,20 +12,20 @@ export function UnifiedInboxVisual() {
     >
       <defs>
         <radialGradient id="rp-bento-core" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#3ee0a1" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#3ee0a1" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--rp-jade)" stopOpacity="0.45" />
+          <stop offset="1" stopColor="var(--rp-jade)" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="rp-bento-beam-l" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.06" />
-          <stop offset="1" stopColor="#3ee0a1" stopOpacity="0.7" />
+          <stop offset="0" stopColor="var(--rp-svg-stroke)" stopOpacity="0.12" />
+          <stop offset="1" stopColor="var(--rp-jade)" stopOpacity="0.75" />
         </linearGradient>
         <linearGradient id="rp-bento-beam-r" x1="1" y1="0" x2="0" y2="0">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.06" />
-          <stop offset="1" stopColor="#3ee0a1" stopOpacity="0.7" />
+          <stop offset="0" stopColor="var(--rp-svg-stroke)" stopOpacity="0.12" />
+          <stop offset="1" stopColor="var(--rp-jade)" stopOpacity="0.75" />
         </linearGradient>
       </defs>
 
-      <g stroke="#ffffff" strokeOpacity="0.08">
+      <g stroke="var(--rp-svg-stroke)" strokeOpacity="0.1">
         <circle cx="260" cy="115" r="48" />
         <circle cx="260" cy="115" r="86" />
       </g>
@@ -33,8 +33,8 @@ export function UnifiedInboxVisual() {
         cx="260"
         cy="115"
         r="112"
-        stroke="#ffffff"
-        strokeOpacity="0.12"
+        stroke="var(--rp-svg-stroke)"
+        strokeOpacity="0.16"
         strokeDasharray="2 7"
         className="rp-drift"
       />
@@ -47,29 +47,29 @@ export function UnifiedInboxVisual() {
       </g>
 
       <circle cx="260" cy="115" r="60" fill="url(#rp-bento-core)" />
-      <circle cx="260" cy="115" r="6" fill="#3ee0a1" />
-      <circle cx="260" cy="115" r="6" stroke="#3ee0a1" className="rp-pulse-ring" />
+      <circle cx="260" cy="115" r="6" fill="var(--rp-jade)" />
+      <circle cx="260" cy="115" r="6" stroke="var(--rp-jade)" className="rp-pulse-ring" />
 
       <g
         fontFamily="JetBrains Mono, ui-monospace, monospace"
         fontSize="10"
         letterSpacing="2"
-        fill="#a7b0ac"
+        fill="var(--rp-mist)"
       >
         <g>
-          <rect x="2" y="28" width="38" height="24" rx="12" stroke="#ffffff" strokeOpacity="0.15" />
+          <rect x="2" y="28" width="38" height="24" rx="12" stroke="var(--rp-svg-stroke)" strokeOpacity="0.2" />
           <text x="12" y="44">WA</text>
         </g>
         <g>
-          <rect x="2" y="178" width="38" height="24" rx="12" stroke="#ffffff" strokeOpacity="0.15" />
+          <rect x="2" y="178" width="38" height="24" rx="12" stroke="var(--rp-svg-stroke)" strokeOpacity="0.2" />
           <text x="14" y="194">IG</text>
         </g>
         <g>
-          <rect x="480" y="28" width="38" height="24" rx="12" stroke="#ffffff" strokeOpacity="0.15" />
+          <rect x="480" y="28" width="38" height="24" rx="12" stroke="var(--rp-svg-stroke)" strokeOpacity="0.2" />
           <text x="490" y="44">TG</text>
         </g>
         <g>
-          <rect x="472" y="178" width="46" height="24" rx="12" stroke="#ffffff" strokeOpacity="0.15" />
+          <rect x="472" y="178" width="46" height="24" rx="12" stroke="var(--rp-svg-stroke)" strokeOpacity="0.2" />
           <text x="480" y="194">WEB</text>
         </g>
       </g>
@@ -82,7 +82,7 @@ export function OfficialApiVisual() {
   return (
     <div className="my-8 grid place-items-center">
       <svg viewBox="0 0 220 180" style={{ height: '11rem', width: 'auto' }} fill="none" aria-hidden="true">
-        <g stroke="#ffffff" strokeOpacity="0.08">
+        <g stroke="var(--rp-svg-stroke)" strokeOpacity="0.1">
           <circle cx="110" cy="90" r="84" />
           <circle cx="110" cy="90" r="64" />
         </g>
@@ -90,8 +90,8 @@ export function OfficialApiVisual() {
           cx="110"
           cy="90"
           r="84"
-          stroke="#3ee0a1"
-          strokeOpacity="0.55"
+          stroke="var(--rp-jade)"
+          strokeOpacity="0.6"
           strokeDasharray="40 488"
           strokeLinecap="round"
           className="rp-drift"
@@ -100,14 +100,14 @@ export function OfficialApiVisual() {
           cx="110"
           cy="90"
           r="40"
-          fill="#3ee0a1"
-          fillOpacity="0.08"
-          stroke="#3ee0a1"
-          strokeOpacity="0.45"
+          fill="var(--rp-jade)"
+          fillOpacity="0.1"
+          stroke="var(--rp-jade)"
+          strokeOpacity="0.5"
         />
         <path
           d="M94 91 l11 11 l22 -24"
-          stroke="#3ee0a1"
+          stroke="var(--rp-jade)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -123,7 +123,7 @@ export function RoutingVisual() {
 
   return (
     <svg viewBox="0 0 260 130" className="my-7 w-full" fill="none" aria-hidden="true">
-      <g stroke="#ffffff" strokeOpacity="0.14">
+      <g stroke="var(--rp-svg-stroke)" strokeOpacity="0.16">
         <path id="rp-route-1" d="M30 65 C110 65 120 22 220 22" />
         <path id="rp-route-2" d="M30 65 L220 65" />
         <path id="rp-route-3" d="M30 65 C110 65 120 108 220 108" />
@@ -131,17 +131,17 @@ export function RoutingVisual() {
 
       {!prefersReduced ? (
         <>
-          <circle r="3" fill="#3ee0a1">
+          <circle r="3" fill="var(--rp-jade)">
             <animateMotion dur="3.6s" repeatCount="indefinite">
               <mpath href="#rp-route-1" />
             </animateMotion>
           </circle>
-          <circle r="3" fill="#3ee0a1">
+          <circle r="3" fill="var(--rp-jade)">
             <animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite">
               <mpath href="#rp-route-2" />
             </animateMotion>
           </circle>
-          <circle r="3" fill="#3ee0a1">
+          <circle r="3" fill="var(--rp-jade)">
             <animateMotion dur="3.6s" begin="2.4s" repeatCount="indefinite">
               <mpath href="#rp-route-3" />
             </animateMotion>
@@ -149,14 +149,14 @@ export function RoutingVisual() {
         </>
       ) : (
         <>
-          <circle cx="135" cy="36" r="3" fill="#3ee0a1" />
-          <circle cx="135" cy="65" r="3" fill="#3ee0a1" />
-          <circle cx="135" cy="94" r="3" fill="#3ee0a1" />
+          <circle cx="135" cy="36" r="3" fill="var(--rp-jade)" />
+          <circle cx="135" cy="65" r="3" fill="var(--rp-jade)" />
+          <circle cx="135" cy="94" r="3" fill="var(--rp-jade)" />
         </>
       )}
 
-      <circle cx="30" cy="65" r="9" fill="#07090a" stroke="#3ee0a1" strokeOpacity="0.7" />
-      <g fill="#07090a" stroke="#ffffff" strokeOpacity="0.25">
+      <circle cx="30" cy="65" r="9" fill="var(--rp-surface)" stroke="var(--rp-jade)" strokeOpacity="0.75" />
+      <g fill="var(--rp-surface)" stroke="var(--rp-svg-stroke)" strokeOpacity="0.28">
         <circle cx="230" cy="22" r="10" />
         <circle cx="230" cy="65" r="10" />
         <circle cx="230" cy="108" r="10" />
@@ -192,14 +192,14 @@ export function CrmSyncVisual() {
       <div className="rp-crm-profile">
         <div className="rp-crm-avatar">S</div>
         <div>
-          <div style={{ fontSize: '14px', color: '#ffffff' }}>Sari Wulandari</div>
+          <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--rp-heading)' }}>Sari Wulandari</div>
           <div
             style={{
               fontFamily: 'var(--rp-font-mono)',
               fontSize: '10px',
               textTransform: 'uppercase',
               letterSpacing: '0.18em',
-              color: 'rgba(255,255,255,0.4)',
+              color: 'var(--rp-muted)',
             }}
           >
             Pelanggan sejak 2023
@@ -223,11 +223,11 @@ export function CrmSyncVisual() {
           justifyContent: 'space-between',
           fontFamily: 'var(--rp-font-mono)',
           fontSize: '10px',
-          color: 'rgba(255,255,255,0.38)',
+          color: 'var(--rp-muted)',
         }}
       >
         <span>12 order</span>
-        <span style={{ color: 'rgba(62,224,161,0.85)' }}>Rp 4,2 jt</span>
+        <span style={{ color: 'var(--rp-jade)', fontWeight: 500 }}>Rp 4,2 jt</span>
       </div>
     </div>
   );
@@ -246,11 +246,11 @@ export function AnalyticsChartVisual() {
       >
         <defs>
           <linearGradient id="rp-bento-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#3ee0a1" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#3ee0a1" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--rp-jade)" stopOpacity="0.22" />
+            <stop offset="1" stopColor="var(--rp-jade)" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <g stroke="#ffffff" strokeOpacity="0.05">
+        <g stroke="var(--rp-svg-stroke)" strokeOpacity="0.07">
           <path d="M0 30H800M0 60H800M0 90H800" />
         </g>
         <path
@@ -259,10 +259,10 @@ export function AnalyticsChartVisual() {
         />
         <path
           d="M0 95 C60 90 90 70 140 74 S230 98 290 80 S380 40 440 50 S540 82 600 58 S700 18 800 22"
-          stroke="#3ee0a1"
+          stroke="var(--rp-jade)"
           strokeWidth="1.5"
         />
-        <circle cx="800" cy="22" r="4" fill="#3ee0a1" />
+        <circle cx="800" cy="22" r="4" fill="var(--rp-jade)" />
       </svg>
       <div className="rp-chart-times">
         <span>08:00</span>

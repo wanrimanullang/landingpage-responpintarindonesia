@@ -293,9 +293,9 @@ export function ChatbotDemoModal() {
         {/* Header Modal */}
         <header className="rp-demo-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <span id="demo-title" style={{ fontSize: '15px' }}>
+            <span id="demo-title" style={{ fontSize: '15px', color: 'var(--rp-heading)' }}>
               AI CS{' '}
-              <span style={{ fontWeight: 300, fontStyle: 'italic', color: 'rgba(255,255,255,0.72)' }}>
+              <span style={{ fontWeight: 300, fontStyle: 'italic', color: 'var(--rp-mist)' }}>
                 Demo
               </span>
             </span>
@@ -310,14 +310,14 @@ export function ChatbotDemoModal() {
 
           {/* Penanda Langkah */}
           <ol className="rp-demo-steps" aria-label="Langkah demo">
-            <li style={{ color: step === 1 ? '#3ee0a1' : 'rgba(255,255,255,0.35)' }}>
+            <li style={{ color: step === 1 ? 'var(--rp-jade)' : 'var(--rp-muted)' }}>
               01 Kenalan
             </li>
             <li
               aria-hidden="true"
-              style={{ width: '2rem', height: '1px', backgroundColor: 'rgba(255,255,255,0.15)' }}
+              style={{ width: '2rem', height: '1px', backgroundColor: 'var(--rp-border-strong)' }}
             />
-            <li style={{ color: step === 2 ? '#3ee0a1' : 'rgba(255,255,255,0.35)' }}>
+            <li style={{ color: step === 2 ? 'var(--rp-jade)' : 'var(--rp-muted)' }}>
               02 Coba chat
             </li>
           </ol>
@@ -355,7 +355,7 @@ export function ChatbotDemoModal() {
                       maxWidth: '22rem',
                       fontSize: '15px',
                       lineHeight: 1.65,
-                      color: '#a7b0ac',
+                      color: 'var(--rp-mist)',
                     }}
                   >
                     Ceritakan sedikit tentang bisnis Anda — percakapan demo akan menyesuaikan dengan
@@ -365,15 +365,15 @@ export function ChatbotDemoModal() {
 
                 <ul className="rp-demo-perks">
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span style={{ color: '#3ee0a1' }} aria-hidden="true">&#8627;</span>
+                    <span style={{ color: 'var(--rp-jade)' }} aria-hidden="true">&#8627;</span>
                     <span>Gratis, tanpa kartu kredit</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span style={{ color: '#3ee0a1' }} aria-hidden="true">&#8627;</span>
+                    <span style={{ color: 'var(--rp-jade)' }} aria-hidden="true">&#8627;</span>
                     <span>Simulasi sesuai industri Anda</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span style={{ color: '#3ee0a1' }} aria-hidden="true">&#8627;</span>
+                    <span style={{ color: 'var(--rp-jade)' }} aria-hidden="true">&#8627;</span>
                     <span>Data aman, sesuai UU PDP</span>
                   </li>
                 </ul>
@@ -506,7 +506,7 @@ export function ChatbotDemoModal() {
                     gap: '0.75rem',
                     fontSize: '13px',
                     lineHeight: 1.6,
-                    color: 'rgba(255,255,255,0.58)',
+                    color: 'var(--rp-mist)',
                     cursor: 'pointer',
                   }}
                 >
@@ -518,7 +518,7 @@ export function ChatbotDemoModal() {
                       setSetuju(e.target.checked);
                       if (errors.setuju) setErrors((p) => ({ ...p, setuju: false }));
                     }}
-                    style={{ marginTop: '3px', width: '16px', height: '16px', accentColor: '#3ee0a1' }}
+                    style={{ marginTop: '3px', width: '16px', height: '16px', accentColor: 'var(--rp-jade)' }}
                   />
                   <span>
                     Saya setuju data ini digunakan Respon Pintar untuk menghubungi saya terkait
@@ -527,10 +527,10 @@ export function ChatbotDemoModal() {
                       to="/privacy"
                       onClick={closeModal}
                       style={{
-                        color: '#ffffff',
+                        color: 'var(--rp-heading)',
                         textDecoration: 'underline',
                         textUnderlineOffset: '4px',
-                        textDecorationColor: 'rgba(255,255,255,0.3)',
+                        textDecorationColor: 'var(--rp-jade-border)',
                       }}
                     >
                       Kebijakan Privasi
@@ -558,7 +558,7 @@ export function ChatbotDemoModal() {
                       fontSize: '10px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.2em',
-                      color: 'rgba(255,255,255,0.32)',
+                      color: 'var(--rp-muted)',
                     }}
                   >
                     &plusmn; 30 detik
@@ -577,7 +577,7 @@ export function ChatbotDemoModal() {
                     fontSize: '10px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.25em',
-                    color: 'rgba(255,255,255,0.35)',
+                    color: 'var(--rp-muted)',
                     marginBottom: '1.25rem',
                   }}
                 >
@@ -610,9 +610,9 @@ export function ChatbotDemoModal() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <span className="rp-demo-ai-avatar" aria-hidden="true">AI</span>
                     <div>
-                      <div style={{ fontSize: '14px', color: '#ffffff' }}>
+                      <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--rp-heading)' }}>
                         ResPin AI ·{' '}
-                        <span style={{ color: 'rgba(255,255,255,0.72)' }}>{lead?.bisnis}</span>
+                        <span style={{ fontWeight: 400, color: 'var(--rp-mist)' }}>{lead?.bisnis}</span>
                       </div>
                       <div
                         style={{
@@ -620,7 +620,7 @@ export function ChatbotDemoModal() {
                           fontSize: '9px',
                           textTransform: 'uppercase',
                           letterSpacing: '0.2em',
-                          color: 'rgba(62,224,161,0.85)',
+                          color: 'var(--rp-jade)',
                           marginTop: '2px',
                         }}
                       >
@@ -635,7 +635,7 @@ export function ChatbotDemoModal() {
                       fontSize: '9px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.2em',
-                      color: 'rgba(255,255,255,0.35)',
+                      color: 'var(--rp-muted)',
                     }}
                   >
                     {N8N_CHAT_WEBHOOK_URL ? 'AI Live' : 'Simulasi'}

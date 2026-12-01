@@ -7,7 +7,7 @@ import { PricingSection } from '../components/pricing-section';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#07090A] text-white relative overflow-x-clip font-sans selection:bg-[#3EE0A1]/20 selection:text-[#3EE0A1]">
+    <main className="rp-home-main min-h-screen relative overflow-x-clip font-sans">
       <div className="relative z-10 w-full">
         <HeroSection />
         <LogoStrip />

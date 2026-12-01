@@ -87,22 +87,22 @@ export function HeroSection() {
           <dl className="rp-hero-stats">
             <div className="rp-hero-stat">
               <dd className="rp-hero-stat-val">
-                100<span style={{ color: '#3ee0a1' }}>%</span>
+                100<span style={{ color: 'var(--rp-jade)' }}>%</span>
               </dd>
               <dt className="rp-hero-stat-label">Kanal tersinkron</dt>
             </div>
 
             <div className="rp-hero-stat">
               <dd className="rp-hero-stat-val">
-                <span style={{ color: 'rgba(255,255,255,0.4)' }}>&lt;</span>45
-                <span style={{ color: '#3ee0a1' }}>s</span>
+                <span style={{ color: 'var(--rp-muted)' }}>&lt;</span>45
+                <span style={{ color: 'var(--rp-jade)' }}>s</span>
               </dd>
               <dt className="rp-hero-stat-label">Balasan pertama</dt>
             </div>
 
             <div className="rp-hero-stat">
               <dd className="rp-hero-stat-val">
-                99.98<span style={{ color: '#3ee0a1' }}>%</span>
+                99.98<span style={{ color: 'var(--rp-jade)' }}>%</span>
               </dd>
               <dt className="rp-hero-stat-label">Uptime sistem</dt>
             </div>
