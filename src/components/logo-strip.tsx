@@ -1,142 +1,127 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { logos, LogoItem } from '../config/logos';
+import React from 'react';
+import { MARQUEE_CLIENTS, type MarqueeClient } from '../config/clients-marquee';
+import { Reveal } from './scroll-animations';
+import './logo-marquee.css';
 
 interface LogoStripProps {
   className?: string;
 }
 
-export function LogoStrip({ className = '' }: LogoStripProps) {
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof document !== 'undefined') {
-      return document.documentElement.classList.contains('dark');
-    }
-    return true;
-  });
-
-  // Keep dark/light theme state synchronized with document class
-  useEffect(() => {
-    const updateTheme = () => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    };
-    updateTheme();
-
-    const observer = new MutationObserver(updateTheme);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // If logos array is empty, do not render the component
-  if (!logos || logos.length === 0) {
-    return null;
-  }
-
-  // Case study link URL (points to #use-cases section on the landing page)
-  const caseStudyUrl = '#use-cases';
-
-  const renderLogoItem = (logo: LogoItem, isMobile: boolean = false) => {
-    const imgSrc = !isDark && logo.srcLight ? logo.srcLight : logo.src;
-    const imgClass = isMobile ? 'logo-strip-img-mobile' : 'logo-strip-img';
-
-    return (
-      <li key={logo.name} className="flex items-center justify-center">
-        {logo.url ? (
-          <a
-            href={logo.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="logo-strip-link-wrap inline-flex items-center justify-center p-1"
-            title={`${logo.name} (${logo.type === 'partner' ? 'Partner' : 'Klien'})`}
-            aria-label={`${logo.name} (${logo.type === 'partner' ? 'Partner' : 'Klien'})`}
-          >
+function MarqueeRow({
+  items,
+  direction,
+  isTop = false,
+}: {
+  items: MarqueeClient[];
+  direction: 'left' | 'right';
+  isTop?: boolean;
+}) {
+  return (
+    <div className={`rp-marquee-rail ${isTop ? 'rp-marquee-rail-top' : ''}`}>
+      <div
+        className={`rp-marquee-track ${
+          direction === 'left' ? 'rp-marquee-track-left' : 'rp-marquee-track-right'
+        }`}
+      >
+        {/* Set 1 (utama) */}
+        {items.map((client) => (
+          <div key={`a-${client.name}`} className="rp-marquee-cell" title={client.name}>
             <img
-              src={imgSrc}
-              alt={logo.name}
-              className={imgClass}
+              src={client.src}
+              alt={client.alt}
               loading="lazy"
-            />
-          </a>
-        ) : (
-          <div
-            className="inline-flex items-center justify-center p-1"
-            title={`${logo.name} (${logo.type === 'partner' ? 'Partner' : 'Klien'})`}
-          >
-            <img
-              src={imgSrc}
-              alt={logo.name}
-              className={imgClass}
-              loading="lazy"
+              decoding="async"
+              className="rp-marquee-img"
             />
           </div>
-        )}
-      </li>
-    );
-  };
+        ))}
 
-  const labelBadge = (
-    <div className="logo-strip-chip">
-      <span>KLIEN &amp; PARTNER</span>
+        {/* Set 2 (duplikasi untuk loop mulus -50%, disembunyikan dari screen reader) */}
+        {items.map((client) => (
+          <div
+            key={`b-${client.name}`}
+            className="rp-marquee-cell"
+            aria-hidden="true"
+            title={client.name}
+          >
+            <img
+              src={client.src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="rp-marquee-img"
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
+}
 
-  const caseStudyLink = caseStudyUrl ? (
-    <a href={caseStudyUrl} className="logo-strip-link">
-      <span>LIHAT STUDI KASUS</span>
-      <span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">
-        →
-      </span>
-    </a>
-  ) : null;
+export function LogoStrip({ className = '' }: LogoStripProps) {
+  const half = Math.ceil(MARQUEE_CLIENTS.length / 2);
+  const row1 = MARQUEE_CLIENTS.slice(0, half);
+  const row2 = MARQUEE_CLIENTS.slice(half);
 
   return (
-    <section aria-label="Klien dan partner" className={`logo-strip-section ${className}`}>
-      <div className="landing-container">
-        {/* Border 1px on top and bottom, spanning full width of container, 24px vertical padding */}
-        <div className="logo-strip-container">
+    <section aria-label="Klien dan Partner" className={`rp-clients-section ${className}`}>
+      {/* Atmosfer: radial jade kanan atas + grid 88px + grain */}
+      <div aria-hidden="true" className="rp-clients-atmosphere">
+        <div className="rp-clients-aurora-tr" />
+        <div className="rp-clients-grid-bg" />
+        <div className="rp-clients-grain" />
+      </div>
 
-          {/* ===== 1. Desktop Layout (>= 1024px): Single unified line ===== */}
-          <div className="logo-strip-desktop">
-            <div className="flex-shrink-0">{labelBadge}</div>
-            <ul role="list" className="logo-strip-desktop-list">
-              {logos.map((logo) => renderLogoItem(logo, false))}
-            </ul>
-            {caseStudyLink && <div className="flex-shrink-0">{caseStudyLink}</div>}
-          </div>
-
-          {/* ===== 2. Tablet Layout (768px - 1023px): Label + Link on top, logos below ===== */}
-          <div className="logo-strip-tablet">
-            <div className="logo-strip-tablet-header">
-              {labelBadge}
-              {caseStudyLink}
-            </div>
-            <ul role="list" className="logo-strip-tablet-list">
-              {logos.map((logo) => renderLogoItem(logo, false))}
-            </ul>
-          </div>
-
-          {/* ===== 3. Mobile Layout (< 768px): Label on top, 2 logos side by side centered, link on bottom ===== */}
-          <div className="logo-strip-mobile">
-            <div className="flex items-center justify-start">
-              {labelBadge}
-            </div>
-            <ul role="list" className="logo-strip-mobile-list">
-              {logos.map((logo) => renderLogoItem(logo, true))}
-            </ul>
-            {caseStudyLink && (
-              <div className="pt-1 flex items-center justify-start">
-                {caseStudyLink}
+      {/* Header */}
+      <div className="rp-clients-container">
+        <header className="rp-clients-header">
+          <div className="rp-clients-header-left">
+            <Reveal variant="fade" duration={0.65}>
+              <div className="rp-clients-eyebrow">
+                <span className="rp-clients-eyebrow-line" aria-hidden="true" />
+                <span>Klien &amp; Partner</span>
               </div>
-            )}
+            </Reveal>
+
+            <Reveal variant="slide-up" delay={0.08} duration={0.75}>
+              <h2 className="rp-clients-title">
+                Dipercaya mereka
+                <br />
+                <span className="rp-clients-title-accent">yang tak boleh lambat.</span>
+              </h2>
+            </Reveal>
           </div>
 
-        </div>
+          <Reveal variant="slide-up" delay={0.16} duration={0.75} className="rp-clients-header-desc">
+            <p className="m-0">
+              Dari pengembang properti, logistik, hingga BUMN — setiap hari mereka menyerahkan
+              ribuan percakapan pelanggannya kepada Respon Pintar.
+            </p>
+          </Reveal>
+        </header>
+      </div>
+
+      {/* Marquee 2 Baris Selebar Layar Penuh */}
+      <div className="rp-marquee-block">
+        <MarqueeRow items={row1} direction="left" isTop />
+        <MarqueeRow items={row2} direction="right" />
+      </div>
+
+      {/* Baris Bawah */}
+      <div className="rp-clients-container rp-clients-bottom">
+        <p className="rp-clients-footnote">
+          * Beberapa klien enterprise tidak ditampilkan atas permintaan kerahasiaan.
+        </p>
+        <a href="#use-cases" className="rp-clients-cta">
+          <span className="rp-clients-cta-line" aria-hidden="true" />
+          <span>Lihat studi kasus</span>
+          <span className="rp-clients-cta-arrow" aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </section>
   );
 }
+
 export default LogoStrip;

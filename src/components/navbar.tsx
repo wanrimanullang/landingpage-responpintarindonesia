@@ -1,86 +1,116 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Logo from '../imports/Logo';
+import { Menu, X } from 'lucide-react';
 import { useChatbotDemoModal } from '../context/chatbot-demo-context';
-import SignalBadge from './showcase/SignalBadge';
+import './hero-architectural.css';
 
 interface NavbarProps {
   theme?: 'light' | 'dark';
   toggleTheme?: () => void;
 }
 
-export function Navbar({ theme = 'dark', toggleTheme }: NavbarProps = {}) {
+export function Navbar({}: NavbarProps = {}) {
   const { openModal } = useChatbotDemoModal();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 h-16 bg-[#0B0C0E]/92 backdrop-blur-md border-b border-[rgba(255,255,255,0.12)] transition-all duration-300 flex items-center">
-      <div className="landing-container flex items-center justify-between h-16">
-        {/* Logo & Brand */}
-        <Link
-          to="/"
-          className="flex items-center gap-2 group text-[#E9EBEF] no-underline transition-opacity shrink-0"
-        >
-          <div className="w-8 h-8 rounded-[6px] border border-[rgba(255,255,255,0.12)] bg-[#111214] p-1 flex items-center justify-center group-hover:border-[#8FE3B0]/50 transition-colors">
-            <Logo />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold tracking-tight text-xs sm:text-base text-[#E9EBEF] leading-tight whitespace-nowrap">
-              Respon Pintar
-            </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#636B76] hidden sm:block whitespace-nowrap">
-              Omnichannel Platform
-            </span>
-          </div>
+    <header className="rp-nav-header">
+      <nav id="nav" className="rp-nav-capsule" aria-label="Navigasi utama">
+        {/* Brand */}
+        <Link to="/" className="rp-nav-brand">
+          <svg viewBox="0 0 32 32" style={{ width: '32px', height: '32px' }} fill="none" aria-hidden="true">
+            <path
+              d="M6 5h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"
+              stroke="#3ee0a1"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path d="M17.5 9 12 16h4l-1.5 5 5.5-7h-4l1.5-5Z" fill="#3ee0a1" />
+          </svg>
+          <span className="rp-nav-brand-text">
+            Respon <span className="rp-nav-brand-accent">Pintar</span>
+          </span>
         </Link>
 
-        {/* Navigation Links */}
-        <div className="hidden md:flex items-center gap-8 font-mono text-[12px] uppercase tracking-[0.12em]">
-          <a
-            href="/#features"
-            className="text-[#AEB4BD] hover:text-[#E9EBEF] transition-colors"
-          >
-            Features
-          </a>
-          <a
-            href="/#use-cases"
-            className="text-[#AEB4BD] hover:text-[#E9EBEF] transition-colors"
-          >
-            Use Cases
-          </a>
-          <a
-            href="/#pricing"
-            className="text-[#AEB4BD] hover:text-[#E9EBEF] transition-colors"
-          >
-            Pricing
-          </a>
-          <button
-            onClick={openModal}
-            className="text-[#8FE3B0] hover:text-[#8FE3B0]/80 transition-colors cursor-pointer flex items-center gap-1 font-mono text-[12px] uppercase tracking-[0.12em]"
-          >
-            <span>Try Demo</span>
-            <span>▸</span>
+        {/* Desktop Links */}
+        <div className="rp-nav-links">
+          <a href="/#features" className="rp-nav-link">Fitur</a>
+          <a href="/#use-cases" className="rp-nav-link">Use Cases</a>
+          <a href="/#pricing" className="rp-nav-link">Harga</a>
+          <button type="button" onClick={openModal} className="rp-nav-link">
+            <span>Coba Demo</span>
+            <span
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '9999px',
+                backgroundColor: '#3ee0a1',
+              }}
+              aria-hidden="true"
+            />
           </button>
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          <div className="hidden lg:block">
-            <SignalBadge label="OMNICHANNEL LIVE" variant="positive" />
-          </div>
-
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <a
             href="https://crm.responpintar.com/auth/login"
             target="_blank"
             rel="noopener noreferrer"
-            className="landing-btn-primary !min-h-[44px] !px-2.5 sm:!px-5 shrink-0 !text-[11px] sm:!text-xs !tracking-normal sm:!tracking-[0.08em]"
+            className="rp-nav-cta"
           >
-            <span>Mulai Sekarang</span>
-            <span className="hidden sm:inline"> →</span>
+            <span>Mulai sekarang</span>
+            <span className="rp-nav-cta-circle" aria-hidden="true">&rarr;</span>
           </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="rp-mobile-menu"
+            aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
+            className="rp-nav-mobile-btn"
+          >
+            {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div id="rp-mobile-menu" className="rp-nav-mobile-drawer">
+          <a href="/#features" onClick={() => setMobileOpen(false)} className="rp-nav-link">
+            Fitur
+          </a>
+          <a href="/#use-cases" onClick={() => setMobileOpen(false)} className="rp-nav-link">
+            Use Cases
+          </a>
+          <a href="/#pricing" onClick={() => setMobileOpen(false)} className="rp-nav-link">
+            Harga
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              openModal();
+            }}
+            className="rp-nav-link"
+          >
+            <span>Coba Demo</span>
+            <span
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '9999px',
+                backgroundColor: '#3ee0a1',
+              }}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      )}
+    </header>
   );
 }

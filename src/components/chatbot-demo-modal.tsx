@@ -1,470 +1,707 @@
-import { useState, useEffect, useRef } from 'react';
-import {
-  X, Send, Bot, Building2, Hospital, ShoppingBag, Landmark, TrendingUp,
-  GraduationCap, UtensilsCrossed, Truck, Briefcase, MessageSquare, AlertTriangle,
-  Activity,
-} from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useChatbotDemoModal } from '../context/chatbot-demo-context';
+import {
+  DEMO_INDUSTRIES,
+  N8N_WEBHOOK_URL,
+  N8N_CHAT_WEBHOOK_URL,
+  normalizeIndonesianPhone,
+  type DemoIndustryItem,
+} from './demo/demo-industries';
+import './chatbot-demo-modal.css';
 
-interface Message {
-  id: string;
-  role: 'user' | 'ai';
-  content: string;
-  timestamp: Date;
+export { DEMO_INDUSTRIES };
+
+interface LeadInfo {
+  nama: string;
+  telepon: string;
+  bisnis: string;
+  industri: string;
+  industri_id: string;
 }
 
-const MAX_USER_MESSAGES = 10;
-
-export const DEMO_INDUSTRIES = [
-  { id: 'property', name: 'Property / Real Estate', icon: Building2 },
-  { id: 'hospital', name: 'Hospital', icon: Hospital },
-  { id: 'clinic', name: 'Clinic', icon: Activity },
-  { id: 'retail', name: 'Retail', icon: ShoppingBag },
-  { id: 'banking', name: 'Banking', icon: Landmark },
-  { id: 'fintech', name: 'Finance / Fintech', icon: TrendingUp },
-  { id: 'education', name: 'Education', icon: GraduationCap },
-  { id: 'fnb', name: 'F&B / Restaurant', icon: UtensilsCrossed },
-  { id: 'logistics', name: 'Logistics', icon: Truck },
-  { id: 'corporate', name: 'Corporate / Enterprise', icon: Briefcase },
-];
+interface ChatBubble {
+  id: string;
+  who: 'user' | 'bot';
+  text: string;
+}
 
 export function ChatbotDemoModal() {
   const { isOpen, closeModal } = useChatbotDemoModal();
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+  const typingTimerRef = useRef<number | null>(null);
 
-  const [selectedIndustry, setSelectedIndustry] = useState<string | null>(null);
-  const [pendingIndustry, setPendingIndustry] = useState<string | null>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [inputValue, setInputValue] = useState('');
-  const [userMessageCount, setUserMessageCount] = useState(0);
-  const [isLimitReached, setIsLimitReached] = useState(false);
+  // Step state
+  const [step, setStep] = useState<1 | 2>(1);
+
+  // Step 1 form state
+  const [nama, setNama] = useState('');
+  const [telepon, setTelepon] = useState('');
+  const [bisnis, setBisnis] = useState('');
+  const [selectedIndustryId, setSelectedIndustryId] = useState<string>('');
+  const [setuju, setSetuju] = useState(false);
+  const [website, setWebsite] = useState(''); // honeypot
+  const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState<{
+    nama?: boolean;
+    telepon?: boolean;
+    bisnis?: boolean;
+    industri?: boolean;
+    setuju?: boolean;
+  }>({});
+
+  // Step 2 chat state
+  const [lead, setLead] = useState<LeadInfo | null>(null);
+  const [activeIndustry, setActiveIndustry] = useState<DemoIndustryItem | null>(null);
+  const [messages, setMessages] = useState<ChatBubble[]>([]);
   const [isTyping, setIsTyping] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [chatInput, setChatInput] = useState('');
+  const sessionIdRef = useRef<string>('');
 
-  // Escape key handler
+  // Escape handler
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (showConfirm) setShowConfirm(false);
-        else closeModal();
-      }
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeModal();
     };
-    document.addEventListener('keydown', handler);
-    return () => document.removeEventListener('keydown', handler);
-  }, [closeModal, showConfirm]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, closeModal]);
 
-  // Lock body scroll
+  // Lock body scroll & focus management
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => closeBtnRef.current?.focus());
     } else {
       document.body.style.overflow = '';
+      if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+      setStep(1);
+      setSubmitting(false);
+      setErrors({});
+      setMessages([]);
+      setIsTyping(false);
+      setChatInput('');
     }
     return () => {
       document.body.style.overflow = '';
+      if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
     };
   }, [isOpen]);
 
-  // Auto-scroll chat messages
+  // Auto-scroll chat thread to bottom
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (threadRef.current) {
+      threadRef.current.scrollTop = threadRef.current.scrollHeight;
+    }
   }, [messages, isTyping]);
 
-  // Reset state when modal is closed
-  useEffect(() => {
-    if (!isOpen) {
-      setSelectedIndustry(null);
-      setPendingIndustry(null);
-      setMessages([]);
-      setInputValue('');
-      setUserMessageCount(0);
-      setIsLimitReached(false);
+  const queueBotReply = (text: string, delayMs = 600) => {
+    if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+    setIsTyping(true);
+    typingTimerRef.current = window.setTimeout(() => {
       setIsTyping(false);
-      setShowConfirm(false);
-    }
-  }, [isOpen]);
-
-  const startChat = (id: string) => {
-    const industryObj = DEMO_INDUSTRIES.find(i => i.id === id);
-    const name = industryObj?.name || 'bisnis Anda';
-
-    setSelectedIndustry(id);
-    setMessages([
-      {
-        id: '1',
-        role: 'ai',
-        content: `Halo! Saya adalah asisten virtual cerdas untuk ${name}. Ada yang bisa saya bantu hari ini?`,
-        timestamp: new Date(),
-      },
-    ]);
-    setUserMessageCount(0);
-    setIsLimitReached(false);
-    setInputValue('');
-    setIsTyping(false);
+      setMessages((prev) => [
+        ...prev,
+        { id: `b-${Date.now()}-${Math.random()}`, who: 'bot', text },
+      ]);
+    }, delayMs);
   };
 
-  const handleIndustryClick = (id: string) => {
-    if (id === selectedIndustry) return;
-    if (messages.length > 0) {
-      setPendingIndustry(id);
-      setShowConfirm(true);
-    } else {
-      startChat(id);
-    }
+  const openIndustryChat = (industryId: string, leadData: LeadInfo) => {
+    const ind = DEMO_INDUSTRIES.find((item) => item.id === industryId) || DEMO_INDUSTRIES[0];
+    sessionIdRef.current = `demo-${ind.id}-${Date.now()}`;
+    setActiveIndustry(ind);
+    setMessages([]);
+    const firstName = leadData.nama.trim().split(/\s+/)[0] || leadData.nama;
+    queueBotReply(
+      `Halo ${firstName}! 👋 Saya AI CS untuk ${leadData.bisnis}. Coba bertanya seperti pelanggan Anda biasanya — atau pilih contoh di bawah.`,
+      450
+    );
   };
 
-  const confirmSwitch = () => {
-    if (pendingIndustry) {
-      startChat(pendingIndustry);
-      setPendingIndustry(null);
-    }
-    setShowConfirm(false);
-  };
-
-  const cancelSwitch = () => {
-    setPendingIndustry(null);
-    setShowConfirm(false);
-  };
-
-  const handleSendMessage = (e: React.FormEvent) => {
+  const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputValue.trim() || isLimitReached || !selectedIndustry) return;
+    const cleanNama = nama.trim();
+    const cleanBisnis = bisnis.trim();
+    const normalizedPhone = normalizeIndonesianPhone(telepon);
+    const chosenInd = DEMO_INDUSTRIES.find((i) => i.id === selectedIndustryId);
 
-    const userMsg: Message = {
-      id: Date.now().toString(),
-      role: 'user',
-      content: inputValue,
-      timestamp: new Date(),
+    const nextErr = {
+      nama: !cleanNama,
+      telepon: !normalizedPhone,
+      bisnis: !cleanBisnis,
+      industri: !chosenInd,
+      setuju: !setuju,
     };
-    setMessages(prev => [...prev, userMsg]);
-    setInputValue('');
+    setErrors(nextErr);
+    if (Object.values(nextErr).some(Boolean) || !chosenInd || !normalizedPhone) return;
 
-    const newCount = userMessageCount + 1;
-    setUserMessageCount(newCount);
-    if (newCount >= MAX_USER_MESSAGES) {
-      setIsLimitReached(true);
+    const payload = {
+      nama: cleanNama,
+      telepon: normalizedPhone,
+      bisnis: cleanBisnis,
+      industri: chosenInd.label,
+      industri_id: chosenInd.id,
+      persetujuan: true,
+      sumber: 'website-demo',
+      halaman: window.location.href,
+      website,
+    };
+
+    const leadInfo: LeadInfo = {
+      nama: cleanNama,
+      telepon: normalizedPhone,
+      bisnis: cleanBisnis,
+      industri: chosenInd.label,
+      industri_id: chosenInd.id,
+    };
+
+    setSubmitting(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+    try {
+      const res = await fetch(N8N_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        console.warn(`Webhook n8n merespons HTTP ${res.status}:`, errText);
+      }
+    } catch (err) {
+      console.warn('Lead gagal terkirim ke n8n:', err);
+    } finally {
+      window.clearTimeout(timeoutId);
+      setSubmitting(false);
     }
+
+    setLead(leadInfo);
+    setStep(2);
+    openIndustryChat(chosenInd.id, leadInfo);
+  };
+
+  const extractWebhookReply = (rawText: string): string | null => {
+    const trimmed = rawText.trim();
+    if (!trimmed) return null;
+    try {
+      const parsed = JSON.parse(trimmed);
+      const item = Array.isArray(parsed) ? parsed[0] : parsed;
+      if (typeof item === 'string' && item.trim()) return item.trim();
+      const candidate =
+        item?.reply ??
+        item?.output ??
+        item?.response ??
+        item?.text ??
+        item?.message ??
+        item?.answer;
+      if (typeof candidate === 'string' && candidate.trim()) return candidate.trim();
+      return null;
+    } catch {
+      return trimmed.startsWith('<') ? null : trimmed;
+    }
+  };
+
+  const dispatchChatMessage = async (text: string, fallbackReply: string) => {
+    if (!text || isTyping || !activeIndustry || !lead) return;
+
+    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, who: 'user', text }]);
+
+    if (N8N_CHAT_WEBHOOK_URL) {
+      setIsTyping(true);
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 25000);
+      try {
+        const res = await fetch(N8N_CHAT_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: text,
+            industri_id: activeIndustry.id,
+            industri: activeIndustry.label,
+            bisnis: lead.bisnis,
+            nama: lead.nama,
+            telepon: lead.telepon,
+            session_id: sessionIdRef.current || `demo-${activeIndustry.id}`,
+          }),
+          signal: controller.signal,
+        });
+        const rawBody = await res.text().catch(() => '');
+        if (!res.ok) {
+          console.warn(`Webhook chat n8n merespons HTTP ${res.status}:`, rawBody);
+        } else {
+          const replyText = extractWebhookReply(rawBody);
+          if (replyText) {
+            setIsTyping(false);
+            setMessages((prev) => [
+              ...prev,
+              { id: `b-${Date.now()}-${Math.random()}`, who: 'bot', text: replyText },
+            ]);
+            return;
+          }
+          console.warn('Webhook chat n8n merespons 200 tanpa field balasan:', rawBody);
+        }
+      } catch (err) {
+        console.warn('Chat AI fallback digunakan:', err);
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+    }
+
+    queueBotReply(fallbackReply, 850);
+  };
+
+  const handleQuickAsk = (question: string, answer: string) => {
+    void dispatchChatMessage(question, answer);
+  };
+
+  const handleSendChat = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = chatInput.trim();
+    if (!text || isTyping || !activeIndustry || !lead) return;
+
+    setChatInput('');
+    await dispatchChatMessage(
+      text,
+      `Terima kasih! Di versi penuh, AI akan menjawab "${text}" berdasarkan data ${lead.bisnis}. Tim kami akan menghubungi Anda via WhatsApp untuk demo lengkap.`
+    );
   };
 
   if (!isOpen) return null;
 
-  const chatActive = !!selectedIndustry;
-  const currentIndustry = DEMO_INDUSTRIES.find(i => i.id === selectedIndustry);
-
   return (
     <div
-      className="demo-modal-backdrop"
+      className="rp-demo-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="demo-modal-title"
-      onClick={closeModal}
+      aria-labelledby="demo-title"
     >
-      {/* Modal Dialog Window: Desktop max-w 960px, h 640px, rounded 12px, border 1px / Mobile fullscreen */}
-      <div
-        className="demo-modal-dialog"
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Header: height 56px, padding 0 16px, border-bottom */}
-        <header className="demo-modal-header">
-          <div className="demo-modal-header-left">
-            <div className="demo-modal-header-icon">
-              <Bot className="w-4 h-4" />
-            </div>
-            <h2 id="demo-modal-title" className="demo-modal-header-title">
-              AI Chatbot Demo
-            </h2>
-            <span className="demo-modal-badge">
-              <span className="demo-modal-badge-dot" />
-              {chatActive ? currentIndustry?.name : 'Demo'}
+      <div className="rp-demo-overlay" onClick={closeModal} />
+
+      <div className="rp-demo-dialog" onClick={(e) => e.stopPropagation()}>
+        <div className="rp-demo-ticks" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="rp-demo-glow" aria-hidden="true" />
+
+        {/* Header Modal */}
+        <header className="rp-demo-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <span id="demo-title" style={{ fontSize: '15px' }}>
+              AI CS{' '}
+              <span style={{ fontWeight: 300, fontStyle: 'italic', color: 'rgba(255,255,255,0.72)' }}>
+                Demo
+              </span>
+            </span>
+            <span className="rp-demo-live-pill">
+              <span className="rp-demo-ping-wrap" aria-hidden="true">
+                <span className="rp-demo-ping-ring" />
+                <span className="rp-demo-ping-dot" />
+              </span>
+              Live
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
-            {chatActive && (
-              <span className="demo-modal-quota">
-                {MAX_USER_MESSAGES - userMessageCount} dari {MAX_USER_MESSAGES} pesan tersisa
-              </span>
-            )}
+          {/* Penanda Langkah */}
+          <ol className="rp-demo-steps" aria-label="Langkah demo">
+            <li style={{ color: step === 1 ? '#3ee0a1' : 'rgba(255,255,255,0.35)' }}>
+              01 Kenalan
+            </li>
+            <li
+              aria-hidden="true"
+              style={{ width: '2rem', height: '1px', backgroundColor: 'rgba(255,255,255,0.15)' }}
+            />
+            <li style={{ color: step === 2 ? '#3ee0a1' : 'rgba(255,255,255,0.35)' }}>
+              02 Coba chat
+            </li>
+          </ol>
 
-            {/* Close button: Visual 32x32 inside hit target min 44x44 */}
-            <button
-              onClick={closeModal}
-              className="demo-close-hit-target"
-              aria-label="Tutup modal demo"
-            >
-              <span className="demo-close-visual-box">
-                <X className="w-4 h-4" />
-              </span>
-            </button>
-          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={closeModal}
+            aria-label="Tutup demo"
+            className="rp-demo-close"
+          >
+            &#10005;
+          </button>
         </header>
 
-        {/* Body: Sidebar (260px) + Chat Panel */}
-        <div className="demo-modal-body">
-          {/* Left Sidebar */}
-          <aside className="demo-modal-sidebar">
-            <div className="demo-sidebar-header">
-              <p className="demo-sidebar-title">Select industry</p>
-              <p className="demo-sidebar-subtitle">Chat adapts to your sector</p>
-            </div>
-
-            <nav className="demo-sidebar-nav" aria-label="Industri chatbot demo">
-              {DEMO_INDUSTRIES.map(ind => {
-                const Icon = ind.icon;
-                const isSelected = selectedIndustry === ind.id;
-                return (
-                  <button
-                    key={ind.id}
-                    onClick={() => handleIndustryClick(ind.id)}
-                    className={`demo-industry-item ${isSelected ? 'is-selected' : ''}`}
-                    aria-pressed={isSelected}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" style={{ color: isSelected ? 'var(--demo-accent-green)' : 'var(--demo-modal-text-muted)' }} />
-                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, textAlign: 'left' }}>
-                      {ind.name}
-                    </span>
-                    {isSelected && (
-                      <span className="demo-modal-badge-dot" style={{ marginLeft: '4px', flexShrink: 0 }} />
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
-          </aside>
-
-          {/* Right Chat Panel */}
-          <main className="demo-chat-panel">
-            {/* Confirmation Banner for Switching Industry */}
-            {showConfirm && (
-              <div style={{
-                margin: '16px',
-                padding: '16px',
-                borderRadius: '8px',
-                border: '1px solid rgba(245, 158, 11, 0.3)',
-                backgroundColor: 'rgba(245, 158, 11, 0.1)',
-                color: '#fef3c7',
-                zIndex: 20,
-              }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" style={{ marginTop: '2px' }} />
-                  <div style={{ flex: 1, fontSize: '12px' }}>
-                    <p style={{ fontWeight: 600, color: '#fef3c7' }}>Ganti industri demo?</p>
-                    <p style={{ color: 'rgba(254, 243, 199, 0.8)', marginTop: '4px' }}>
-                      Mengganti industri akan mereset percakapan yang sedang berlangsung.
-                    </p>
+        <div className="rp-demo-body">
+          {step === 1 ? (
+            /* ===== LANGKAH 1: KENALAN ===== */
+            <section className="rp-demo-step1">
+              {/* Kiri (desktop) */}
+              <div className="rp-demo-intro-col">
+                <div>
+                  <div className="rp-demo-eyebrow">
+                    <span className="rp-demo-eyebrow-line" aria-hidden="true" />
+                    <span>Sebelum mulai</span>
                   </div>
-                </div>
-                <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
-                  <button
-                    onClick={cancelSwitch}
+                  <h2 className="rp-demo-h2">
+                    Rasakan AI CS
+                    <br />
+                    <span className="rp-demo-jade-italic">untuk bisnis Anda.</span>
+                  </h2>
+                  <p
                     style={{
-                      flex: 1,
-                      padding: '8px 12px',
-                      borderRadius: '6px',
-                      border: '1px solid var(--demo-modal-border)',
-                      backgroundColor: 'var(--demo-modal-bg)',
-                      color: 'var(--demo-modal-text-main)',
-                      fontSize: '12px',
-                      cursor: 'pointer',
+                      marginTop: '1.5rem',
+                      maxWidth: '22rem',
+                      fontSize: '15px',
+                      lineHeight: 1.65,
+                      color: '#a7b0ac',
                     }}
                   >
-                    Lanjutkan Chat Ini
-                  </button>
-                  <button
-                    onClick={confirmSwitch}
-                    style={{
-                      flex: 1,
-                      padding: '8px 12px',
-                      borderRadius: '6px',
-                      border: 'none',
-                      backgroundColor: '#f59e0b',
-                      color: '#000000',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    Ya, Ganti Industri
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Chat Messages */}
-            <div className="demo-chat-messages">
-              {!chatActive ? (
-                /* Empty state */
-                <div className="demo-empty-state">
-                  <div className="demo-empty-icon-wrap">
-                    <MessageSquare className="w-6 h-6" style={{ opacity: 0.7 }} />
-                  </div>
-                  <h3 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--demo-modal-text-main)' }}>
-                    Pilih industri untuk memulai
-                  </h3>
-                  <p style={{ fontSize: '12px', color: 'var(--demo-modal-text-muted)', maxWidth: '260px', lineHeight: 1.5 }}>
-                    Pilih salah satu sektor bisnis di sidebar untuk mencoba simulasi alur AI Customer Service Respon Pintar.
+                    Ceritakan sedikit tentang bisnis Anda — percakapan demo akan menyesuaikan dengan
+                    industri yang Anda pilih.
                   </p>
                 </div>
-              ) : (
-                <>
-                  {messages.map(msg => {
-                    const isUser = msg.role === 'user';
-                    return (
-                      <div
-                        key={msg.id}
-                        style={{
-                          display: 'flex',
-                          gap: '10px',
-                          alignItems: 'flex-end',
-                          justifyContent: isUser ? 'flex-end' : 'flex-start',
+
+                <ul className="rp-demo-perks">
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <span style={{ color: '#3ee0a1' }} aria-hidden="true">&#8627;</span>
+                    <span>Gratis, tanpa kartu kredit</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <span style={{ color: '#3ee0a1' }} aria-hidden="true">&#8627;</span>
+                    <span>Simulasi sesuai industri Anda</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <span style={{ color: '#3ee0a1' }} aria-hidden="true">&#8627;</span>
+                    <span>Data aman, sesuai UU PDP</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Kanan: Form */}
+              <form onSubmit={handleLeadSubmit} noValidate className="rp-demo-form-col">
+                <h2 className="rp-demo-h2-mobile">
+                  Rasakan AI CS <span className="rp-demo-jade-italic">untuk bisnis Anda.</span>
+                </h2>
+
+                <div className="rp-demo-fields-grid">
+                  <label>
+                    <span className="rp-demo-label">Nama lengkap</span>
+                    <input
+                      name="nama"
+                      autoComplete="name"
+                      placeholder="Budi Santoso"
+                      value={nama}
+                      onChange={(e) => {
+                        setNama(e.target.value);
+                        if (errors.nama) setErrors((p) => ({ ...p, nama: false }));
+                      }}
+                      className={`rp-demo-input ${errors.nama ? 'is-invalid' : ''}`}
+                      required
+                    />
+                    {errors.nama && <span className="rp-demo-err">Nama wajib diisi.</span>}
+                  </label>
+
+                  <label>
+                    <span className="rp-demo-label">Nomor WhatsApp</span>
+                    <div className="rp-demo-phone-wrap">
+                      <span className="rp-demo-phone-prefix">+62</span>
+                      <input
+                        name="telepon"
+                        type="tel"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        maxLength={15}
+                        autoComplete="tel-national"
+                        placeholder="81234567890"
+                        value={telepon}
+                        onKeyDown={(e) => {
+                          if (
+                            e.key.length === 1 &&
+                            !/^\d$/.test(e.key) &&
+                            !e.ctrlKey &&
+                            !e.metaKey &&
+                            !e.altKey
+                          ) {
+                            e.preventDefault();
+                          }
                         }}
-                      >
-                        {!isUser && (
-                          <div style={{
-                            width: '28px',
-                            height: '28px',
-                            borderRadius: '9999px',
-                            border: '1px solid var(--demo-modal-border)',
-                            backgroundColor: 'var(--demo-accent-badge-bg)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            color: 'var(--demo-accent-green)',
-                            flexShrink: 0,
-                            marginBottom: '4px',
-                          }}>
-                            <Bot className="w-3.5 h-3.5" />
-                          </div>
-                        )}
-                        <div
-                          style={{
-                            maxWidth: '75%',
-                            borderRadius: '12px',
-                            borderBottomRightRadius: isUser ? '2px' : '12px',
-                            borderBottomLeftRadius: !isUser ? '2px' : '12px',
-                            padding: '10px 14px',
-                            fontSize: '13px',
-                            lineHeight: 1.5,
-                            backgroundColor: isUser ? 'var(--demo-bubble-user-bg)' : 'var(--demo-bubble-bot-bg)',
-                            color: isUser ? 'var(--demo-bubble-user-text)' : 'var(--demo-bubble-bot-text)',
-                            border: !isUser ? '1px solid var(--demo-bubble-bot-border)' : 'none',
-                            boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                        onChange={(e) => {
+                          const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 15);
+                          setTelepon(digitsOnly);
+                          if (errors.telepon) setErrors((p) => ({ ...p, telepon: false }));
+                        }}
+                        className={`rp-demo-input ${errors.telepon ? 'is-invalid' : ''}`}
+                        required
+                      />
+                    </div>
+                    {errors.telepon && (
+                      <span className="rp-demo-err">Masukkan nomor yang valid (9–13 digit).</span>
+                    )}
+                  </label>
+
+                  <label className="rp-demo-field-full">
+                    <span className="rp-demo-label">Nama bisnis</span>
+                    <input
+                      name="bisnis"
+                      autoComplete="organization"
+                      placeholder="Toko Sinar Jaya"
+                      value={bisnis}
+                      onChange={(e) => {
+                        setBisnis(e.target.value);
+                        if (errors.bisnis) setErrors((p) => ({ ...p, bisnis: false }));
+                      }}
+                      className={`rp-demo-input ${errors.bisnis ? 'is-invalid' : ''}`}
+                      required
+                    />
+                    {errors.bisnis && <span className="rp-demo-err">Nama bisnis wajib diisi.</span>}
+                  </label>
+                </div>
+
+                {/* Industri Chips */}
+                <fieldset style={{ marginTop: '2rem', border: 0, padding: 0 }}>
+                  <legend className="rp-demo-label">Industri</legend>
+                  <div className="rp-demo-chips">
+                    {DEMO_INDUSTRIES.map((ind) => {
+                      const active = selectedIndustryId === ind.id;
+                      return (
+                        <button
+                          key={ind.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedIndustryId(ind.id);
+                            if (errors.industri) setErrors((p) => ({ ...p, industri: false }));
                           }}
+                          className={`rp-demo-chip ${active ? 'is-on' : ''}`}
+                          aria-pressed={active}
                         >
-                          <p>{msg.content}</p>
-                          <span
-                            style={{
-                              display: 'block',
-                              fontSize: '10px',
-                              marginTop: '4px',
-                              textAlign: 'right',
-                              opacity: 0.75,
-                              color: isUser ? '#ffffff' : 'var(--demo-modal-text-sub)',
-                            }}
-                          >
-                            {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </span>
-                        </div>
-                      </div>
+                          {ind.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {errors.industri && (
+                    <span className="rp-demo-err">Pilih salah satu industri.</span>
+                  )}
+                </fieldset>
+
+                {/* Honeypot anti-spam */}
+                <input
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  style={{ position: 'absolute', left: '-9999px' }}
+                />
+
+                {/* Persetujuan */}
+                <label
+                  style={{
+                    marginTop: '2rem',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '0.75rem',
+                    fontSize: '13px',
+                    lineHeight: 1.6,
+                    color: 'rgba(255,255,255,0.58)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <input
+                    name="setuju"
+                    type="checkbox"
+                    checked={setuju}
+                    onChange={(e) => {
+                      setSetuju(e.target.checked);
+                      if (errors.setuju) setErrors((p) => ({ ...p, setuju: false }));
+                    }}
+                    style={{ marginTop: '3px', width: '16px', height: '16px', accentColor: '#3ee0a1' }}
+                  />
+                  <span>
+                    Saya setuju data ini digunakan Respon Pintar untuk menghubungi saya terkait
+                    demo, sesuai{' '}
+                    <Link
+                      to="/privacy"
+                      onClick={closeModal}
+                      style={{
+                        color: '#ffffff',
+                        textDecoration: 'underline',
+                        textUnderlineOffset: '4px',
+                        textDecorationColor: 'rgba(255,255,255,0.3)',
+                      }}
+                    >
+                      Kebijakan Privasi
+                    </Link>
+                    .
+                  </span>
+                </label>
+                {errors.setuju && (
+                  <span className="rp-demo-err">Centang persetujuan untuk melanjutkan.</span>
+                )}
+
+                {/* Submit Row */}
+                <div className="rp-demo-submit-row">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="rp-demo-submit-btn"
+                  >
+                    <span>{submitting ? 'Menyiapkan demo…' : 'Mulai demo'}</span>
+                    <span className="rp-demo-submit-circle" aria-hidden="true">&rarr;</span>
+                  </button>
+                  <span
+                    style={{
+                      fontFamily: 'var(--rp-font-mono)',
+                      fontSize: '10px',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.2em',
+                      color: 'rgba(255,255,255,0.32)',
+                    }}
+                  >
+                    &plusmn; 30 detik
+                  </span>
+                </div>
+              </form>
+            </section>
+          ) : (
+            /* ===== LANGKAH 2: COBA CHAT ===== */
+            <section className="rp-demo-step2">
+              {/* Sidebar Industri (desktop) */}
+              <aside className="rp-demo-sidebar">
+                <div
+                  style={{
+                    fontFamily: 'var(--rp-font-mono)',
+                    fontSize: '10px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.25em',
+                    color: 'rgba(255,255,255,0.35)',
+                    marginBottom: '1.25rem',
+                  }}
+                >
+                  Industri
+                </div>
+                <nav aria-label="Pilih industri simulasi">
+                  {DEMO_INDUSTRIES.map((ind, idx) => {
+                    const isCurrent = activeIndustry?.id === ind.id;
+                    return (
+                      <button
+                        key={ind.id}
+                        type="button"
+                        onClick={() => lead && openIndustryChat(ind.id, lead)}
+                        className={`rp-demo-ind-btn ${isCurrent ? 'is-on' : ''}`}
+                        aria-pressed={isCurrent}
+                      >
+                        <span className="rp-demo-ind-num">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span>{ind.label}</span>
+                      </button>
                     );
                   })}
+                </nav>
+              </aside>
 
-                  {isTyping && (
-                    <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', justifyContent: 'flex-start' }}>
-                      <div style={{
-                        width: '28px',
-                        height: '28px',
-                        borderRadius: '9999px',
-                        border: '1px solid var(--demo-modal-border)',
-                        backgroundColor: 'var(--demo-accent-badge-bg)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: 'var(--demo-accent-green)',
-                        flexShrink: 0,
-                      }}>
-                        <Bot className="w-3.5 h-3.5" />
+              {/* Area Chat */}
+              <div className="rp-demo-chat-col">
+                <div className="rp-demo-chat-head">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <span className="rp-demo-ai-avatar" aria-hidden="true">AI</span>
+                    <div>
+                      <div style={{ fontSize: '14px', color: '#ffffff' }}>
+                        ResPin AI ·{' '}
+                        <span style={{ color: 'rgba(255,255,255,0.72)' }}>{lead?.bisnis}</span>
                       </div>
-                      <div style={{
-                        backgroundColor: 'var(--demo-bubble-bot-bg)',
-                        border: '1px solid var(--demo-bubble-bot-border)',
-                        borderRadius: '12px',
-                        borderBottomLeftRadius: '2px',
-                        padding: '10px 14px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                      }}>
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--demo-modal-text-muted)] animate-bounce" style={{ animationDelay: '0ms' }} />
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--demo-modal-text-muted)] animate-bounce" style={{ animationDelay: '150ms' }} />
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--demo-modal-text-muted)] animate-bounce" style={{ animationDelay: '300ms' }} />
+                      <div
+                        style={{
+                          fontFamily: 'var(--rp-font-mono)',
+                          fontSize: '9px',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.2em',
+                          color: 'rgba(62,224,161,0.85)',
+                          marginTop: '2px',
+                        }}
+                      >
+                        {activeIndustry?.label} · online
                       </div>
                     </div>
+                  </div>
+                  <span
+                    className="hidden sm:block"
+                    style={{
+                      fontFamily: 'var(--rp-font-mono)',
+                      fontSize: '9px',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.2em',
+                      color: 'rgba(255,255,255,0.35)',
+                    }}
+                  >
+                    {N8N_CHAT_WEBHOOK_URL ? 'AI Live' : 'Simulasi'}
+                  </span>
+                </div>
+
+                {/* Thread Pesan */}
+                <div ref={threadRef} className="rp-demo-thread" aria-live="polite">
+                  {messages.map((m) => (
+                    <div
+                      key={m.id}
+                      className={`rp-demo-msg ${
+                        m.who === 'user' ? 'rp-demo-msg-user' : 'rp-demo-msg-bot'
+                      }`}
+                    >
+                      {m.text}
+                    </div>
+                  ))}
+
+                  {isTyping && (
+                    <div className="rp-demo-typing" role="status" aria-label="AI sedang mengetik">
+                      <span className="rp-demo-dot" />
+                      <span className="rp-demo-dot" />
+                      <span className="rp-demo-dot" />
+                    </div>
                   )}
+                </div>
 
-                  <div ref={messagesEndRef} />
-                </>
-              )}
-            </div>
+                {/* Chip Contoh Pertanyaan */}
+                {activeIndustry && (
+                  <div className="rp-demo-quick">
+                    {activeIndustry.samples.map(([ask, ans]) => (
+                      <button
+                        key={ask}
+                        type="button"
+                        onClick={() => handleQuickAsk(ask, ans)}
+                        className="rp-demo-chip"
+                      >
+                        {ask}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-            {/* Footer Input */}
-            <footer className="demo-chat-footer">
-              <form onSubmit={handleSendMessage} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <input
-                  type="text"
-                  value={inputValue}
-                  onChange={e => setInputValue(e.target.value)}
-                  disabled={!chatActive || isLimitReached}
-                  placeholder={
-                    !chatActive
-                      ? 'Pilih industri terlebih dahulu...'
-                      : isLimitReached
-                      ? 'Sesi demo selesai'
-                      : 'Ketik pesan Anda...'
-                  }
-                  style={{
-                    flex: 1,
-                    height: '42px',
-                    padding: '0 14px',
-                    borderRadius: '8px',
-                    border: '1px solid var(--demo-input-border)',
-                    backgroundColor: 'var(--demo-input-bg)',
-                    color: 'var(--demo-modal-text-main)',
-                    fontSize: '13px',
-                    outline: 'none',
-                    transition: 'border-color 0.15s ease',
-                  }}
-                />
-                <button
-                  type="submit"
-                  disabled={!inputValue.trim() || !chatActive || isLimitReached}
-                  style={{
-                    minWidth: '44px',
-                    height: '42px',
-                    padding: '0 16px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    backgroundColor: 'var(--demo-accent-green)',
-                    color: '#0B0C0E',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    cursor: !inputValue.trim() || !chatActive || isLimitReached ? 'not-allowed' : 'pointer',
-                    opacity: !inputValue.trim() || !chatActive || isLimitReached ? 0.45 : 1,
-                    transition: 'opacity 0.15s ease',
-                    flexShrink: 0,
-                  }}
-                  aria-label="Kirim pesan"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Kirim</span>
-                </button>
-              </form>
-            </footer>
-          </main>
+                {/* Input Composer */}
+                <form onSubmit={handleSendChat} className="rp-demo-composer">
+                  <input
+                    value={chatInput}
+                    onChange={(e) => setChatInput(e.target.value)}
+                    placeholder="Tulis pertanyaan seperti pelanggan Anda…"
+                    autoComplete="off"
+                    aria-label="Tulis pesan untuk AI demo"
+                    className="rp-demo-composer-input"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!chatInput.trim() || isTyping}
+                    aria-label="Kirim"
+                    className="rp-demo-send-btn"
+                  >
+                    &rarr;
+                  </button>
+                </form>
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </div>

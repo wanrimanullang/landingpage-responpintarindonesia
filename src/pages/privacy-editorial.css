@@ -1,0 +1,638 @@
+/* ==========================================================================
+   Respon Pintar — Halaman Kebijakan Privasi (Editorial Architectural)
+   Font existing: DM Sans (--font-sans) & JetBrains Mono (--font-mono).
+   Tidak ada import font baru.
+   ========================================================================== */
+
+.rp-privacy {
+  --rp-ink: #07090a;
+  --rp-jade: #3ee0a1;
+  --rp-mist: #a7b0ac;
+  --rp-font-sans: 'DM Sans', var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --rp-font-mono: 'JetBrains Mono', var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip; /* JANGAN overflow:hidden agar sticky TOC tetap bekerja */
+  background-color: var(--rp-ink);
+  color: #ffffff;
+  font-family: var(--rp-font-sans);
+  min-height: 100vh;
+}
+
+/* ---------- Bar Progres Baca ---------- */
+.rp-read-bar-wrap {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.rp-read-bar-fill {
+  height: 100%;
+  background-color: var(--rp-jade);
+  box-shadow: 0 0 10px var(--rp-jade);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ---------- Atmosfer Hero ---------- */
+.rp-privacy-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rp-privacy-aurora {
+  position: absolute;
+  left: 50%;
+  top: -16rem;
+  height: 34rem;
+  width: 64rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(62, 224, 161, 0.13), transparent);
+  filter: blur(52px);
+}
+
+.rp-privacy-grid-bg {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 44rem;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 88px 88px;
+  -webkit-mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
+}
+
+.rp-privacy-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* ---------- Container ---------- */
+.rp-privacy-container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .rp-privacy-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ---------- Hero ---------- */
+.rp-privacy-hero {
+  padding-top: 7.5rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .rp-privacy-hero {
+    padding-top: 9.5rem;
+  }
+}
+
+.rp-privacy-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--rp-mist);
+}
+
+.rp-privacy-eyebrow-line {
+  display: inline-block;
+  height: 1px;
+  width: 2.5rem;
+  background-color: rgba(62, 224, 161, 0.6);
+}
+
+.rp-privacy-h1 {
+  margin: 2rem 0 0;
+  font-family: var(--rp-font-sans);
+  font-weight: 300;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.rp-privacy-italic-jade {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--rp-jade);
+}
+
+.rp-privacy-lead {
+  margin-top: 1.5rem;
+  max-width: 36rem;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--rp-mist);
+}
+
+/* Metadata 4 kolom (2 kolom di mobile) */
+.rp-privacy-meta {
+  margin: 3rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--rp-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+@media (min-width: 768px) {
+  .rp-privacy-meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rp-privacy-meta-cell {
+  padding: 1.25rem 1rem;
+}
+
+.rp-privacy-meta-cell:nth-child(odd) {
+  padding-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rp-privacy-meta-cell:nth-child(n + 3) {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (min-width: 768px) {
+  .rp-privacy-meta-cell {
+    padding: 1.25rem 1.25rem;
+    border-top: none !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .rp-privacy-meta-cell:first-child {
+    padding-left: 0;
+  }
+  .rp-privacy-meta-cell:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+.rp-privacy-meta dt {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.rp-privacy-meta dd {
+  margin: 0.5rem 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.86);
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Ringkasan 30 Detik ---------- */
+.rp-summary-card {
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: rgba(255, 255, 255, 0.015);
+  padding: 2rem;
+}
+
+@media (min-width: 768px) {
+  .rp-summary-card {
+    padding: 2.5rem;
+  }
+}
+
+.rp-summary-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rp-summary-label {
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.rp-print-btn {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--rp-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.rp-print-btn:hover {
+  border-color: rgba(62, 224, 161, 0.5);
+  color: var(--rp-jade);
+}
+
+.rp-summary-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 640px) {
+  .rp-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .rp-summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rp-summary-cell {
+  background-color: var(--rp-ink);
+  padding: 1.5rem;
+}
+
+.rp-summary-cell-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.rp-summary-cell-desc {
+  margin: 0.6rem 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--rp-mist);
+}
+
+/* ---------- Isi Dokumen 12-Col Grid ---------- */
+.rp-doc-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  padding-top: 4rem;
+  padding-bottom: 6.5rem;
+}
+
+@media (min-width: 1024px) {
+  .rp-doc-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4rem;
+    padding-top: 6rem;
+  }
+  .rp-doc-aside {
+    grid-column: span 3 / span 3;
+  }
+  .rp-doc-article {
+    grid-column: 5 / span 8;
+  }
+}
+
+/* Mobile TOC Dropdown */
+.rp-toc-mobile {
+  display: block;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.02);
+  padding: 0.9rem 1.25rem;
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.rp-toc-mobile summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rp-toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.rp-toc-desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .rp-toc-mobile {
+    display: none;
+  }
+  .rp-toc-desktop {
+    display: block;
+    position: static;
+  }
+}
+
+.rp-toc-title {
+  margin-bottom: 1.25rem;
+  font-family: var(--rp-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.rp-toc-list {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.rp-toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.55rem 0 0.55rem 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.rp-toc-link:hover {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.rp-toc-link.is-active {
+  color: #ffffff;
+  border-left-color: var(--rp-jade);
+}
+
+.rp-toc-link.is-active .rp-toc-num {
+  color: var(--rp-jade);
+}
+
+/* ---------- Bagian Dokumen ---------- */
+.rp-doc-section {
+  scroll-margin-top: 6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.rp-doc-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.rp-doc-sec-num {
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--rp-jade);
+  flex-shrink: 0;
+}
+
+.rp-doc-h2 {
+  margin: 0;
+  font-family: var(--rp-font-sans);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.rp-doc-intro {
+  margin-top: 1.25rem;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--rp-mist);
+}
+
+.rp-doc-h3 {
+  margin: 2.5rem 0 0;
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Daftar poin tanpa bullet: garis tipis + tanda jade 12px di kiri */
+.rp-doc-points {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.rp-doc-points li {
+  position: relative;
+  padding: 0.9rem 0 0.9rem 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.65;
+}
+
+.rp-doc-points li:first-child {
+  border-top: none;
+}
+
+.rp-doc-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.6rem;
+  width: 12px;
+  height: 1px;
+  background-color: var(--rp-jade);
+}
+
+.rp-doc-inline-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(62, 224, 161, 0.55);
+  transition: color 0.2s ease;
+}
+
+.rp-doc-inline-link:hover {
+  color: var(--rp-jade);
+}
+
+/* Highlight Bagian 3: 3 sel angka teknis */
+.rp-sec3-grid {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+@media (min-width: 640px) {
+  .rp-sec3-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rp-sec3-cell {
+  background-color: var(--rp-ink);
+  padding: 1.25rem 1.4rem;
+}
+
+.rp-sec3-label {
+  font-family: var(--rp-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.rp-sec3-val {
+  margin-top: 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+/* Highlight Bagian 4: Kutipan besar */
+.rp-doc-quote {
+  margin: 2rem 0 0;
+  border-left: 2px solid var(--rp-jade);
+  padding-left: 1.5rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  font-weight: 300;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Penutup Kontak */
+.rp-privacy-contact {
+  scroll-margin-top: 6rem;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: rgba(255, 255, 255, 0.015);
+  padding: 2rem;
+}
+
+@media (min-width: 768px) {
+  .rp-privacy-contact {
+    padding: 2.5rem;
+  }
+}
+
+.rp-privacy-contact-rows {
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rp-privacy-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.rp-privacy-contact-row:last-child {
+  border-bottom: none;
+}
+
+a.rp-privacy-contact-row:hover {
+  color: var(--rp-jade);
+}
+
+.rp-privacy-contact-key {
+  font-family: var(--rp-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Mode Cetak (@media print) ---------- */
+@media print {
+  .rp-no-print,
+  nav,
+  footer,
+  .rp-footer {
+    display: none !important;
+  }
+  .rp-privacy-hero {
+    padding-top: 1rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .rp-privacy,
+  .rp-summary-card,
+  .rp-summary-cell,
+  .rp-sec3-cell,
+  .rp-privacy-contact {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #cccccc !important;
+  }
+  .rp-privacy-h1,
+  .rp-doc-h2,
+  .rp-summary-cell-title,
+  .rp-sec3-val,
+  .rp-doc-quote,
+  .rp-doc-points li,
+  .rp-privacy-lead,
+  .rp-doc-intro,
+  .rp-privacy-meta dd,
+  .rp-privacy-contact-row {
+    color: #111111 !important;
+  }
+  .rp-privacy-italic-jade,
+  .rp-doc-sec-num {
+    color: #000000 !important;
+  }
+  .rp-doc-layout {
+    display: block !important;
+  }
+}

@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Respon Pintar — Klien & Partner Marquee (Architectural Minimalist)
+   Font existing website: DM Sans (--font-sans) & JetBrains Mono (--font-mono).
+   Tidak ada import font baru.
+   ========================================================================== */
+
+.rp-clients-section {
+  --rp-ink: #07090a;
+  --rp-jade: #3ee0a1;
+  --rp-mist: #a7b0ac;
+  --rp-font-sans: 'DM Sans', var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --rp-font-mono: 'JetBrains Mono', var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--rp-ink);
+  color: #ffffff;
+  font-family: var(--rp-font-sans);
+  padding-block: 7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 1024px) {
+  .rp-clients-section {
+    padding-block: 9rem;
+  }
+}
+
+/* ---------- Atmosfer ---------- */
+.rp-clients-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.rp-clients-aurora-tr {
+  position: absolute;
+  right: -12rem;
+  top: -10rem;
+  height: 36rem;
+  width: 50rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(62, 224, 161, 0.12), transparent);
+  filter: blur(48px);
+}
+
+.rp-clients-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 88px 88px;
+  -webkit-mask-image: radial-gradient(ellipse at top, #000 25%, transparent 70%);
+  mask-image: radial-gradient(ellipse at top, #000 25%, transparent 70%);
+}
+
+.rp-clients-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* ---------- Container & Header ---------- */
+.rp-clients-container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .rp-clients-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+.rp-clients-header {
+  display: grid;
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .rp-clients-header {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+  }
+  .rp-clients-header-left {
+    grid-column: span 8 / span 8;
+  }
+  .rp-clients-header-desc {
+    grid-column: span 4 / span 4;
+    justify-self: end;
+  }
+}
+
+.rp-clients-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--rp-mist);
+}
+
+.rp-clients-eyebrow-line {
+  display: inline-block;
+  height: 1px;
+  width: 2.5rem;
+  background-color: rgba(62, 224, 161, 0.6);
+}
+
+.rp-clients-title {
+  margin: 0;
+  font-family: var(--rp-font-sans);
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .rp-clients-title {
+    font-size: 4.5rem;
+  }
+}
+
+.rp-clients-title-accent {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--rp-jade);
+}
+
+.rp-clients-header-desc {
+  max-width: 24rem;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--rp-mist);
+  margin: 0;
+}
+
+/* ---------- 2-Row Full-Bleed Marquee ---------- */
+.rp-marquee-block {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rp-marquee-rail {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.rp-marquee-rail-top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@keyframes rp-slide-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rp-slide-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.rp-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.rp-marquee-track-left {
+  animation: rp-slide-left 70s linear infinite;
+}
+
+.rp-marquee-track-right {
+  animation: rp-slide-right 80s linear infinite;
+}
+
+.rp-marquee-rail:hover .rp-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Sel Logo (240px x 120px) + tanda siku jade saat hover */
+.rp-marquee-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 15rem;
+  height: 7.5rem;
+  flex-shrink: 0;
+  padding-inline: 2rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background-color 0.5s ease;
+}
+
+.rp-marquee-cell:hover {
+  background-color: #0c1110;
+}
+
+.rp-marquee-cell::before,
+.rp-marquee-cell::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  pointer-events: none;
+  border-color: rgba(62, 224, 161, 0.7);
+  border-style: solid;
+  border-width: 0;
+  transition: opacity 0.4s ease;
+}
+
+.rp-marquee-cell::before {
+  top: 12px;
+  left: 12px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.rp-marquee-cell::after {
+  bottom: 12px;
+  right: 12px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.rp-marquee-cell:hover::before,
+.rp-marquee-cell:hover::after {
+  opacity: 1;
+}
+
+.rp-marquee-img {
+  max-height: 32px;
+  max-width: 150px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.45;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.rp-marquee-cell:hover .rp-marquee-img {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+/* ---------- Baris Bawah ---------- */
+.rp-clients-bottom {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.rp-clients-footnote {
+  margin: 0;
+  font-family: var(--rp-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.rp-clients-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--rp-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.rp-clients-cta:hover {
+  color: var(--rp-jade);
+}
+
+.rp-clients-cta-line {
+  display: inline-block;
+  height: 1px;
+  width: 2rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.rp-clients-cta:hover .rp-clients-cta-line {
+  width: 3rem;
+  background-color: var(--rp-jade);
+}
+
+.rp-clients-cta-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.rp-clients-cta:hover .rp-clients-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Reduced motion: matikan geser marquee & beri horizontal scroll aman */
+@media (prefers-reduced-motion: reduce) {
+  .rp-marquee-track-left,
+  .rp-marquee-track-right {
+    animation: none !important;
+  }
+  .rp-marquee-rail {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .rp-marquee-cell,
+  .rp-marquee-cell::before,
+  .rp-marquee-cell::after,
+  .rp-marquee-img {
+    transition: none !important;
+  }
+}
