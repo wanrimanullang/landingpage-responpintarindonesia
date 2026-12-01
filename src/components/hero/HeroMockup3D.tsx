@@ -1,11 +1,19 @@
 import React, { useRef, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useLanguage } from '../../context/language-context';
 
-const CONVERSATIONS = [
+const CONVERSATIONS_ID = [
   { name: 'Budi Santoso', preview: 'Nomor resi #RP-9921?', badge: 'WA', active: true },
   { name: 'Rina Ayu', preview: 'Ready ukuran M kak?', badge: 'IG', active: false },
   { name: 'PT Sinar Jaya', preview: 'Minta penawaran B2B', badge: 'TG', active: false },
   { name: 'Pengunjung #41', preview: 'Jam operasional?', badge: 'WEB', active: false },
+];
+
+const CONVERSATIONS_EN = [
+  { name: 'Budi Santoso', preview: 'Tracking #RP-9921?', badge: 'WA', active: true },
+  { name: 'Rina Ayu', preview: 'Is size M in stock?', badge: 'IG', active: false },
+  { name: 'PT Sinar Jaya', preview: 'Requesting B2B quote', badge: 'TG', active: false },
+  { name: 'Visitor #41', preview: 'Operating hours?', badge: 'WEB', active: false },
 ];
 
 /**
@@ -17,6 +25,9 @@ const CONVERSATIONS = [
 export function HeroMockup3D() {
   const stageRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
+  const conversations = isEn ? CONVERSATIONS_EN : CONVERSATIONS_ID;
 
   const [tilt, setTilt] = useState({ rx: 4, ry: -9, px: 0, py: 0 });
   const [isTracking, setIsTracking] = useState(false);
@@ -101,14 +112,14 @@ export function HeroMockup3D() {
                   backgroundColor: 'var(--rp-jade)',
                 }}
               />
-              4 kanal
+              {isEn ? '4 channels' : '4 kanal'}
             </div>
           </div>
 
           <div className="rp-device-body">
             {/* Sidebar 4 Percakapan (tersembunyi di mobile) */}
             <aside className="rp-device-sidebar">
-              {CONVERSATIONS.map((c) => (
+              {conversations.map((c) => (
                 <div
                   key={c.name}
                   className={`rp-conv-item ${c.active ? 'rp-conv-item-active' : ''}`}
@@ -221,8 +232,9 @@ export function HeroMockup3D() {
                     lineHeight: 1.6,
                   }}
                 >
-                  Halo kak, mau tanya nomor resi untuk pesanan #RP-9921 kemarin sudah dikirim belum
-                  ya?
+                  {isEn
+                    ? 'Hi, could you check the tracking number for yesterday’s order #RP-9921? Has it shipped yet?'
+                    : 'Halo kak, mau tanya nomor resi untuk pesanan #RP-9921 kemarin sudah dikirim belum ya?'}
                   <div
                     style={{
                       marginTop: '6px',
@@ -257,11 +269,23 @@ export function HeroMockup3D() {
                     lineHeight: 1.6,
                   }}
                 >
-                  Halo Pak Budi! Pesanan #RP-9921 sudah dikirim via J&amp;T, resi{' '}
-                  <span style={{ fontFamily: 'var(--rp-font-mono)', fontWeight: 500, color: 'var(--rp-jade)' }}>
-                    JT881928301
-                  </span>
-                  . Estimasi tiba besok siang ya 🙏
+                  {isEn ? (
+                    <>
+                      Hi Mr. Budi! Order #RP-9921 has shipped via J&amp;T, tracking{' '}
+                      <span style={{ fontFamily: 'var(--rp-font-mono)', fontWeight: 500, color: 'var(--rp-jade)' }}>
+                        JT881928301
+                      </span>
+                      . Estimated arrival tomorrow afternoon 🙏
+                    </>
+                  ) : (
+                    <>
+                      Halo Pak Budi! Pesanan #RP-9921 sudah dikirim via J&amp;T, resi{' '}
+                      <span style={{ fontFamily: 'var(--rp-font-mono)', fontWeight: 500, color: 'var(--rp-jade)' }}>
+                        JT881928301
+                      </span>
+                      . Estimasi tiba besok siang ya 🙏
+                    </>
+                  )}
                   <div
                     style={{
                       marginTop: '6px',
@@ -349,7 +373,9 @@ export function HeroMockup3D() {
           WA
         </span>
         <div>
-          <div style={{ fontSize: '12px', fontWeight: 500, color: 'var(--rp-heading)' }}>Pesan baru masuk</div>
+          <div style={{ fontSize: '12px', fontWeight: 500, color: 'var(--rp-heading)' }}>
+            {isEn ? 'New incoming message' : 'Pesan baru masuk'}
+          </div>
           <div
             style={{
               fontFamily: 'var(--rp-font-mono)',
@@ -384,7 +410,7 @@ export function HeroMockup3D() {
             color: 'var(--rp-muted)',
           }}
         >
-          Waktu respon
+          {isEn ? 'Response time' : 'Waktu respon'}
         </div>
         <div
           style={{
@@ -409,7 +435,7 @@ export function HeroMockup3D() {
             color: 'var(--rp-jade)',
           }}
         >
-          Delegasi otomatis
+          {isEn ? 'Auto-delegation' : 'Delegasi otomatis'}
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
@@ -9,13 +9,18 @@
   <script>
     (function () {
       var theme = 'light';
+      var locale = 'id';
       try {
         var stored = localStorage.getItem('theme');
         if (stored === 'dark' || stored === 'light') theme = stored;
+        var storedLocale = localStorage.getItem('locale');
+        if (storedLocale === 'en' || storedLocale === 'id') locale = storedLocale;
       } catch (e) {}
       var isDark = theme === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
       document.documentElement.dataset.theme = theme;
+      document.documentElement.lang = locale;
+      document.documentElement.dataset.locale = locale;
       var cs = document.querySelector('meta[name="color-scheme"]');
       if (cs) cs.content = theme;
       var tc = document.querySelector('meta[name="theme-color"]');

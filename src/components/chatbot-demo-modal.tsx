@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useChatbotDemoModal } from '../context/chatbot-demo-context';
+import { useLanguage } from '../context/language-context';
 import {
   DEMO_INDUSTRIES,
   N8N_WEBHOOK_URL,
@@ -28,6 +29,8 @@ interface ChatBubble {
 
 export function ChatbotDemoModal() {
   const { isOpen, closeModal } = useChatbotDemoModal();
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const threadRef = useRef<HTMLDivElement>(null);
   const typingTimerRef = useRef<number | null>(null);
@@ -116,7 +119,9 @@ export function ChatbotDemoModal() {
     setMessages([]);
     const firstName = leadData.nama.trim().split(/\s+/)[0] || leadData.nama;
     queueBotReply(
-      `Halo ${firstName}! 👋 Saya AI CS untuk ${leadData.bisnis}. Coba bertanya seperti pelanggan Anda biasanya — atau pilih contoh di bawah.`,
+      isEn
+        ? `Hi ${firstName}! 👋 I’m the AI CS assistant for ${leadData.bisnis}. Try asking a question like your customers usually do — or pick an example below.`
+        : `Halo ${firstName}! 👋 Saya AI CS untuk ${leadData.bisnis}. Coba bertanya seperti pelanggan Anda biasanya — atau pilih contoh di bawah.`,
       450
     );
   };
@@ -225,6 +230,7 @@ export function ChatbotDemoModal() {
             bisnis: lead.bisnis,
             nama: lead.nama,
             telepon: lead.telepon,
+            locale,
             session_id: sessionIdRef.current || `demo-${activeIndustry.id}`,
           }),
           signal: controller.signal,
@@ -266,7 +272,9 @@ export function ChatbotDemoModal() {
     setChatInput('');
     await dispatchChatMessage(
       text,
-      `Terima kasih! Di versi penuh, AI akan menjawab "${text}" berdasarkan data ${lead.bisnis}. Tim kami akan menghubungi Anda via WhatsApp untuk demo lengkap.`
+      isEn
+        ? `Thank you! In the full version, AI will answer "${text}" using ${lead.bisnis}’s live knowledge base. Our team will reach out via WhatsApp for a full walkthrough.`
+        : `Terima kasih! Di versi penuh, AI akan menjawab "${text}" berdasarkan data ${lead.bisnis}. Tim kami akan menghubungi Anda via WhatsApp untuk demo lengkap.`
     );
   };
 
@@ -309,16 +317,16 @@ export function ChatbotDemoModal() {
           </div>
 
           {/* Penanda Langkah */}
-          <ol className="rp-demo-steps" aria-label="Langkah demo">
+          <ol className="rp-demo-steps" aria-label={isEn ? 'Demo steps' : 'Langkah demo'}>
             <li style={{ color: step === 1 ? 'var(--rp-jade)' : 'var(--rp-muted)' }}>
-              01 Kenalan
+              {isEn ? '01 About you' : '01 Kenalan'}
             </li>
             <li
               aria-hidden="true"
               style={{ width: '2rem', height: '1px', backgroundColor: 'var(--rp-border-strong)' }}
             />
             <li style={{ color: step === 2 ? 'var(--rp-jade)' : 'var(--rp-muted)' }}>
-              02 Coba chat
+              {isEn ? '02 Try chat' : '02 Coba chat'}
             </li>
           </ol>
 
@@ -326,7 +334,7 @@ export function ChatbotDemoModal() {
             ref={closeBtnRef}
             type="button"
             onClick={closeModal}
-            aria-label="Tutup demo"
+            aria-label={isEn ? 'Close demo' : 'Tutup demo'}
             className="rp-demo-close"
           >
             &#10005;
@@ -342,12 +350,14 @@ export function ChatbotDemoModal() {
                 <div>
                   <div className="rp-demo-eyebrow">
                     <span className="rp-demo-eyebrow-line" aria-hidden="true" />
-                    <span>Sebelum mulai</span>
+                    <span>{isEn ? 'Before we start' : 'Sebelum mulai'}</span>
                   </div>
                   <h2 className="rp-demo-h2">
-                    Rasakan AI CS
+                    {isEn ? 'Experience AI CS' : 'Rasakan AI CS'}
                     <br />
-                    <span className="rp-demo-jade-italic">untuk bisnis Anda.</span>
+                    <span className="rp-demo-jade-italic">
+                      {isEn ? 'for your business.' : 'untuk bisnis Anda.'}
+                    </span>
                   </h2>
                   <p
                     style={{
@@ -358,23 +368,24 @@ export function ChatbotDemoModal() {
                       color: 'var(--rp-mist)',
                     }}
                   >
-                    Ceritakan sedikit tentang bisnis Anda — percakapan demo akan menyesuaikan dengan
-                    industri yang Anda pilih.
+                    {isEn
+                      ? 'Tell us a little about your business — the demo conversation will adapt to the industry you choose.'
+                      : 'Ceritakan sedikit tentang bisnis Anda — percakapan demo akan menyesuaikan dengan industri yang Anda pilih.'}
                   </p>
                 </div>
 
                 <ul className="rp-demo-perks">
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <span style={{ color: 'var(--rp-jade)' }} aria-hidden="true">&#8627;</span>
-                    <span>Gratis, tanpa kartu kredit</span>
+                    <span>{isEn ? 'Free, no credit card required' : 'Gratis, tanpa kartu kredit'}</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <span style={{ color: 'var(--rp-jade)' }} aria-hidden="true">&#8627;</span>
-                    <span>Simulasi sesuai industri Anda</span>
+                    <span>{isEn ? 'Tailored to your industry' : 'Simulasi sesuai industri Anda'}</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <span style={{ color: 'var(--rp-jade)' }} aria-hidden="true">&#8627;</span>
-                    <span>Data aman, sesuai UU PDP</span>
+                    <span>{isEn ? 'Secure data, PDP Law compliant' : 'Data aman, sesuai UU PDP'}</span>
                   </li>
                 </ul>
               </div>
@@ -382,12 +393,15 @@ export function ChatbotDemoModal() {
               {/* Kanan: Form */}
               <form onSubmit={handleLeadSubmit} noValidate className="rp-demo-form-col">
                 <h2 className="rp-demo-h2-mobile">
-                  Rasakan AI CS <span className="rp-demo-jade-italic">untuk bisnis Anda.</span>
+                  {isEn ? 'Experience AI CS ' : 'Rasakan AI CS '}
+                  <span className="rp-demo-jade-italic">
+                    {isEn ? 'for your business.' : 'untuk bisnis Anda.'}
+                  </span>
                 </h2>
 
                 <div className="rp-demo-fields-grid">
                   <label>
-                    <span className="rp-demo-label">Nama lengkap</span>
+                    <span className="rp-demo-label">{isEn ? 'Full name' : 'Nama lengkap'}</span>
                     <input
                       name="nama"
                       autoComplete="name"
@@ -400,11 +414,15 @@ export function ChatbotDemoModal() {
                       className={`rp-demo-input ${errors.nama ? 'is-invalid' : ''}`}
                       required
                     />
-                    {errors.nama && <span className="rp-demo-err">Nama wajib diisi.</span>}
+                    {errors.nama && (
+                      <span className="rp-demo-err">
+                        {isEn ? 'Full name is required.' : 'Nama wajib diisi.'}
+                      </span>
+                    )}
                   </label>
 
                   <label>
-                    <span className="rp-demo-label">Nomor WhatsApp</span>
+                    <span className="rp-demo-label">{isEn ? 'WhatsApp number' : 'Nomor WhatsApp'}</span>
                     <div className="rp-demo-phone-wrap">
                       <span className="rp-demo-phone-prefix">+62</span>
                       <input
@@ -437,16 +455,20 @@ export function ChatbotDemoModal() {
                       />
                     </div>
                     {errors.telepon && (
-                      <span className="rp-demo-err">Masukkan nomor yang valid (9–13 digit).</span>
+                      <span className="rp-demo-err">
+                        {isEn
+                          ? 'Enter a valid number (9–13 digits).'
+                          : 'Masukkan nomor yang valid (9–13 digit).'}
+                      </span>
                     )}
                   </label>
 
                   <label className="rp-demo-field-full">
-                    <span className="rp-demo-label">Nama bisnis</span>
+                    <span className="rp-demo-label">{isEn ? 'Business name' : 'Nama bisnis'}</span>
                     <input
                       name="bisnis"
                       autoComplete="organization"
-                      placeholder="Toko Sinar Jaya"
+                      placeholder={isEn ? 'Acme Retail Group' : 'Toko Sinar Jaya'}
                       value={bisnis}
                       onChange={(e) => {
                         setBisnis(e.target.value);
@@ -455,13 +477,17 @@ export function ChatbotDemoModal() {
                       className={`rp-demo-input ${errors.bisnis ? 'is-invalid' : ''}`}
                       required
                     />
-                    {errors.bisnis && <span className="rp-demo-err">Nama bisnis wajib diisi.</span>}
+                    {errors.bisnis && (
+                      <span className="rp-demo-err">
+                        {isEn ? 'Business name is required.' : 'Nama bisnis wajib diisi.'}
+                      </span>
+                    )}
                   </label>
                 </div>
 
                 {/* Industri Chips */}
                 <fieldset style={{ marginTop: '2rem', border: 0, padding: 0 }}>
-                  <legend className="rp-demo-label">Industri</legend>
+                  <legend className="rp-demo-label">{isEn ? 'Industry' : 'Industri'}</legend>
                   <div className="rp-demo-chips">
                     {DEMO_INDUSTRIES.map((ind) => {
                       const active = selectedIndustryId === ind.id;
@@ -476,13 +502,15 @@ export function ChatbotDemoModal() {
                           className={`rp-demo-chip ${active ? 'is-on' : ''}`}
                           aria-pressed={active}
                         >
-                          {ind.label}
+                          {isEn ? ind.labelEn : ind.label}
                         </button>
                       );
                     })}
                   </div>
                   {errors.industri && (
-                    <span className="rp-demo-err">Pilih salah satu industri.</span>
+                    <span className="rp-demo-err">
+                      {isEn ? 'Please select an industry.' : 'Pilih salah satu industri.'}
+                    </span>
                   )}
                 </fieldset>
 
@@ -521,25 +549,51 @@ export function ChatbotDemoModal() {
                     style={{ marginTop: '3px', width: '16px', height: '16px', accentColor: 'var(--rp-jade)' }}
                   />
                   <span>
-                    Saya setuju data ini digunakan Respon Pintar untuk menghubungi saya terkait
-                    demo, sesuai{' '}
-                    <Link
-                      to="/privacy"
-                      onClick={closeModal}
-                      style={{
-                        color: 'var(--rp-heading)',
-                        textDecoration: 'underline',
-                        textUnderlineOffset: '4px',
-                        textDecorationColor: 'var(--rp-jade-border)',
-                      }}
-                    >
-                      Kebijakan Privasi
-                    </Link>
-                    .
+                    {isEn ? (
+                      <>
+                        I agree that Respon Pintar may use this information to contact me regarding
+                        the demo, in accordance with the{' '}
+                        <Link
+                          to="/privacy"
+                          onClick={closeModal}
+                          style={{
+                            color: 'var(--rp-heading)',
+                            textDecoration: 'underline',
+                            textUnderlineOffset: '4px',
+                            textDecorationColor: 'var(--rp-jade-border)',
+                          }}
+                        >
+                          Privacy Policy
+                        </Link>
+                        .
+                      </>
+                    ) : (
+                      <>
+                        Saya setuju data ini digunakan Respon Pintar untuk menghubungi saya terkait
+                        demo, sesuai{' '}
+                        <Link
+                          to="/privacy"
+                          onClick={closeModal}
+                          style={{
+                            color: 'var(--rp-heading)',
+                            textDecoration: 'underline',
+                            textUnderlineOffset: '4px',
+                            textDecorationColor: 'var(--rp-jade-border)',
+                          }}
+                        >
+                          Kebijakan Privasi
+                        </Link>
+                        .
+                      </>
+                    )}
                   </span>
                 </label>
                 {errors.setuju && (
-                  <span className="rp-demo-err">Centang persetujuan untuk melanjutkan.</span>
+                  <span className="rp-demo-err">
+                    {isEn
+                      ? 'Please check the consent box to continue.'
+                      : 'Centang persetujuan untuk melanjutkan.'}
+                  </span>
                 )}
 
                 {/* Submit Row */}
@@ -549,7 +603,15 @@ export function ChatbotDemoModal() {
                     disabled={submitting}
                     className="rp-demo-submit-btn"
                   >
-                    <span>{submitting ? 'Menyiapkan demo…' : 'Mulai demo'}</span>
+                    <span>
+                      {submitting
+                        ? isEn
+                          ? 'Preparing demo…'
+                          : 'Menyiapkan demo…'
+                        : isEn
+                          ? 'Start demo'
+                          : 'Mulai demo'}
+                    </span>
                     <span className="rp-demo-submit-circle" aria-hidden="true">&rarr;</span>
                   </button>
                   <span
@@ -561,7 +623,7 @@ export function ChatbotDemoModal() {
                       color: 'var(--rp-muted)',
                     }}
                   >
-                    &plusmn; 30 detik
+                    &plusmn; {isEn ? '30 seconds' : '30 detik'}
                   </span>
                 </div>
               </form>
@@ -581,9 +643,9 @@ export function ChatbotDemoModal() {
                     marginBottom: '1.25rem',
                   }}
                 >
-                  Industri
+                  {isEn ? 'Industries' : 'Industri'}
                 </div>
-                <nav aria-label="Pilih industri simulasi">
+                <nav aria-label={isEn ? 'Choose simulation industry' : 'Pilih industri simulasi'}>
                   {DEMO_INDUSTRIES.map((ind, idx) => {
                     const isCurrent = activeIndustry?.id === ind.id;
                     return (
@@ -597,7 +659,7 @@ export function ChatbotDemoModal() {
                         <span className="rp-demo-ind-num">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
-                        <span>{ind.label}</span>
+                        <span>{isEn ? ind.labelEn : ind.label}</span>
                       </button>
                     );
                   })}
@@ -624,7 +686,7 @@ export function ChatbotDemoModal() {
                           marginTop: '2px',
                         }}
                       >
-                        {activeIndustry?.label} · online
+                        {(isEn ? activeIndustry?.labelEn : activeIndustry?.label)} · online
                       </div>
                     </div>
                   </div>
@@ -638,7 +700,7 @@ export function ChatbotDemoModal() {
                       color: 'var(--rp-muted)',
                     }}
                   >
-                    {N8N_CHAT_WEBHOOK_URL ? 'AI Live' : 'Simulasi'}
+                    {N8N_CHAT_WEBHOOK_URL ? 'AI Live' : isEn ? 'Simulation' : 'Simulasi'}
                   </span>
                 </div>
 
@@ -656,7 +718,11 @@ export function ChatbotDemoModal() {
                   ))}
 
                   {isTyping && (
-                    <div className="rp-demo-typing" role="status" aria-label="AI sedang mengetik">
+                    <div
+                      className="rp-demo-typing"
+                      role="status"
+                      aria-label={isEn ? 'AI is typing' : 'AI sedang mengetik'}
+                    >
                       <span className="rp-demo-dot" />
                       <span className="rp-demo-dot" />
                       <span className="rp-demo-dot" />
@@ -667,7 +733,7 @@ export function ChatbotDemoModal() {
                 {/* Chip Contoh Pertanyaan */}
                 {activeIndustry && (
                   <div className="rp-demo-quick">
-                    {activeIndustry.samples.map(([ask, ans]) => (
+                    {(isEn ? activeIndustry.samplesEn : activeIndustry.samples).map(([ask, ans]) => (
                       <button
                         key={ask}
                         type="button"
@@ -685,15 +751,19 @@ export function ChatbotDemoModal() {
                   <input
                     value={chatInput}
                     onChange={(e) => setChatInput(e.target.value)}
-                    placeholder="Tulis pertanyaan seperti pelanggan Anda…"
+                    placeholder={
+                      isEn
+                        ? 'Type a question like your customer…'
+                        : 'Tulis pertanyaan seperti pelanggan Anda…'
+                    }
                     autoComplete="off"
-                    aria-label="Tulis pesan untuk AI demo"
+                    aria-label={isEn ? 'Write a message for the AI demo' : 'Tulis pesan untuk AI demo'}
                     className="rp-demo-composer-input"
                   />
                   <button
                     type="submit"
                     disabled={!chatInput.trim() || isTyping}
-                    aria-label="Kirim"
+                    aria-label={isEn ? 'Send' : 'Kirim'}
                     className="rp-demo-send-btn"
                   >
                     &rarr;

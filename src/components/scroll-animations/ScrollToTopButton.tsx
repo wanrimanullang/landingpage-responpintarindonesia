@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useLanguage } from '../../context/language-context';
 
 /**
  * Tombol melayang "Kembali ke atas" dengan cincin progres scroll jade.
@@ -9,6 +10,8 @@ export function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
   const prefersReduced = useReducedMotion();
+  const { locale } = useLanguage();
+  const label = locale === 'en' ? 'Back to top' : 'Kembali ke atas';
 
   useEffect(() => {
     const onScroll = () => {
@@ -41,8 +44,8 @@ export function ScrollToTopButton() {
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label="Kembali ke atas"
-      title="Kembali ke atas"
+      aria-label={label}
+      title={label}
       className={`rp-no-print rp-scroll-top-btn ${visible ? 'is-visible' : ''}`}
       style={{
         transition: prefersReduced

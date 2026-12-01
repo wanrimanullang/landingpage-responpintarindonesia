@@ -3,6 +3,7 @@
 import React from 'react';
 import { Reveal } from './scroll-animations';
 import { BentoCard } from './features/BentoCard';
+import { useLanguage } from '../context/language-context';
 import {
   UnifiedInboxVisual,
   OfficialApiVisual,
@@ -14,6 +15,9 @@ import {
 import './features-bento.css';
 
 export function FeaturesSection() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
+
   return (
     <section id="features" className="rp-bento-section">
       {/* Atmosfer: cahaya radial jade + grid 88px + tekstur grain */}
@@ -31,17 +35,17 @@ export function FeaturesSection() {
             <Reveal variant="fade" duration={0.65}>
               <div className="rp-bento-eyebrow">
                 <span className="rp-bento-eyebrow-line" aria-hidden="true" />
-                <span>Kapabilitas</span>
+                <span>{isEn ? 'Capabilities' : 'Kapabilitas'}</span>
                 <span className="rp-bento-eyebrow-count">/ 06</span>
               </div>
             </Reveal>
 
             <Reveal variant="slide-up" delay={0.08} duration={0.75}>
               <h2 className="rp-bento-title">
-                Satu ruang,
+                {isEn ? 'One workspace,' : 'Satu ruang,'}
                 <br />
                 <span className="rp-bento-accent rp-bento-accent-jade">
-                  seribu percakapan.
+                  {isEn ? 'a thousand conversations.' : 'seribu percakapan.'}
                 </span>
               </h2>
             </Reveal>
@@ -49,8 +53,9 @@ export function FeaturesSection() {
 
           <Reveal variant="slide-up" delay={0.16} duration={0.75} className="rp-bento-header-desc">
             <p className="m-0">
-              Enam fondasi yang membuat tim CS Anda bergerak seperti orkestra - tenang di permukaan,
-              presisi di setiap ketukan.
+              {isEn
+                ? 'Six core foundations that make your customer service team move like an orchestra — calm on the surface, precise on every beat.'
+                : 'Enam fondasi yang membuat tim CS Anda bergerak seperti orkestra - tenang di permukaan, presisi di setiap ketukan.'}
             </p>
           </Reveal>
         </header>
@@ -74,18 +79,23 @@ export function FeaturesSection() {
                 <div className="rp-card-bottom-grid">
                   <div>
                     <h3 className="rp-card-title-lg">
-                      Satu inbox,{' '}
-                      <span className="rp-bento-accent rp-bento-accent-soft">semua kanal.</span>
+                      {isEn ? 'One inbox, ' : 'Satu inbox, '}
+                      <span className="rp-bento-accent rp-bento-accent-soft">
+                        {isEn ? 'every channel.' : 'semua kanal.'}
+                      </span>
                     </h3>
                     <p className="rp-card-desc" style={{ maxWidth: '28rem' }}>
-                      WhatsApp, Instagram DM, Telegram, dan Live Chat menyatu dalam satu dasbor -
-                      tanpa bolak-balik login antar aplikasi.
+                      {isEn
+                        ? 'WhatsApp, Instagram DM, Telegram, and Live Chat unified in a single dashboard — no more switching between apps.'
+                        : 'WhatsApp, Instagram DM, Telegram, dan Live Chat menyatu dalam satu dasbor - tanpa bolak-balik login antar aplikasi.'}
                     </p>
                   </div>
                   <div className="rp-card-meta-right">
-                    4 KANAL
+                    {isEn ? '4 CHANNELS' : '4 KANAL'}
                     <br />
-                    <span style={{ color: 'var(--rp-jade)' }}>&rarr; 1 LAYAR</span>
+                    <span style={{ color: 'var(--rp-jade)' }}>
+                      &rarr; {isEn ? '1 SCREEN' : '1 LAYAR'}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -104,12 +114,15 @@ export function FeaturesSection() {
 
                 <div style={{ marginTop: 'auto' }}>
                   <h3 className="rp-card-title-md">
-                    WhatsApp Business{' '}
-                    <span className="rp-bento-accent rp-bento-accent-soft">resmi.</span>
+                    {isEn ? 'Official ' : 'WhatsApp Business '}
+                    <span className="rp-bento-accent rp-bento-accent-soft">
+                      {isEn ? 'WhatsApp Business.' : 'resmi.'}
+                    </span>
                   </h3>
                   <p className="rp-card-desc">
-                    Meta Cloud API dengan centang hijau, broadcast massal yang aman, dan webhook
-                    multi-nomor.
+                    {isEn
+                      ? 'Meta Cloud API with green-tick verification, compliant bulk broadcasts, and multi-number webhooks.'
+                      : 'Meta Cloud API dengan centang hijau, broadcast massal yang aman, dan webhook multi-nomor.'}
                   </p>
                   <div className="rp-tag-row">
                     <span className="rp-tag-pill">Verified</span>
@@ -133,12 +146,15 @@ export function FeaturesSection() {
 
                 <div style={{ marginTop: 'auto' }}>
                   <h3 className="rp-card-title-md">
-                    Delegasi{' '}
-                    <span className="rp-bento-accent rp-bento-accent-soft">otomatis.</span>
+                    {isEn ? 'Automated ' : 'Delegasi '}
+                    <span className="rp-bento-accent rp-bento-accent-soft">
+                      {isEn ? 'delegation.' : 'otomatis.'}
+                    </span>
                   </h3>
                   <p className="rp-card-desc">
-                    Round-robin ke agen yang aktif, per divisi atau keahlian. Tak ada lagi rebutan
-                    chat.
+                    {isEn
+                      ? 'Round-robin distribution to active agents by division or expertise. No more fighting over chats.'
+                      : 'Round-robin ke agen yang aktif, per divisi atau keahlian. Tak ada lagi rebutan chat.'}
                   </p>
                 </div>
               </div>
@@ -157,11 +173,15 @@ export function FeaturesSection() {
 
                 <div style={{ marginTop: 'auto' }}>
                   <h3 className="rp-card-title-md">
-                    Jawab dalam{' '}
-                    <span className="rp-bento-accent rp-bento-accent-soft">satu ketuk.</span>
+                    {isEn ? 'Reply in ' : 'Jawab dalam '}
+                    <span className="rp-bento-accent rp-bento-accent-soft">
+                      {isEn ? 'a single tap.' : 'satu ketuk.'}
+                    </span>
                   </h3>
                   <p className="rp-card-desc">
-                    Quick reply, katalog harga instan, dan auto-reply saat toko sudah tutup.
+                    {isEn
+                      ? 'Quick replies, instant price catalogs, and automated after-hours responses.'
+                      : 'Quick reply, katalog harga instan, dan auto-reply saat toko sudah tutup.'}
                   </p>
                 </div>
               </div>
@@ -180,12 +200,15 @@ export function FeaturesSection() {
 
                 <div style={{ marginTop: 'auto' }}>
                   <h3 className="rp-card-title-md">
-                    Kenali{' '}
-                    <span className="rp-bento-accent rp-bento-accent-soft">setiap pelanggan.</span>
+                    {isEn ? 'Know ' : 'Kenali '}
+                    <span className="rp-bento-accent rp-bento-accent-soft">
+                      {isEn ? 'every customer.' : 'setiap pelanggan.'}
+                    </span>
                   </h3>
                   <p className="rp-card-desc">
-                    Histori chat, riwayat order, dan catatan khusus - tersinkron ke e-commerce atau
-                    database Anda.
+                    {isEn
+                      ? 'Chat history, order records, and custom notes — synced directly with your e-commerce store or database.'
+                      : 'Histori chat, riwayat order, dan catatan khusus - tersinkron ke e-commerce atau database Anda.'}
                   </p>
                 </div>
               </div>
@@ -201,13 +224,16 @@ export function FeaturesSection() {
                     <span>06 - Analytics &amp; SLA</span>
                   </div>
                   <h3 className="rp-card-title-lg" style={{ marginTop: '2rem' }}>
-                    Ukur yang{' '}
-                    <span className="rp-bento-accent rp-bento-accent-jade">benar-benar</span>{' '}
-                    penting.
+                    {isEn ? 'Measure what ' : 'Ukur yang '}
+                    <span className="rp-bento-accent rp-bento-accent-jade">
+                      {isEn ? 'truly' : 'benar-benar'}
+                    </span>{' '}
+                    {isEn ? 'matters.' : 'penting.'}
                   </h3>
                   <p className="rp-card-desc" style={{ maxWidth: '24rem' }}>
-                    Waktu respon, CSAT, volume per jam, dan produktivitas tim - transparan,
-                    real-time.
+                    {isEn
+                      ? 'Response times, CSAT, hourly volume, and team productivity — transparent and real-time.'
+                      : 'Waktu respon, CSAT, volume per jam, dan produktivitas tim - transparan, real-time.'}
                   </p>
                 </div>
 
@@ -217,7 +243,9 @@ export function FeaturesSection() {
                       <div className="rp-stat-value">
                         42<span className="rp-stat-unit">s</span>
                       </div>
-                      <div className="rp-stat-label">Rata-rata respon</div>
+                      <div className="rp-stat-label">
+                        {isEn ? 'Avg. response' : 'Rata-rata respon'}
+                      </div>
                     </div>
                     <div className="rp-stat-cell">
                       <div className="rp-stat-value">4.9</div>
@@ -227,7 +255,9 @@ export function FeaturesSection() {
                       <div className="rp-stat-value rp-stat-value-jade">
                         98.7<span className="rp-stat-unit">%</span>
                       </div>
-                      <div className="rp-stat-label">SLA terpenuhi</div>
+                      <div className="rp-stat-label">
+                        {isEn ? 'SLA met' : 'SLA terpenuhi'}
+                      </div>
                     </div>
                   </div>
 

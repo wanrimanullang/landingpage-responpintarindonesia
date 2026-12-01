@@ -3,6 +3,7 @@
 import React from 'react';
 import { MARQUEE_CLIENTS, type MarqueeClient } from '../config/clients-marquee';
 import { Reveal } from './scroll-animations';
+import { useLanguage } from '../context/language-context';
 import './logo-marquee.css';
 
 interface LogoStripProps {
@@ -61,12 +62,17 @@ function MarqueeRow({
 }
 
 export function LogoStrip({ className = '' }: LogoStripProps) {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   const half = Math.ceil(MARQUEE_CLIENTS.length / 2);
   const row1 = MARQUEE_CLIENTS.slice(0, half);
   const row2 = MARQUEE_CLIENTS.slice(half);
 
   return (
-    <section aria-label="Klien dan Partner" className={`rp-clients-section ${className}`}>
+    <section
+      aria-label={isEn ? 'Clients and Partners' : 'Klien dan Partner'}
+      className={`rp-clients-section ${className}`}
+    >
       {/* Atmosfer: radial jade kanan atas + grid 88px + grain */}
       <div aria-hidden="true" className="rp-clients-atmosphere">
         <div className="rp-clients-aurora-tr" />
@@ -81,23 +87,26 @@ export function LogoStrip({ className = '' }: LogoStripProps) {
             <Reveal variant="fade" duration={0.65}>
               <div className="rp-clients-eyebrow">
                 <span className="rp-clients-eyebrow-line" aria-hidden="true" />
-                <span>Klien &amp; Partner</span>
+                <span>{isEn ? 'Clients & Partners' : 'Klien & Partner'}</span>
               </div>
             </Reveal>
 
             <Reveal variant="slide-up" delay={0.08} duration={0.75}>
               <h2 className="rp-clients-title">
-                Dipercaya mereka
+                {isEn ? 'Trusted by teams' : 'Dipercaya mereka'}
                 <br />
-                <span className="rp-clients-title-accent">yang tak boleh lambat.</span>
+                <span className="rp-clients-title-accent">
+                  {isEn ? 'who can’t afford to wait.' : 'yang tak boleh lambat.'}
+                </span>
               </h2>
             </Reveal>
           </div>
 
           <Reveal variant="slide-up" delay={0.16} duration={0.75} className="rp-clients-header-desc">
             <p className="m-0">
-              Dari pengembang properti, logistik, hingga BUMN — setiap hari mereka menyerahkan
-              ribuan percakapan pelanggannya kepada Respon Pintar.
+              {isEn
+                ? 'From property developers and logistics leaders to state-owned enterprises — every day they entrust thousands of customer conversations to Respon Pintar.'
+                : 'Dari pengembang properti, logistik, hingga BUMN — setiap hari mereka menyerahkan ribuan percakapan pelanggannya kepada Respon Pintar.'}
             </p>
           </Reveal>
         </header>
@@ -112,11 +121,13 @@ export function LogoStrip({ className = '' }: LogoStripProps) {
       {/* Baris Bawah */}
       <div className="rp-clients-container rp-clients-bottom">
         <p className="rp-clients-footnote">
-          * Beberapa klien enterprise tidak ditampilkan atas permintaan kerahasiaan.
+          {isEn
+            ? '* Several enterprise clients are omitted upon confidentiality request.'
+            : '* Beberapa klien enterprise tidak ditampilkan atas permintaan kerahasiaan.'}
         </p>
         <a href="#use-cases" className="rp-clients-cta">
           <span className="rp-clients-cta-line" aria-hidden="true" />
-          <span>Lihat studi kasus</span>
+          <span>{isEn ? 'View case studies' : 'Lihat studi kasus'}</span>
           <span className="rp-clients-cta-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </div>

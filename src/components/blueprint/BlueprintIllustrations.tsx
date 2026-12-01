@@ -1,7 +1,10 @@
 import React from 'react';
+import { useLanguage } from '../../context/language-context';
 
 /** BP-01 Retail: kotak paket isometrik + garis ukur + label RESI·JX0921 + rute putus-putus jade */
 export function RetailBlueprintVisual() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   return (
     <svg
       viewBox="0 0 220 170"
@@ -44,7 +47,7 @@ export function RetailBlueprintVisual() {
         fill="var(--rp-mist)"
         letterSpacing="1"
       >
-        RESI·JX0921
+        {isEn ? 'TRACK·JX0921' : 'RESI·JX0921'}
       </text>
     </svg>
   );
@@ -52,6 +55,8 @@ export function RetailBlueprintVisual() {
 
 /** BP-02 Finance: corong 3 tingkat horizontal menyempit menuju ACCOUNT MANAGER */
 export function FinanceBlueprintVisual() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   return (
     <svg viewBox="0 0 260 120" className="my-8 w-full" fill="none" aria-hidden="true">
       <g stroke="var(--rp-svg-stroke)" strokeOpacity="0.24">
@@ -73,9 +78,9 @@ export function FinanceBlueprintVisual() {
         fill="var(--rp-mist)"
         letterSpacing="1"
       >
-        <text x="10" y="9">100 LEAD</text>
-        <text x="45" y="39">32 TERKUALIFIKASI</text>
-        <text x="85" y="69">8 PRIORITAS</text>
+        <text x="10" y="9">{isEn ? '100 LEADS' : '100 LEAD'}</text>
+        <text x="45" y="39">{isEn ? '32 QUALIFIED' : '32 TERKUALIFIKASI'}</text>
+        <text x="85" y="69">{isEn ? '8 PRIORITY' : '8 PRIORITAS'}</text>
         <text x="148" y="107" fill="var(--rp-jade)">&#8594; ACCOUNT MANAGER</text>
       </g>
     </svg>
@@ -116,6 +121,8 @@ export function EducationBlueprintVisual() {
 
 /** BP-04 Healthcare: garis EKG jade melintasi titik kalender + kotak H-1 + PENGINGAT TERKIRIM */
 export function HealthcareBlueprintVisual() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   const cols = [40, 100, 160, 220, 280, 340, 400, 460, 520];
   return (
     <svg viewBox="0 0 600 120" className="my-8 w-full" fill="none" aria-hidden="true">
@@ -149,7 +156,7 @@ export function HealthcareBlueprintVisual() {
         fontSize="9"
         fill="var(--rp-jade)"
       >
-        H-1
+        {isEn ? 'D-1' : 'H-1'}
       </text>
       <text
         x="436"
@@ -159,7 +166,7 @@ export function HealthcareBlueprintVisual() {
         fill="var(--rp-mist)"
         letterSpacing="1"
       >
-        PENGINGAT TERKIRIM
+        {isEn ? 'REMINDER SENT' : 'PENGINGAT TERKIRIM'}
       </text>
     </svg>
   );

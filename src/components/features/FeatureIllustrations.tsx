@@ -1,5 +1,6 @@
 import React from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useLanguage } from '../../context/language-context';
 
 /** 01 — Unified Inbox: 4 kanal (WA, IG, TG, WEB) mengalir ke titik jade berdenyut dengan orbit putus-putus */
 export function UnifiedInboxVisual() {
@@ -167,18 +168,20 @@ export function RoutingVisual() {
 
 /** 04 — Quick Action: 3 baris command monospace dengan baris tengah aktif jade */
 export function QuickActionVisual() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   return (
     <div className="rp-cmd-list" aria-hidden="true">
       <div className="rp-cmd-row">
-        <span>/harga</span>
+        <span>{isEn ? '/pricing' : '/harga'}</span>
         <span style={{ fontSize: '10px' }}>&#8984;1</span>
       </div>
       <div className="rp-cmd-row rp-cmd-row-active">
-        <span>/ongkir-jabodetabek</span>
+        <span>{isEn ? '/shipping-rates' : '/ongkir-jabodetabek'}</span>
         <span style={{ fontSize: '10px' }}>&#9166;</span>
       </div>
       <div className="rp-cmd-row">
-        <span>/jam-buka</span>
+        <span>{isEn ? '/store-hours' : '/jam-buka'}</span>
         <span style={{ fontSize: '10px' }}>&#8984;3</span>
       </div>
     </div>
@@ -187,6 +190,8 @@ export function QuickActionVisual() {
 
 /** 05 — CRM Sync: avatar inisial + nama pelanggan + timeline order + ringkasan */
 export function CrmSyncVisual() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
   return (
     <div className="rp-crm-box" aria-hidden="true">
       <div className="rp-crm-profile">
@@ -202,7 +207,7 @@ export function CrmSyncVisual() {
               color: 'var(--rp-muted)',
             }}
           >
-            Pelanggan sejak 2023
+            {isEn ? 'Customer since 2023' : 'Pelanggan sejak 2023'}
           </div>
         </div>
       </div>
@@ -226,7 +231,7 @@ export function CrmSyncVisual() {
           color: 'var(--rp-muted)',
         }}
       >
-        <span>12 order</span>
+        <span>{isEn ? '12 orders' : '12 order'}</span>
         <span style={{ color: 'var(--rp-jade)', fontWeight: 500 }}>Rp 4,2 jt</span>
       </div>
     </div>

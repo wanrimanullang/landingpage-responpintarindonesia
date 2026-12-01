@@ -1,6 +1,10 @@
 import { FileText, ArrowRight, ExternalLink } from 'lucide-react';
+import { useLanguage } from '../../context/language-context';
 
 export function DeleteAccountSteps() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
+
   return (
     <section className="bg-[#111214]/90 border border-[rgba(244,245,247,0.08)] backdrop-blur-md rounded-2xl p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.4)] space-y-8">
       {/* Section Header */}
@@ -9,9 +13,13 @@ export function DeleteAccountSteps() {
           <FileText className="w-6 h-6" />
         </div>
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold mb-2 text-[#E9EBEF]">Panduan Cara Menghapus Akun</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-2 text-[#E9EBEF]">
+            {isEn ? 'How to Delete Your Account' : 'Panduan Cara Menghapus Akun'}
+          </h2>
           <p className="text-[#AEB4BD] text-sm sm:text-base leading-relaxed">
-            Pilih salah satu metode penghapusan akun di bawah ini sesuai dengan kenyamanan dan kondisi akses akun Anda.
+            {isEn
+              ? 'Choose one of the account deletion methods below depending on your preference and account access.'
+              : 'Pilih salah satu metode penghapusan akun di bawah ini sesuai dengan kenyamanan dan kondisi akses akun Anda.'}
           </p>
         </div>
       </div>
@@ -25,11 +33,15 @@ export function DeleteAccountSteps() {
               <span className="w-8 h-8 rounded-xl bg-[#8FE3B0]/15 border border-[#8FE3B0]/30 text-[#8FE3B0] text-sm flex items-center justify-center font-bold">
                 A
               </span>
-              <h3 className="font-bold text-lg text-[#E9EBEF]">Secara Mandiri via Dashboard</h3>
+              <h3 className="font-bold text-lg text-[#E9EBEF]">
+                {isEn ? 'Self-Service via Dashboard' : 'Secara Mandiri via Dashboard'}
+              </h3>
             </div>
 
             <p className="text-sm text-[#AEB4BD] leading-relaxed">
-              Metode tercepat jika Anda masih memiliki akses login aktif ke akun Respon Pintar:
+              {isEn
+                ? 'The fastest method if you still have active login access to your Respon Pintar account:'
+                : 'Metode tercepat jika Anda masih memiliki akses login aktif ke akun Respon Pintar:'}
             </p>
 
             <ol className="space-y-4 text-sm text-[#AEB4BD]">
@@ -38,7 +50,7 @@ export function DeleteAccountSteps() {
                   1
                 </span>
                 <span className="leading-relaxed">
-                  Buka dan login ke dashboard{' '}
+                  {isEn ? 'Open and sign in to ' : 'Buka dan login ke dashboard '}
                   <a
                     href="https://app.responpintar.com"
                     target="_blank"
@@ -54,7 +66,15 @@ export function DeleteAccountSteps() {
                   2
                 </span>
                 <span className="leading-relaxed">
-                  Buka menu <strong className="text-[#E9EBEF]">Profil / Pengaturan Akun</strong> di pojok kanan atas.
+                  {isEn ? (
+                    <>
+                      Open the <strong className="text-[#E9EBEF]">Profile / Account Settings</strong> menu in the top-right corner.
+                    </>
+                  ) : (
+                    <>
+                      Buka menu <strong className="text-[#E9EBEF]">Profil / Pengaturan Akun</strong> di pojok kanan atas.
+                    </>
+                  )}
                 </span>
               </li>
               <li className="flex items-start gap-3.5">
@@ -62,7 +82,15 @@ export function DeleteAccountSteps() {
                   3
                 </span>
                 <span className="leading-relaxed">
-                  Gulir ke bagian paling bawah pada menu <strong className="text-[#E9EBEF]">Zona Berbahaya (Danger Zone)</strong>.
+                  {isEn ? (
+                    <>
+                      Scroll to the bottom to the <strong className="text-[#E9EBEF]">Danger Zone</strong> section.
+                    </>
+                  ) : (
+                    <>
+                      Gulir ke bagian paling bawah pada menu <strong className="text-[#E9EBEF]">Zona Berbahaya (Danger Zone)</strong>.
+                    </>
+                  )}
                 </span>
               </li>
               <li className="flex items-start gap-3.5">
@@ -70,7 +98,15 @@ export function DeleteAccountSteps() {
                   4
                 </span>
                 <span className="leading-relaxed">
-                  Klik tombol <strong className="text-[#E9EBEF]">Hapus Akun Saya</strong> dan masukkan password akun untuk konfirmasi.
+                  {isEn ? (
+                    <>
+                      Click <strong className="text-[#E9EBEF]">Delete My Account</strong> and enter your account password to confirm.
+                    </>
+                  ) : (
+                    <>
+                      Klik tombol <strong className="text-[#E9EBEF]">Hapus Akun Saya</strong> dan masukkan password akun untuk konfirmasi.
+                    </>
+                  )}
                 </span>
               </li>
               <li className="flex items-start gap-3.5">
@@ -78,7 +114,9 @@ export function DeleteAccountSteps() {
                   5
                 </span>
                 <span className="leading-relaxed">
-                  Konfirmasi penghapusan. Akun Anda akan masuk masa tenggang selama 14 hari.
+                  {isEn
+                    ? 'Confirm deletion. Your account will enter a 14-day grace period.'
+                    : 'Konfirmasi penghapusan. Akun Anda akan masuk masa tenggang selama 14 hari.'}
                 </span>
               </li>
             </ol>
@@ -91,7 +129,7 @@ export function DeleteAccountSteps() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl border border-[rgba(244,245,247,0.2)] bg-transparent hover:bg-white/5 text-sm font-semibold text-[#E9EBEF] transition-all duration-200 w-full sm:w-auto"
             >
-              <span>Buka Dashboard Respon Pintar</span>
+              <span>{isEn ? 'Open Respon Pintar Dashboard' : 'Buka Dashboard Respon Pintar'}</span>
               <ExternalLink className="w-4 h-4 text-[#AEB4BD]" />
             </a>
           </div>
@@ -104,30 +142,40 @@ export function DeleteAccountSteps() {
               <span className="w-8 h-8 rounded-xl bg-[#8FE3B0]/15 border border-[#8FE3B0]/30 text-[#8FE3B0] text-sm flex items-center justify-center font-bold">
                 B
               </span>
-              <h3 className="font-bold text-lg text-[#E9EBEF]">Permintaan via Formulir Web / Email</h3>
+              <h3 className="font-bold text-lg text-[#E9EBEF]">
+                {isEn ? 'Request via Web Form / Email' : 'Permintaan via Formulir Web / Email'}
+              </h3>
             </div>
 
             <p className="text-sm text-[#AEB4BD] leading-relaxed">
-              Gunakan metode ini jika Anda lupa kredensial login atau telah meng-uninstall aplikasi dari perangkat:
+              {isEn
+                ? 'Use this method if you forgot your login credentials or have already uninstalled the app from your device:'
+                : 'Gunakan metode ini jika Anda lupa kredensial login atau telah meng-uninstall aplikasi dari perangkat:'}
             </p>
 
             <ul className="space-y-4 text-sm text-[#AEB4BD]">
               <li className="flex items-start gap-3.5">
                 <span className="text-[#8FE3B0] text-lg leading-none mt-0.5 flex-shrink-0">•</span>
                 <span className="leading-relaxed">
-                  Isi formulir pengajuan penghapusan akun yang tersedia di bagian bawah halaman ini.
+                  {isEn
+                    ? 'Complete the account deletion request form at the bottom of this page.'
+                    : 'Isi formulir pengajuan penghapusan akun yang tersedia di bagian bawah halaman ini.'}
                 </span>
               </li>
               <li className="flex items-start gap-3.5">
                 <span className="text-[#8FE3B0] text-lg leading-none mt-0.5 flex-shrink-0">•</span>
                 <span className="leading-relaxed">
-                  Tim verifikasi kami akan mengirimkan email konfirmasi ke alamat email terdaftar dalam 1–3 hari kerja.
+                  {isEn
+                    ? 'Our verification team will send a confirmation email to your registered address within 1–3 business days.'
+                    : 'Tim verifikasi kami akan mengirimkan email konfirmasi ke alamat email terdaftar dalam 1–3 hari kerja.'}
                 </span>
               </li>
               <li className="flex items-start gap-3.5">
                 <span className="text-[#8FE3B0] text-lg leading-none mt-0.5 flex-shrink-0">•</span>
                 <span className="leading-relaxed">
-                  Setelah verifikasi kepemilikan akun berhasil, akun Anda akan dijadwalkan untuk dihapus secara permanen.
+                  {isEn
+                    ? 'Once account ownership is verified, your account will be scheduled for permanent deletion.'
+                    : 'Setelah verifikasi kepemilikan akun berhasil, akun Anda akan dijadwalkan untuk dihapus secara permanen.'}
                 </span>
               </li>
             </ul>
@@ -138,7 +186,7 @@ export function DeleteAccountSteps() {
               href="#request-form"
               className="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#E9EBEF] text-[#0B0C0E] border border-white hover:bg-white text-sm font-semibold transition-all duration-200 w-full sm:w-auto shadow-sm"
             >
-              <span>Langsung ke Formulir Pengajuan</span>
+              <span>{isEn ? 'Go to Request Form' : 'Langsung ke Formulir Pengajuan'}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

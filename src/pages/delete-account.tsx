@@ -10,16 +10,22 @@ import {
   DeleteAccountSupport,
 } from '../components/delete-account';
 import BackgroundScene from '../components/showcase/BackgroundScene';
+import { useLanguage } from '../context/language-context';
 
 export default function DeleteAccountPage() {
+  const { locale } = useLanguage();
+  const isEn = locale === 'en';
+
   // Set page title for SEO and user clarity
   useEffect(() => {
     const originalTitle = document.title;
-    document.title = 'Hapus Akun & Data Pribadi | Respon Pintar (Omnichannel Platform)';
+    document.title = isEn
+      ? 'Delete Account & Personal Data | Respon Pintar (Omnichannel Platform)'
+      : 'Hapus Akun & Data Pribadi | Respon Pintar (Omnichannel Platform)';
     return () => {
       document.title = originalTitle;
     };
-  }, []);
+  }, [isEn]);
 
   return (
     <main className="landing-subpage bg-[#0B0C0E] text-[#E9EBEF] relative font-sans selection:bg-[#8FE3B0]/20 selection:text-[#8FE3B0]">
