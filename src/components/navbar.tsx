@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useChatbotDemoModal } from '../context/chatbot-demo-context';
+import { useTheme } from '../context/theme-context';
 import './hero-architectural.css';
 
 interface NavbarProps {
@@ -11,9 +12,13 @@ interface NavbarProps {
   toggleTheme?: () => void;
 }
 
-export function Navbar({}: NavbarProps = {}) {
+export function Navbar(props: NavbarProps = {}) {
   const { openModal } = useChatbotDemoModal();
+  const themeCtx = useTheme();
+  const activeTheme = props.theme ?? themeCtx.theme;
+  const handleToggleTheme = props.toggleTheme ?? themeCtx.toggleTheme;
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isDark = activeTheme === 'dark';
 
   return (
     <header className="rp-nav-header">
@@ -23,11 +28,11 @@ export function Navbar({}: NavbarProps = {}) {
           <svg viewBox="0 0 32 32" style={{ width: '32px', height: '32px' }} fill="none" aria-hidden="true">
             <path
               d="M6 5h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"
-              stroke="#3ee0a1"
+              stroke="var(--rp-jade)"
               strokeWidth="1.6"
               strokeLinejoin="round"
             />
-            <path d="M17.5 9 12 16h4l-1.5 5 5.5-7h-4l1.5-5Z" fill="#3ee0a1" />
+            <path d="M17.5 9 12 16h4l-1.5 5 5.5-7h-4l1.5-5Z" fill="var(--rp-jade)" />
           </svg>
           <span className="rp-nav-brand-text">
             Respon <span className="rp-nav-brand-accent">Pintar</span>
@@ -46,7 +51,7 @@ export function Navbar({}: NavbarProps = {}) {
                 width: '6px',
                 height: '6px',
                 borderRadius: '9999px',
-                backgroundColor: '#3ee0a1',
+                backgroundColor: 'var(--rp-jade)',
               }}
               aria-hidden="true"
             />
@@ -55,6 +60,17 @@ export function Navbar({}: NavbarProps = {}) {
 
         {/* Right Actions */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <button
+            type="button"
+            onClick={handleToggleTheme}
+            aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
+            title={isDark ? 'Mode terang' : 'Mode gelap'}
+            aria-pressed={isDark}
+            className="rp-theme-toggle"
+          >
+            {isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+          </button>
+
           <a
             href="https://crm.responpintar.com/auth/login"
             target="_blank"
@@ -104,10 +120,19 @@ export function Navbar({}: NavbarProps = {}) {
                 width: '6px',
                 height: '6px',
                 borderRadius: '9999px',
-                backgroundColor: '#3ee0a1',
+                backgroundColor: 'var(--rp-jade)',
               }}
               aria-hidden="true"
             />
+          </button>
+          <div className="rp-nav-mobile-divider" />
+          <button
+            type="button"
+            onClick={handleToggleTheme}
+            className="rp-nav-link rp-nav-mobile-theme"
+          >
+            {isDark ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+            <span>{isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}</span>
           </button>
         </div>
       )}

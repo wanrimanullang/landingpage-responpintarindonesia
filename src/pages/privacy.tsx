@@ -420,7 +420,7 @@ export default function PrivacyPage() {
               </a>
               <div className="rp-privacy-contact-row">
                 <span className="rp-privacy-contact-key">Alamat</span>
-                <span style={{ fontSize: '15px', color: 'rgba(255,255,255,0.7)', textAlign: 'right' }}>
+                <span style={{ fontSize: '15px', color: 'var(--rp-mist)', textAlign: 'right' }}>
                   Plaza Aminta 5th Fl/504, South Jakarta 12310
                 </span>
               </div>

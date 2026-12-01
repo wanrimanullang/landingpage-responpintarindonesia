@@ -76,7 +76,7 @@ export function HeroMockup3D() {
                 fontSize: '9px',
                 textTransform: 'uppercase',
                 letterSpacing: '0.22em',
-                color: 'rgba(255,255,255,0.36)',
+                color: 'var(--rp-muted)',
               }}
             >
               Omnichannel desk
@@ -90,7 +90,7 @@ export function HeroMockup3D() {
                 fontSize: '9px',
                 textTransform: 'uppercase',
                 letterSpacing: '0.2em',
-                color: 'rgba(62,224,161,0.85)',
+                color: 'var(--rp-jade)',
               }}
             >
               <span
@@ -98,7 +98,7 @@ export function HeroMockup3D() {
                   width: '6px',
                   height: '6px',
                   borderRadius: '9999px',
-                  backgroundColor: '#3ee0a1',
+                  backgroundColor: 'var(--rp-jade)',
                 }}
               />
               4 kanal
@@ -124,7 +124,8 @@ export function HeroMockup3D() {
                     <span
                       style={{
                         fontSize: '12px',
-                        color: c.active ? '#ffffff' : 'rgba(255,255,255,0.7)',
+                        color: c.active ? 'var(--rp-heading)' : 'var(--rp-text-soft)',
+                        fontWeight: c.active ? 500 : 400,
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',
@@ -139,9 +140,9 @@ export function HeroMockup3D() {
                         fontFamily: 'var(--rp-font-mono)',
                         fontSize: '8px',
                         backgroundColor: c.active
-                          ? 'rgba(62,224,161,0.15)'
-                          : 'rgba(255,255,255,0.06)',
-                        color: c.active ? '#3ee0a1' : 'rgba(255,255,255,0.5)',
+                          ? 'var(--rp-jade-soft)'
+                          : 'var(--rp-chip-bg)',
+                        color: c.active ? 'var(--rp-jade)' : 'var(--rp-muted)',
                       }}
                     >
                       {c.badge}
@@ -151,7 +152,7 @@ export function HeroMockup3D() {
                     style={{
                       marginTop: '4px',
                       fontSize: '11px',
-                      color: c.active ? 'rgba(255,255,255,0.48)' : 'rgba(255,255,255,0.35)',
+                      color: c.active ? 'var(--rp-mist)' : 'var(--rp-muted)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
@@ -170,19 +171,19 @@ export function HeroMockup3D() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  borderBottom: '1px solid rgba(255,255,255,0.06)',
+                  borderBottom: '1px solid var(--rp-border)',
                   paddingBottom: '1rem',
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '13px', color: '#ffffff' }}>Budi Santoso</div>
+                  <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--rp-heading)' }}>Budi Santoso</div>
                   <div
                     style={{
                       fontFamily: 'var(--rp-font-mono)',
                       fontSize: '9px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.18em',
-                      color: 'rgba(255,255,255,0.36)',
+                      color: 'var(--rp-muted)',
                       marginTop: '2px',
                     }}
                   >
@@ -193,13 +194,13 @@ export function HeroMockup3D() {
                   className="hidden sm:inline"
                   style={{
                     borderRadius: '9999px',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    border: '1px solid var(--rp-border-strong)',
                     padding: '4px 10px',
                     fontFamily: 'var(--rp-font-mono)',
                     fontSize: '9px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.15em',
-                    color: 'rgba(255,255,255,0.5)',
+                    color: 'var(--rp-muted)',
                   }}
                 >
                   Agent: Sarah
@@ -209,17 +210,15 @@ export function HeroMockup3D() {
               <div style={{ marginTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {/* Pesan Pelanggan */}
                 <div
-                  className="rp-seq"
+                  className="rp-seq rp-device-bubble-in"
                   style={{
                     animationDelay: '0.4s',
                     maxWidth: '86%',
                     borderRadius: '16px',
                     borderTopLeftRadius: '6px',
-                    backgroundColor: 'rgba(255,255,255,0.06)',
                     padding: '0.75rem 1rem',
                     fontSize: '12.5px',
                     lineHeight: 1.6,
-                    color: 'rgba(255,255,255,0.82)',
                   }}
                 >
                   Halo kak, mau tanya nomor resi untuk pesanan #RP-9921 kemarin sudah dikirim belum
@@ -230,7 +229,7 @@ export function HeroMockup3D() {
                       textAlign: 'right',
                       fontFamily: 'var(--rp-font-mono)',
                       fontSize: '9px',
-                      color: 'rgba(255,255,255,0.32)',
+                      color: 'var(--rp-muted)',
                     }}
                   >
                     14:02
@@ -246,23 +245,20 @@ export function HeroMockup3D() {
 
                 {/* Balasan Agen */}
                 <div
-                  className="rp-seq"
+                  className="rp-seq rp-device-bubble-out"
                   style={{
                     animationDelay: '2.8s',
                     marginLeft: 'auto',
                     maxWidth: '88%',
                     borderRadius: '16px',
                     borderTopRightRadius: '6px',
-                    border: '1px solid rgba(62,224,161,0.25)',
-                    backgroundColor: 'rgba(62,224,161,0.08)',
                     padding: '0.75rem 1rem',
                     fontSize: '12.5px',
                     lineHeight: 1.6,
-                    color: 'rgba(255,255,255,0.92)',
                   }}
                 >
                   Halo Pak Budi! Pesanan #RP-9921 sudah dikirim via J&amp;T, resi{' '}
-                  <span style={{ fontFamily: 'var(--rp-font-mono)', color: '#3ee0a1' }}>
+                  <span style={{ fontFamily: 'var(--rp-font-mono)', fontWeight: 500, color: 'var(--rp-jade)' }}>
                     JT881928301
                   </span>
                   . Estimasi tiba besok siang ya 🙏
@@ -272,7 +268,7 @@ export function HeroMockup3D() {
                       textAlign: 'right',
                       fontFamily: 'var(--rp-font-mono)',
                       fontSize: '9px',
-                      color: 'rgba(255,255,255,0.35)',
+                      color: 'var(--rp-muted)',
                     }}
                   >
                     14:02 · ✓✓
@@ -292,13 +288,14 @@ export function HeroMockup3D() {
                   <span
                     style={{
                       borderRadius: '9999px',
-                      border: '1px solid rgba(62,224,161,0.32)',
+                      border: '1px solid var(--rp-jade-border)',
+                      backgroundColor: 'var(--rp-jade-soft)',
                       padding: '4px 10px',
                       fontFamily: 'var(--rp-font-mono)',
                       fontSize: '9px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.15em',
-                      color: '#3ee0a1',
+                      color: 'var(--rp-jade)',
                     }}
                   >
                     Auto-track J&amp;T
@@ -306,13 +303,13 @@ export function HeroMockup3D() {
                   <span
                     style={{
                       borderRadius: '9999px',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      border: '1px solid var(--rp-border-strong)',
                       padding: '4px 10px',
                       fontFamily: 'var(--rp-font-mono)',
                       fontSize: '9px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.15em',
-                      color: 'rgba(255,255,255,0.5)',
+                      color: 'var(--rp-muted)',
                     }}
                   >
                     CRM sync ✓
@@ -342,23 +339,24 @@ export function HeroMockup3D() {
             width: '32px',
             height: '32px',
             borderRadius: '10px',
-            backgroundColor: 'rgba(62,224,161,0.15)',
+            backgroundColor: 'var(--rp-jade-soft)',
             fontFamily: 'var(--rp-font-mono)',
             fontSize: '9px',
-            color: '#3ee0a1',
+            fontWeight: 600,
+            color: 'var(--rp-jade)',
           }}
         >
           WA
         </span>
         <div>
-          <div style={{ fontSize: '12px', color: '#ffffff' }}>Pesan baru masuk</div>
+          <div style={{ fontSize: '12px', fontWeight: 500, color: 'var(--rp-heading)' }}>Pesan baru masuk</div>
           <div
             style={{
               fontFamily: 'var(--rp-font-mono)',
               fontSize: '9px',
               textTransform: 'uppercase',
               letterSpacing: '0.15em',
-              color: 'rgba(255,255,255,0.4)',
+              color: 'var(--rp-muted)',
             }}
           >
             Budi Santoso · 14:02
@@ -383,7 +381,7 @@ export function HeroMockup3D() {
             fontSize: '9px',
             textTransform: 'uppercase',
             letterSpacing: '0.2em',
-            color: 'rgba(255,255,255,0.4)',
+            color: 'var(--rp-muted)',
           }}
         >
           Waktu respon
@@ -396,10 +394,10 @@ export function HeroMockup3D() {
             fontWeight: 300,
             letterSpacing: '-0.04em',
             lineHeight: 1.05,
-            color: '#ffffff',
+            color: 'var(--rp-heading)',
           }}
         >
-          24<span style={{ color: '#3ee0a1' }}>s</span>
+          24<span style={{ color: 'var(--rp-jade)' }}>s</span>
         </div>
         <div
           style={{
@@ -408,7 +406,7 @@ export function HeroMockup3D() {
             fontSize: '9px',
             textTransform: 'uppercase',
             letterSpacing: '0.15em',
-            color: 'rgba(62,224,161,0.82)',
+            color: 'var(--rp-jade)',
           }}
         >
           Delegasi otomatis

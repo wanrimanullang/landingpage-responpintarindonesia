@@ -14,8 +14,8 @@ function EnterpriseServerVisual() {
     <svg viewBox="0 0 360 190" className="w-full" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="rp-ent-srv-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#3ee0a1" stopOpacity="0.32" />
-          <stop offset="1" stopColor="#3ee0a1" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--rp-jade)" stopOpacity="0.28" />
+          <stop offset="1" stopColor="var(--rp-jade)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -31,24 +31,24 @@ function EnterpriseServerVisual() {
             width="78"
             height="24"
             rx="12"
-            stroke="#ffffff"
-            strokeOpacity="0.16"
-            fill="#07090a"
+            stroke="var(--rp-svg-stroke)"
+            strokeOpacity="0.18"
+            fill="var(--rp-surface)"
           />
           <text
             x="16"
             y={item.y + 3}
             fontFamily="JetBrains Mono, ui-monospace, monospace"
             fontSize="9"
-            fill="#a7b0ac"
+            fill="var(--rp-mist)"
             letterSpacing="0.8"
           >
             {item.label}
           </text>
           <path
             d={`M82 ${item.y} C148 ${item.y} 154 90 212 90`}
-            stroke="#3ee0a1"
-            strokeOpacity="0.65"
+            stroke="var(--rp-jade)"
+            strokeOpacity="0.7"
             strokeWidth="1.2"
             className="rp-ent-flow"
           />
@@ -56,10 +56,10 @@ function EnterpriseServerVisual() {
       ))}
 
       {/* Junction node */}
-      <circle cx="212" cy="90" r="3.5" fill="#3ee0a1" />
+      <circle cx="212" cy="90" r="3.5" fill="var(--rp-jade)" />
 
       {/* 3-tier Dedicated Server Rack */}
-      <g stroke="#ffffff" strokeOpacity="0.22" fill="#07090a">
+      <g stroke="var(--rp-svg-stroke)" strokeOpacity="0.22" fill="var(--rp-surface)">
         <rect x="224" y="42" width="100" height="26" rx="6" />
         <rect x="224" y="77" width="100" height="26" rx="6" />
         <rect x="224" y="112" width="100" height="26" rx="6" />
@@ -68,9 +68,9 @@ function EnterpriseServerVisual() {
       {/* Rack horizontal slots & jade LEDs */}
       {[55, 90, 125].map((cy) => (
         <g key={cy}>
-          <circle cx="238" cy={cy} r="2.5" fill="#3ee0a1" />
-          <line x1="248" y1={cy} x2="294" y2={cy} stroke="#ffffff" strokeOpacity="0.16" />
-          <line x1="302" y1={cy} x2="314" y2={cy} stroke="#3ee0a1" strokeOpacity="0.5" />
+          <circle cx="238" cy={cy} r="2.5" fill="var(--rp-jade)" />
+          <line x1="248" y1={cy} x2="294" y2={cy} stroke="var(--rp-svg-stroke)" strokeOpacity="0.18" />
+          <line x1="302" y1={cy} x2="314" y2={cy} stroke="var(--rp-jade)" strokeOpacity="0.55" />
         </g>
       ))}
 
@@ -80,14 +80,14 @@ function EnterpriseServerVisual() {
         y="28"
         fontFamily="JetBrains Mono, ui-monospace, monospace"
         fontSize="8.5"
-        fill="#3ee0a1"
+        fill="var(--rp-jade)"
         letterSpacing="1.4"
       >
         DEDICATED · ID-JKT
       </text>
 
       {/* Dimension line: 99.9% UPTIME */}
-      <g stroke="#ffffff" strokeOpacity="0.2">
+      <g stroke="var(--rp-svg-stroke)" strokeOpacity="0.22">
         <line x1="224" y1="156" x2="324" y2="156" />
         <line x1="224" y1="152" x2="224" y2="160" />
         <line x1="324" y1="152" x2="324" y2="160" />
@@ -97,7 +97,7 @@ function EnterpriseServerVisual() {
         y="174"
         fontFamily="JetBrains Mono, ui-monospace, monospace"
         fontSize="8.5"
-        fill="#a7b0ac"
+        fill="var(--rp-mist)"
         letterSpacing="1.4"
       >
         99.9% UPTIME

@@ -1,0 +1,1657 @@
+/* ==========================================================================
+   Respon Pintar — Architectural Light & Dark Mode Theme System
+   Default theme: Architectural Light (:root / :root:not(.dark))
+   Dark theme: html.dark (preserves the original dark aesthetic)
+   ========================================================================== */
+
+:root {
+  /* Native browser UI color-scheme reflection (Modern Web Guidance) */
+  color-scheme: light dark;
+
+  /* Architectural Light Palette */
+  --rp-ink: #f8faf9;
+  --rp-bg: #f8faf9;
+  --rp-surface: #ffffff;
+  --rp-surface-subtle: #f1f5f3;
+  --rp-surface-hover: #edf3f0;
+  --rp-glass: rgba(255, 255, 255, 0.86);
+  --rp-glass-strong: rgba(255, 255, 255, 0.94);
+
+  --rp-heading: #0b1411;
+  --rp-text: #16241f;
+  --rp-text-soft: #31423c;
+  --rp-mist: #475550;
+  --rp-muted: #5c6b66;
+
+  --rp-border: rgba(11, 20, 17, 0.14);
+  --rp-border-strong: rgba(11, 20, 17, 0.22);
+  --rp-card-border: rgba(11, 20, 17, 0.18);
+  --rp-card-border-hover: rgba(20, 149, 111, 0.55);
+  --rp-grid-line: rgba(11, 20, 17, 0.045);
+  --rp-tick: rgba(11, 20, 17, 0.34);
+
+  /* Brand Emerald — WCAG AA accessible on light backgrounds */
+  --rp-jade: #0e8561;
+  --rp-jade-fill: #14956f;
+  --rp-jade-fill-hover: #0e7b5a;
+  --rp-jade-soft: rgba(20, 149, 111, 0.1);
+  --rp-jade-border: rgba(20, 149, 111, 0.32);
+
+  --rp-chip-bg: rgba(11, 20, 17, 0.05);
+  --rp-svg-stroke: #0b1411;
+  --rp-error: #dc2626;
+  --rp-modal-bg: #ffffff;
+
+  /* Update global shadcn/brand tokens for architectural porcelain tone */
+  --background: #f8faf9;
+  --foreground: #0b1411;
+  --card: #ffffff;
+  --card-foreground: #0b1411;
+  --popover: #ffffff;
+  --popover-foreground: #0b1411;
+  --secondary: #eef3f0;
+  --secondary-foreground: #0b1411;
+  --muted: #eef3f0;
+  --muted-foreground: #52615c;
+  --accent: #e5eee9;
+  --accent-foreground: #0b1411;
+  --border: rgba(11, 20, 17, 0.1);
+
+  accent-color: var(--rp-jade-fill);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root:not(.dark) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root.dark {
+  color-scheme: dark;
+}
+
+:root.dark {
+  --rp-ink: #07090a;
+  --rp-bg: #07090a;
+  --rp-surface: #0b0e0f;
+  --rp-surface-subtle: #111416;
+  --rp-surface-hover: #141918;
+  --rp-glass: rgba(11, 14, 15, 0.72);
+  --rp-glass-strong: rgba(13, 17, 18, 0.92);
+
+  --rp-heading: #ffffff;
+  --rp-text: #e9ebef;
+  --rp-text-soft: rgba(255, 255, 255, 0.74);
+  --rp-mist: #a7b0ac;
+  --rp-muted: rgba(255, 255, 255, 0.42);
+
+  --rp-border: rgba(255, 255, 255, 0.11);
+  --rp-border-strong: rgba(255, 255, 255, 0.18);
+  --rp-card-border: rgba(255, 255, 255, 0.12);
+  --rp-card-border-hover: rgba(62, 224, 161, 0.38);
+  --rp-grid-line: rgba(255, 255, 255, 0.035);
+  --rp-tick: rgba(255, 255, 255, 0.28);
+
+  --rp-jade: #3ee0a1;
+  --rp-jade-fill: #3ee0a1;
+  --rp-jade-fill-hover: #54ebb1;
+  --rp-jade-soft: rgba(62, 224, 161, 0.12);
+  --rp-jade-border: rgba(62, 224, 161, 0.32);
+
+  --rp-chip-bg: rgba(255, 255, 255, 0.06);
+  --rp-svg-stroke: #ffffff;
+  --rp-error: #f87171;
+  --rp-modal-bg: #0a0d0e;
+
+  accent-color: var(--rp-jade);
+}
+
+/* ==========================================================================
+   BASE APP SHELL & SELECTION
+   ========================================================================== */
+html,
+body {
+  background-color: var(--rp-bg);
+  color: var(--rp-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.rp-app-shell {
+  background-color: var(--rp-bg);
+  color: var(--rp-text);
+}
+
+.rp-app-shell ::selection {
+  background-color: var(--rp-jade-soft);
+  color: var(--rp-jade);
+}
+
+.rp-home-main {
+  background-color: var(--rp-bg);
+  color: var(--rp-text);
+}
+
+.rp-page-fallback {
+  background-color: var(--rp-bg);
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .jamie-root {
+  background-color: var(--rp-bg) !important;
+  color: var(--rp-text) !important;
+}
+
+:root:not(.dark) .jamie-root :where(h1, h2, h3, h4) {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .jamie-root .text-white,
+:root:not(.dark) .jamie-root .text-white :where(h1, h2, h3, h4) {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   THEME TOGGLE BUTTON IN NAVBAR
+   ========================================================================== */
+.rp-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid var(--rp-border-strong);
+  background-color: var(--rp-surface-subtle);
+  color: var(--rp-heading);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.rp-theme-toggle:hover {
+  border-color: var(--rp-jade-border);
+  background-color: var(--rp-jade-soft);
+  color: var(--rp-jade);
+}
+
+.rp-theme-toggle:focus-visible {
+  outline: 2px solid var(--rp-jade);
+  outline-offset: 2px;
+}
+
+:root.dark .rp-theme-toggle {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+:root.dark .rp-theme-toggle:hover {
+  background-color: rgba(62, 224, 161, 0.12);
+  border-color: rgba(62, 224, 161, 0.45);
+  color: #3ee0a1;
+}
+
+.rp-nav-mobile-divider {
+  height: 1px;
+  margin: 0.35rem 0.5rem;
+  background-color: var(--rp-border);
+}
+
+.rp-nav-mobile-theme {
+  width: 100%;
+  justify-content: flex-start;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   HERO MOCKUP 3D CHAT BUBBLES (BOTH MODES)
+   ========================================================================== */
+.rp-device-bubble-in {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.rp-device-bubble-out {
+  border: 1px solid rgba(62, 224, 161, 0.25);
+  background-color: rgba(62, 224, 161, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+:root:not(.dark) .rp-device-bubble-in {
+  background-color: #f1f5f3;
+  border: 1px solid rgba(11, 20, 17, 0.07);
+  color: #16241f;
+}
+
+:root:not(.dark) .rp-device-bubble-out {
+  border: 1px solid rgba(20, 149, 111, 0.25);
+  background-color: #ecfdf5;
+  color: #0b1411;
+}
+
+/* ==========================================================================
+   SCROLL TO TOP BUTTON (BOTH MODES)
+   ========================================================================== */
+.rp-scroll-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 45;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(11, 14, 15, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.rp-scroll-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.rp-scroll-top-btn:hover {
+  border-color: rgba(62, 224, 161, 0.55);
+  box-shadow: 0 0 28px -8px rgba(62, 224, 161, 0.55);
+}
+
+:root:not(.dark) .rp-scroll-top-btn {
+  border-color: rgba(11, 20, 17, 0.12);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--rp-heading);
+  box-shadow: 0 10px 28px -10px rgba(11, 20, 17, 0.22);
+}
+
+:root:not(.dark) .rp-scroll-top-btn:hover {
+  border-color: rgba(20, 149, 111, 0.5);
+  background-color: #ffffff;
+  box-shadow: 0 12px 28px -10px rgba(20, 149, 111, 0.35);
+}
+
+/* ==========================================================================
+   ARCHITECTURAL LIGHT MODE — SECTION VARIABLE SCOPES
+   ========================================================================== */
+:root:not(.dark) .rp-nav-header,
+:root:not(.dark) .rp-hero-section,
+:root:not(.dark) .rp-clients-section,
+:root:not(.dark) .rp-bento-section,
+:root:not(.dark) .rp-bp-section,
+:root:not(.dark) .rp-ent-wrap,
+:root:not(.dark) .rp-footer,
+:root:not(.dark) .rp-demo-backdrop,
+:root:not(.dark) .rp-privacy {
+  --rp-ink: #f8faf9;
+  --rp-modal-bg: #ffffff;
+  --rp-jade: #0e8561;
+  --rp-mist: #475550;
+  --rp-error: #dc2626;
+  color: var(--rp-heading);
+}
+
+/* ==========================================================================
+   1. FLOATING CAPSULE NAVBAR — LIGHT MODE
+   ========================================================================== */
+:root:not(.dark) .rp-nav-capsule {
+  border-color: rgba(11, 20, 17, 0.09);
+  background-color: rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 1px 2px rgba(11, 20, 17, 0.04),
+    0 14px 36px -18px rgba(11, 20, 17, 0.16);
+}
+
+:root:not(.dark) .rp-nav-capsule::before {
+  background: linear-gradient(90deg, transparent, rgba(20, 149, 111, 0.45), transparent);
+}
+
+:root:not(.dark) .rp-nav-brand {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-nav-brand-accent {
+  color: var(--rp-mist);
+}
+
+:root:not(.dark) .rp-nav-link {
+  color: var(--rp-text-soft);
+}
+
+:root:not(.dark) .rp-nav-link:hover {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-nav-cta {
+  background-color: var(--rp-jade-fill);
+  color: #ffffff;
+  box-shadow: 0 8px 24px -8px rgba(20, 149, 111, 0.55);
+}
+
+:root:not(.dark) .rp-nav-cta:hover {
+  background-color: var(--rp-jade-fill-hover);
+  color: #ffffff;
+}
+
+:root:not(.dark) .rp-nav-cta-circle {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+:root:not(.dark) .rp-nav-mobile-btn {
+  border-color: rgba(11, 20, 17, 0.12);
+  background-color: rgba(11, 20, 17, 0.03);
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-nav-mobile-drawer {
+  border-color: rgba(11, 20, 17, 0.1);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 48px -18px rgba(11, 20, 17, 0.2);
+}
+
+/* ==========================================================================
+   2. HERO SECTION & 3D MOCKUP — LIGHT MODE
+   ========================================================================== */
+:root:not(.dark) .rp-hero-section {
+  background-color: var(--rp-bg);
+}
+
+:root:not(.dark) .rp-hero-aurora-tr {
+  background: radial-gradient(closest-side, rgba(20, 149, 111, 0.14), transparent);
+}
+
+:root:not(.dark) .rp-hero-aurora-bl {
+  background: radial-gradient(closest-side, rgba(59, 130, 246, 0.07), transparent);
+}
+
+:root:not(.dark) .rp-hero-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--rp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rp-grid-line) 1px, transparent 1px);
+}
+
+:root:not(.dark) .rp-hero-grain {
+  opacity: 0.025;
+}
+
+:root:not(.dark) .rp-hero-badge {
+  border-color: rgba(11, 20, 17, 0.11);
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--rp-mist);
+  box-shadow: 0 2px 10px -4px rgba(11, 20, 17, 0.08);
+}
+
+:root:not(.dark) .rp-hero-badge:hover {
+  border-color: rgba(20, 149, 111, 0.45);
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-hero-badge-pill {
+  background-color: rgba(20, 149, 111, 0.12);
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-hero-h1 {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-hero-h1-accent {
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-hero-desc {
+  color: var(--rp-mist);
+}
+
+:root:not(.dark) .rp-hero-btn-primary {
+  background-color: var(--rp-jade-fill);
+  color: #ffffff;
+  box-shadow: 0 12px 32px -10px rgba(20, 149, 111, 0.55);
+}
+
+:root:not(.dark) .rp-hero-btn-primary:hover {
+  background-color: var(--rp-jade-fill-hover);
+  color: #ffffff;
+}
+
+:root:not(.dark) .rp-hero-btn-circle-dark {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+:root:not(.dark) .rp-hero-btn-secondary {
+  border-color: rgba(11, 20, 17, 0.16);
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-hero-btn-secondary:hover {
+  border-color: rgba(20, 149, 111, 0.45);
+  background-color: #ffffff;
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-hero-btn-circle-outline {
+  border-color: rgba(11, 20, 17, 0.16);
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-hero-btn-secondary:hover .rp-hero-btn-circle-outline {
+  border-color: rgba(20, 149, 111, 0.5);
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-hero-stats {
+  border-top-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-hero-stat + .rp-hero-stat {
+  border-left-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-hero-stat-val {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-hero-stat-label {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-hero-stage-glow {
+  background-color: rgba(20, 149, 111, 0.16);
+}
+
+:root:not(.dark) .rp-hero-device {
+  border-width: 2px;
+  border-color: var(--rp-card-border);
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 4px 10px rgba(11, 20, 17, 0.06),
+    0 32px 80px -24px rgba(11, 20, 17, 0.22);
+}
+
+:root:not(.dark) .rp-device-bar {
+  border-bottom-color: var(--rp-border);
+  background-color: #fafcfb;
+}
+
+:root:not(.dark) .rp-device-dots span {
+  background-color: rgba(11, 20, 17, 0.14);
+}
+
+:root:not(.dark) .rp-device-sidebar {
+  border-right-color: var(--rp-border);
+  background-color: #f8faf9;
+}
+
+:root:not(.dark) .rp-conv-item-active {
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(11, 20, 17, 0.06);
+}
+
+:root:not(.dark) .rp-typing-bubble {
+  background-color: rgba(20, 149, 111, 0.12);
+}
+
+:root:not(.dark) .rp-float-card-tl {
+  border-width: 1.5px;
+  border-color: var(--rp-card-border);
+  background-color: rgba(255, 255, 255, 0.97);
+  padding: 0.9rem 1.4rem 0.9rem 0.9rem;
+  box-shadow: 0 18px 44px -14px rgba(11, 20, 17, 0.22);
+}
+
+:root:not(.dark) .rp-float-card-br {
+  border-width: 1.5px;
+  border-color: rgba(20, 149, 111, 0.45);
+  background-color: rgba(255, 255, 255, 0.98);
+  padding: 1.15rem 1.45rem;
+  box-shadow: 0 18px 44px -14px rgba(20, 149, 111, 0.28);
+}
+
+/* ==========================================================================
+   3. CLIENTS & PARTNER MARQUEE — LIGHT MODE
+   ========================================================================== */
+:root:not(.dark) .rp-clients-section {
+  background-color: var(--rp-bg);
+  border-top-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-clients-aurora-tr {
+  background: radial-gradient(closest-side, rgba(20, 149, 111, 0.1), transparent);
+}
+
+:root:not(.dark) .rp-clients-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--rp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rp-grid-line) 1px, transparent 1px);
+}
+
+:root:not(.dark) .rp-clients-grain {
+  opacity: 0.025;
+}
+
+:root:not(.dark) .rp-clients-title {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-clients-eyebrow-line {
+  background-color: rgba(20, 149, 111, 0.65);
+}
+
+:root:not(.dark) .rp-marquee-block {
+  border-top-color: var(--rp-border);
+  border-bottom-color: var(--rp-border);
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+:root:not(.dark) .rp-marquee-rail-top {
+  border-bottom-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-marquee-cell {
+  border-right-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-marquee-cell:hover {
+  background-color: #ffffff;
+}
+
+:root:not(.dark) .rp-marquee-cell::before,
+:root:not(.dark) .rp-marquee-cell::after {
+  border-color: rgba(20, 149, 111, 0.65);
+}
+
+:root:not(.dark) .rp-marquee-img {
+  filter: brightness(0);
+  opacity: 0.52;
+}
+
+:root:not(.dark) .rp-marquee-cell:hover .rp-marquee-img {
+  opacity: 0.95;
+}
+
+:root:not(.dark) .rp-clients-footnote {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-clients-cta {
+  color: var(--rp-text-soft);
+}
+
+:root:not(.dark) .rp-clients-cta:hover {
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-clients-cta-line {
+  background-color: rgba(11, 20, 17, 0.2);
+}
+
+/* ==========================================================================
+   4. FEATURES BENTO GRID — LIGHT MODE
+   ========================================================================== */
+:root:not(.dark) .rp-bento-section {
+  background-color: var(--rp-bg);
+}
+
+:root:not(.dark) .rp-bento-aurora-top {
+  background: radial-gradient(closest-side, rgba(20, 149, 111, 0.12), transparent);
+}
+
+:root:not(.dark) .rp-bento-aurora-bottom {
+  background: radial-gradient(closest-side, rgba(59, 130, 246, 0.06), transparent);
+}
+
+:root:not(.dark) .rp-bento-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--rp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rp-grid-line) 1px, transparent 1px);
+}
+
+:root:not(.dark) .rp-bento-grain {
+  opacity: 0.025;
+}
+
+:root:not(.dark) .rp-bento-eyebrow-line {
+  background-color: rgba(20, 149, 111, 0.65);
+}
+
+:root:not(.dark) .rp-bento-eyebrow-count {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-bento-title {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-bento-accent-soft {
+  color: var(--rp-heading);
+}
+
+/* Stronger, bolder card presence across both modes */
+:root .rp-bento-card,
+:root .rp-bp-card {
+  border-width: 2px;
+  padding: 2.35rem;
+}
+
+@media (min-width: 768px) {
+  :root .rp-bento-card,
+  :root .rp-bp-card {
+    padding: 2.85rem;
+  }
+  :root .rp-bento-card-hero {
+    min-height: 490px;
+  }
+}
+
+:root .rp-ent-card {
+  border-width: 2px;
+  max-width: 76rem;
+}
+
+:root .rp-bento-ticks i,
+:root .rp-bp-ticks i,
+:root .rp-ent-ticks i {
+  width: 11px;
+  height: 11px;
+}
+
+:root .rp-bento-ticks i:nth-child(1),
+:root .rp-bp-ticks i:nth-child(1),
+:root .rp-ent-ticks i:nth-child(1) {
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+:root .rp-bento-ticks i:nth-child(2),
+:root .rp-bp-ticks i:nth-child(2),
+:root .rp-ent-ticks i:nth-child(2) {
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+:root .rp-bento-ticks i:nth-child(3),
+:root .rp-bp-ticks i:nth-child(3),
+:root .rp-ent-ticks i:nth-child(3) {
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+:root .rp-bento-ticks i:nth-child(4),
+:root .rp-bp-ticks i:nth-child(4),
+:root .rp-ent-ticks i:nth-child(4) {
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+:root.dark .rp-bento-card,
+:root.dark .rp-bp-card,
+:root.dark .rp-ent-card {
+  border-color: var(--rp-card-border);
+}
+
+:root.dark .rp-bento-card:hover,
+:root.dark .rp-bp-card:hover,
+:root.dark .rp-ent-card:hover {
+  border-color: var(--rp-card-border-hover);
+}
+
+:root:not(.dark) .rp-bento-card {
+  background-color: #ffffff;
+  border-color: var(--rp-card-border);
+  box-shadow:
+    0 2px 5px rgba(11, 20, 17, 0.05),
+    0 16px 36px -18px rgba(11, 20, 17, 0.14);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+:root:not(.dark) .rp-bento-card::before {
+  background: radial-gradient(
+    420px circle at var(--x, 50%) var(--y, 50%),
+    rgba(20, 149, 111, 0.1),
+    transparent 60%
+  );
+}
+
+:root:not(.dark) .rp-bento-card:hover {
+  border-color: var(--rp-card-border-hover);
+  box-shadow:
+    0 4px 10px rgba(20, 149, 111, 0.08),
+    0 22px 44px -18px rgba(20, 149, 111, 0.22);
+}
+
+:root:not(.dark) .rp-bento-ticks i {
+  border-color: var(--rp-tick);
+}
+
+:root:not(.dark) .rp-bento-numeral {
+  -webkit-text-stroke: 1px rgba(11, 20, 17, 0.07);
+}
+
+:root:not(.dark) .rp-card-top,
+:root:not(.dark) .rp-card-meta-right,
+:root:not(.dark) .rp-stat-label,
+:root:not(.dark) .rp-chart-times {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-live-indicator {
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-live-dot {
+  box-shadow: 0 0 8px rgba(20, 149, 111, 0.45);
+}
+
+:root:not(.dark) .rp-card-title-lg,
+:root:not(.dark) .rp-card-title-md,
+:root:not(.dark) .rp-stat-value {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-stat-value-jade {
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-stat-unit {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-stat-value-jade .rp-stat-unit {
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-tag-row {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-tag-pill {
+  border-color: rgba(11, 20, 17, 0.12);
+  background-color: #f8faf9;
+}
+
+:root:not(.dark) .rp-cmd-row {
+  border-color: rgba(11, 20, 17, 0.09);
+  background-color: #f8faf9;
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-cmd-row-active {
+  border-color: rgba(20, 149, 111, 0.4);
+  background-color: rgba(20, 149, 111, 0.08);
+  color: var(--rp-jade);
+  box-shadow: 0 8px 24px -14px rgba(20, 149, 111, 0.4);
+}
+
+:root:not(.dark) .rp-crm-avatar {
+  border-color: rgba(11, 20, 17, 0.14);
+  background-color: #f8faf9;
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-crm-line {
+  background: linear-gradient(
+    to right,
+    rgba(11, 20, 17, 0.08),
+    rgba(11, 20, 17, 0.2),
+    rgba(20, 149, 111, 0.7)
+  );
+}
+
+:root:not(.dark) .rp-crm-dot {
+  background-color: rgba(11, 20, 17, 0.25);
+}
+
+:root:not(.dark) .rp-stats-strip {
+  border-top-color: var(--rp-border);
+  border-bottom-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-stat-cell + .rp-stat-cell {
+  border-left-color: var(--rp-border);
+}
+
+/* ==========================================================================
+   5. INDUSTRY BLUEPRINTS (USE CASES) — LIGHT MODE
+   ========================================================================== */
+:root:not(.dark) .rp-bp-section {
+  background-color: var(--rp-bg);
+  border-top-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-bp-aurora-tl {
+  background: radial-gradient(closest-side, rgba(20, 149, 111, 0.11), transparent);
+}
+
+:root:not(.dark) .rp-bp-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--rp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rp-grid-line) 1px, transparent 1px);
+}
+
+:root:not(.dark) .rp-bp-grain {
+  opacity: 0.025;
+}
+
+:root:not(.dark) .rp-bp-eyebrow-line {
+  background-color: rgba(20, 149, 111, 0.65);
+}
+
+:root:not(.dark) .rp-bp-eyebrow-count {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-bp-title,
+:root:not(.dark) .rp-bp-stat-xl,
+:root:not(.dark) .rp-bp-stat-lg,
+:root:not(.dark) .rp-bp-card-title-lg,
+:root:not(.dark) .rp-bp-card-title-md {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-bp-card {
+  background-color: #ffffff;
+  border-color: var(--rp-card-border);
+  box-shadow:
+    0 2px 5px rgba(11, 20, 17, 0.05),
+    0 16px 36px -18px rgba(11, 20, 17, 0.14);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+:root:not(.dark) .rp-bp-card::after {
+  opacity: 0.65;
+  background-image:
+    linear-gradient(to right, rgba(11, 20, 17, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 20, 17, 0.035) 1px, transparent 1px);
+}
+
+:root:not(.dark) .rp-bp-card::before {
+  background: radial-gradient(
+    420px circle at var(--x, 50%) var(--y, 50%),
+    rgba(20, 149, 111, 0.1),
+    transparent 60%
+  );
+}
+
+:root:not(.dark) .rp-bp-card:hover {
+  border-color: var(--rp-card-border-hover);
+  box-shadow:
+    0 4px 10px rgba(20, 149, 111, 0.08),
+    0 22px 44px -18px rgba(20, 149, 111, 0.22);
+}
+
+:root:not(.dark) .rp-bp-ticks i {
+  border-color: var(--rp-tick);
+}
+
+:root:not(.dark) .rp-bp-code,
+:root:not(.dark) .rp-bp-stat-caption,
+:root:not(.dark) .rp-bp-tags,
+:root:not(.dark) .rp-bp-footer {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-bp-code-rule {
+  background-color: rgba(11, 20, 17, 0.18);
+}
+
+:root:not(.dark) .rp-bp-code-industry {
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-bp-points {
+  border-color: var(--rp-border);
+  background-color: var(--rp-border);
+  color: var(--rp-text-soft);
+}
+
+:root:not(.dark) .rp-bp-points li {
+  background-color: #f8faf9;
+}
+
+:root:not(.dark) .rp-bp-tag {
+  border-color: rgba(11, 20, 17, 0.12);
+  background-color: #f8faf9;
+}
+
+/* ==========================================================================
+   6. ENTERPRISE CTA & ARCHITECTURAL FOOTER — LIGHT MODE
+   ========================================================================== */
+:root:not(.dark) .rp-ent-wrap {
+  background-color: var(--rp-bg);
+}
+
+:root:not(.dark) .rp-ent-aurora {
+  background: radial-gradient(closest-side, rgba(20, 149, 111, 0.12), transparent);
+}
+
+:root:not(.dark) .rp-ent-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--rp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rp-grid-line) 1px, transparent 1px);
+}
+
+:root:not(.dark) .rp-ent-grain {
+  opacity: 0.025;
+}
+
+:root:not(.dark) .rp-ent-card {
+  background-color: #ffffff;
+  border-color: var(--rp-card-border);
+  box-shadow:
+    0 3px 8px rgba(11, 20, 17, 0.05),
+    0 24px 56px -24px rgba(11, 20, 17, 0.18);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+:root:not(.dark) .rp-ent-card::before {
+  background: radial-gradient(
+    480px circle at var(--x, 50%) var(--y, 50%),
+    rgba(20, 149, 111, 0.09),
+    transparent 60%
+  );
+}
+
+:root:not(.dark) .rp-ent-card:hover {
+  border-color: var(--rp-card-border-hover);
+  box-shadow:
+    0 6px 14px rgba(20, 149, 111, 0.09),
+    0 28px 60px -22px rgba(20, 149, 111, 0.24);
+}
+
+:root:not(.dark) .rp-ent-ticks i {
+  border-color: var(--rp-tick);
+}
+
+:root:not(.dark) .rp-ent-right {
+  border-top-color: var(--rp-border);
+  border-left-color: var(--rp-border);
+  background-color: #fafcfb;
+}
+
+:root:not(.dark) .rp-ent-eyebrow-line {
+  background-color: rgba(20, 149, 111, 0.65);
+}
+
+:root:not(.dark) .rp-ent-title {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-ent-btn-primary {
+  background-color: var(--rp-jade-fill);
+  color: #ffffff;
+  box-shadow: 0 12px 28px -10px rgba(20, 149, 111, 0.5);
+}
+
+:root:not(.dark) .rp-ent-btn-primary:hover {
+  background-color: var(--rp-jade-fill-hover);
+  box-shadow: 0 14px 32px -8px rgba(20, 149, 111, 0.6);
+}
+
+:root:not(.dark) .rp-ent-btn-secondary {
+  border-color: rgba(11, 20, 17, 0.16);
+  color: var(--rp-heading);
+  background-color: #ffffff;
+}
+
+:root:not(.dark) .rp-ent-btn-secondary:hover {
+  border-color: rgba(20, 149, 111, 0.5);
+  color: var(--rp-jade);
+  background-color: rgba(20, 149, 111, 0.05);
+}
+
+:root:not(.dark) .rp-ent-note {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-ent-contacts,
+:root:not(.dark) .rp-ent-contact-row {
+  border-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-ent-contact-row {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-ent-contact-label {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-footer {
+  background-color: #ffffff;
+  border-top-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-footer-status {
+  border-bottom-color: var(--rp-border);
+  background-color: #f8faf9;
+}
+
+:root:not(.dark) .rp-footer-status-inner {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-footer-brand-head {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-footer-logo-box {
+  border-color: rgba(11, 20, 17, 0.12);
+  background-color: #f8faf9;
+}
+
+:root:not(.dark) .rp-footer-badge-link {
+  border-color: rgba(11, 20, 17, 0.12);
+  background-color: #0b1411;
+}
+
+:root:not(.dark) .rp-footer-badge-link:hover {
+  border-color: var(--rp-jade-fill);
+}
+
+:root:not(.dark) .rp-footer-badge-soon {
+  border-color: rgba(11, 20, 17, 0.22);
+  background-color: #0b1411;
+  opacity: 0.55;
+}
+
+:root:not(.dark) .rp-footer-badge-soon-label,
+:root:not(.dark) .rp-footer-col-title,
+:root:not(.dark) .rp-footer-bottom-inner {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-footer-link {
+  color: var(--rp-text-soft);
+}
+
+:root:not(.dark) .rp-footer-link:hover,
+:root:not(.dark) .rp-footer-link-dim:hover,
+:root:not(.dark) .rp-footer-social-link:hover {
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-footer-link-dim {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-footer-address {
+  color: var(--rp-mist);
+}
+
+:root:not(.dark) .rp-footer-bottom {
+  border-top-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-footer-social-link {
+  color: var(--rp-text-soft);
+}
+
+:root:not(.dark) .rp-footer-wordmark {
+  -webkit-text-stroke: 1px rgba(11, 20, 17, 0.1);
+}
+
+:root:not(.dark) .rp-footer-wordmark-accent {
+  -webkit-text-stroke: 1px rgba(20, 149, 111, 0.42);
+}
+
+/* ==========================================================================
+   7. CHATBOT DEMO MODAL — LIGHT MODE
+   ========================================================================== */
+:root:not(.dark) .rp-demo-overlay {
+  background-color: rgba(11, 20, 17, 0.45);
+}
+
+:root:not(.dark) .rp-demo-dialog {
+  border-width: 2px;
+  border-color: var(--rp-card-border);
+  background-color: #ffffff;
+  box-shadow: 0 40px 100px -30px rgba(11, 20, 17, 0.3);
+}
+
+:root:not(.dark) .rp-demo-glow {
+  background: radial-gradient(closest-side, rgba(20, 149, 111, 0.1), transparent);
+}
+
+:root:not(.dark) .rp-demo-ticks i {
+  border-color: var(--rp-tick);
+}
+
+:root:not(.dark) .rp-demo-header,
+:root:not(.dark) .rp-demo-intro-col,
+:root:not(.dark) .rp-demo-sidebar,
+:root:not(.dark) .rp-demo-chat-head,
+:root:not(.dark) .rp-demo-composer {
+  border-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-demo-intro-col,
+:root:not(.dark) .rp-demo-sidebar {
+  background-color: #f8faf9;
+}
+
+:root:not(.dark) .rp-demo-live-pill {
+  border-color: var(--rp-jade-border);
+  background-color: var(--rp-jade-soft);
+}
+
+:root:not(.dark) .rp-demo-close {
+  border-color: rgba(11, 20, 17, 0.14);
+  color: var(--rp-mist);
+}
+
+:root:not(.dark) .rp-demo-close:hover {
+  border-color: rgba(11, 20, 17, 0.35);
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-demo-h2,
+:root:not(.dark) .rp-demo-h2-mobile {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-demo-perks,
+:root:not(.dark) .rp-demo-label,
+:root:not(.dark) .rp-demo-phone-prefix {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-demo-input {
+  border-bottom-color: rgba(11, 20, 17, 0.16);
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-demo-input::placeholder {
+  color: #94a39e;
+}
+
+:root:not(.dark) .rp-demo-phone-prefix {
+  border-bottom-color: rgba(11, 20, 17, 0.16);
+}
+
+:root:not(.dark) .rp-demo-chip {
+  border-color: rgba(11, 20, 17, 0.14);
+  color: var(--rp-text-soft);
+  background-color: #ffffff;
+}
+
+:root:not(.dark) .rp-demo-chip:hover {
+  border-color: rgba(20, 149, 111, 0.45);
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-demo-chip.is-on {
+  border-color: var(--rp-jade-fill);
+  background-color: rgba(20, 149, 111, 0.1);
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-demo-submit-btn {
+  background-color: var(--rp-jade-fill);
+  color: #ffffff;
+  box-shadow: 0 10px 28px -10px rgba(20, 149, 111, 0.5);
+}
+
+:root:not(.dark) .rp-demo-submit-btn:hover:not(:disabled) {
+  background-color: var(--rp-jade-fill-hover);
+  color: #ffffff;
+}
+
+:root:not(.dark) .rp-demo-submit-circle {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+:root:not(.dark) .rp-demo-ind-btn {
+  border-left-color: rgba(11, 20, 17, 0.1);
+  color: var(--rp-mist);
+}
+
+:root:not(.dark) .rp-demo-ind-btn:hover {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-demo-ind-btn.is-on {
+  color: var(--rp-heading);
+  font-weight: 500;
+  border-left-color: var(--rp-jade-fill);
+}
+
+:root:not(.dark) .rp-demo-ind-num {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-demo-ai-avatar {
+  border-color: var(--rp-jade-border);
+  background-color: var(--rp-jade-soft);
+}
+
+:root:not(.dark) .rp-demo-msg-bot,
+:root:not(.dark) .rp-demo-typing {
+  background-color: #f1f5f3;
+  color: var(--rp-text);
+}
+
+:root:not(.dark) .rp-demo-msg-user {
+  border-color: rgba(20, 149, 111, 0.25);
+  background-color: #ecfdf5;
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-demo-composer-input {
+  border-color: rgba(11, 20, 17, 0.14);
+  background-color: #f8faf9;
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-demo-composer-input::placeholder {
+  color: #94a39e;
+}
+
+:root:not(.dark) .rp-demo-send-btn {
+  background-color: var(--rp-jade-fill);
+  color: #ffffff;
+}
+
+:root:not(.dark) .rp-demo-send-btn:hover:not(:disabled) {
+  background-color: var(--rp-jade-fill-hover);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   8. PRIVACY EDITORIAL PAGE — LIGHT MODE
+   ========================================================================== */
+:root:not(.dark) .rp-privacy {
+  background-color: var(--rp-bg);
+}
+
+:root:not(.dark) .rp-read-bar-wrap {
+  background-color: rgba(11, 20, 17, 0.06);
+}
+
+:root:not(.dark) .rp-privacy-aurora {
+  background: radial-gradient(closest-side, rgba(20, 149, 111, 0.12), transparent);
+}
+
+:root:not(.dark) .rp-privacy-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--rp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rp-grid-line) 1px, transparent 1px);
+}
+
+:root:not(.dark) .rp-privacy-grain {
+  opacity: 0.025;
+}
+
+:root:not(.dark) .rp-privacy-eyebrow-line {
+  background-color: rgba(20, 149, 111, 0.65);
+}
+
+:root:not(.dark) .rp-privacy-h1,
+:root:not(.dark) .rp-summary-cell-title,
+:root:not(.dark) .rp-doc-h2,
+:root:not(.dark) .rp-sec3-val {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-privacy-meta,
+:root:not(.dark) .rp-privacy-meta-cell,
+:root:not(.dark) .rp-doc-section,
+:root:not(.dark) .rp-doc-points li,
+:root:not(.dark) .rp-privacy-contact-rows,
+:root:not(.dark) .rp-privacy-contact-row {
+  border-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-privacy-meta dt,
+:root:not(.dark) .rp-summary-label,
+:root:not(.dark) .rp-toc-title,
+:root:not(.dark) .rp-doc-h3,
+:root:not(.dark) .rp-sec3-label,
+:root:not(.dark) .rp-privacy-contact-key {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .rp-privacy-meta dd,
+:root:not(.dark) .rp-privacy-contact-row {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-summary-card,
+:root:not(.dark) .rp-privacy-contact {
+  border-width: 2px;
+  border-color: var(--rp-card-border);
+  background-color: #ffffff;
+  padding: 2.35rem;
+  box-shadow:
+    0 2px 5px rgba(11, 20, 17, 0.05),
+    0 16px 36px -18px rgba(11, 20, 17, 0.14);
+}
+
+@media (min-width: 768px) {
+  :root:not(.dark) .rp-summary-card,
+  :root:not(.dark) .rp-privacy-contact {
+    padding: 2.85rem;
+  }
+}
+
+:root:not(.dark) .rp-print-btn {
+  border-color: rgba(11, 20, 17, 0.16);
+  color: var(--rp-text-soft);
+}
+
+:root:not(.dark) .rp-print-btn:hover {
+  border-color: var(--rp-jade-fill);
+  color: var(--rp-jade);
+}
+
+:root:not(.dark) .rp-summary-grid,
+:root:not(.dark) .rp-sec3-grid {
+  border-color: var(--rp-border);
+  background-color: var(--rp-border);
+}
+
+:root:not(.dark) .rp-summary-cell,
+:root:not(.dark) .rp-sec3-cell {
+  background-color: #f8faf9;
+}
+
+:root:not(.dark) .rp-toc-mobile {
+  border-color: var(--rp-border);
+  background-color: #ffffff;
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-toc-link {
+  border-left-color: rgba(11, 20, 17, 0.12);
+  color: var(--rp-mist);
+}
+
+:root:not(.dark) .rp-toc-link:hover,
+:root:not(.dark) .rp-toc-link.is-active {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .rp-doc-points li {
+  color: var(--rp-text-soft);
+}
+
+:root:not(.dark) .rp-doc-inline-link {
+  color: var(--rp-heading);
+  text-decoration-color: rgba(20, 149, 111, 0.55);
+}
+
+:root:not(.dark) .rp-doc-quote {
+  color: var(--rp-heading);
+}
+
+/* ==========================================================================
+   9. SUBPAGES (TERMS, DELETE ACCOUNT, DEMO-SCROLL, LEGACY LANDING CLASSES)
+   Cleanly remap hardcoded dark arbitrary utilities when html is in Light Mode
+   ========================================================================== */
+:root:not(.dark) .landing-subpage,
+:root:not(.dark) main.bg-\[\#0B0C0E\],
+:root:not(.dark) div.bg-\[\#0B0C0E\] {
+  background-color: var(--rp-bg) !important;
+  color: var(--rp-text) !important;
+}
+
+:root:not(.dark) .chrome-text {
+  background: linear-gradient(180deg, #0b1411 0%, #243831 55%, #0e8561 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root:not(.dark) .bg-\[\#111214\],
+:root:not(.dark) .bg-\[\#111214\]\/90 {
+  background-color: #ffffff !important;
+  border-width: 2px !important;
+  border-color: var(--rp-card-border) !important;
+  box-shadow:
+    0 2px 5px rgba(11, 20, 17, 0.05),
+    0 16px 36px -18px rgba(11, 20, 17, 0.14) !important;
+}
+
+:root:not(.dark) .bg-card.border,
+:root:not(.dark) .bg-card.border-border {
+  border-width: 2px;
+  border-color: var(--rp-card-border);
+  box-shadow:
+    0 2px 5px rgba(11, 20, 17, 0.05),
+    0 14px 32px -18px rgba(11, 20, 17, 0.13);
+}
+
+:root:not(.dark) .bg-\[\#16181D\],
+:root:not(.dark) .bg-\[\#16181D\]\/80,
+:root:not(.dark) .bg-\[\#16181D\]\/60 {
+  background-color: #f3f7f5 !important;
+}
+
+:root:not(.dark) input.bg-\[\#16181D\],
+:root:not(.dark) select.bg-\[\#16181D\],
+:root:not(.dark) textarea.bg-\[\#16181D\],
+:root:not(.dark) option.bg-\[\#16181D\] {
+  background-color: #ffffff !important;
+  color: var(--rp-heading) !important;
+}
+
+:root:not(.dark) input.bg-\[\#0B0C0E\] {
+  background-color: #ffffff !important;
+  border-color: rgba(11, 20, 17, 0.25) !important;
+}
+
+:root:not(.dark) .text-\[\#E9EBEF\] {
+  color: var(--rp-heading) !important;
+}
+
+:root:not(.dark) .text-\[\#AEB4BD\] {
+  color: var(--rp-mist) !important;
+}
+
+:root:not(.dark) .text-\[\#636B76\] {
+  color: var(--rp-muted) !important;
+}
+
+:root:not(.dark) .text-\[\#8FE3B0\] {
+  color: var(--rp-jade) !important;
+}
+
+:root:not(.dark) .bg-\[\#8FE3B0\] {
+  background-color: var(--rp-jade-fill) !important;
+}
+
+:root:not(.dark) .bg-\[\#8FE3B0\]\/10,
+:root:not(.dark) .bg-\[\#8FE3B0\]\/15 {
+  background-color: rgba(20, 149, 111, 0.1) !important;
+}
+
+:root:not(.dark) .border-\[\#8FE3B0\]\/20,
+:root:not(.dark) .border-\[\#8FE3B0\]\/30 {
+  border-color: rgba(20, 149, 111, 0.3) !important;
+}
+
+:root:not(.dark) .border-\[\#0B0C0E\] {
+  border-color: #ffffff !important;
+}
+
+:root:not(.dark) .border-\[rgba\(244\,245\,247\,0\.06\)\],
+:root:not(.dark) .border-\[rgba\(244\,245\,247\,0\.08\)\],
+:root:not(.dark) .border-\[rgba\(244\,245\,247\,0\.12\)\],
+:root:not(.dark) .border-\[rgba\(244\,245\,247\,0\.2\)\],
+:root:not(.dark) .border-white\/10 {
+  border-color: rgba(11, 20, 17, 0.1) !important;
+}
+
+:root:not(.dark) .hover\:border-\[rgba\(244\,245\,247\,0\.16\)\]:hover,
+:root:not(.dark) .hover\:border-\[rgba\(244\,245\,247\,0\.2\)\]:hover {
+  border-color: rgba(20, 149, 111, 0.35) !important;
+}
+
+:root:not(.dark) .hover\:bg-white\/5:hover,
+:root:not(.dark) .hover\:bg-white\/\[0\.02\]:hover {
+  background-color: rgba(11, 20, 17, 0.03) !important;
+}
+
+/* Primary light-surface button on dark pages -> Emerald CTA in Light Mode */
+:root:not(.dark) .bg-\[\#E9EBEF\] {
+  background-color: var(--rp-jade-fill) !important;
+  color: #ffffff !important;
+  border-color: var(--rp-jade-fill) !important;
+}
+
+:root:not(.dark) .bg-\[\#E9EBEF\]:hover {
+  background-color: var(--rp-jade-fill-hover) !important;
+}
+
+:root:not(.dark) .bg-\[\#E9EBEF\] .text-\[\#0B0C0E\] {
+  color: #ffffff !important;
+}
+
+/* Delete Account Red Warning Banner — accessible Light Mode surface */
+:root:not(.dark) .bg-red-950\/20 {
+  background-color: #fef2f2 !important;
+  border-color: #fecaca !important;
+  box-shadow: 0 8px 24px -16px rgba(220, 38, 38, 0.18) !important;
+}
+
+:root:not(.dark) .text-red-200 {
+  color: #991b1b !important;
+}
+
+:root:not(.dark) .text-red-300\/80 {
+  color: #b91c1c !important;
+}
+
+:root:not(.dark) .text-red-400 {
+  color: #dc2626 !important;
+}
+
+/* Legacy landing-* and panel-jamie helpers */
+:root:not(.dark) .landing-card,
+:root:not(.dark) .panel-jamie {
+  background: #ffffff;
+  border-width: 2px;
+  border-color: var(--rp-card-border);
+  padding: 28px;
+  box-shadow:
+    0 2px 5px rgba(11, 20, 17, 0.05),
+    0 16px 36px -18px rgba(11, 20, 17, 0.14);
+}
+
+:root:not(.dark) .landing-section,
+:root:not(.dark) .landing-hero,
+:root:not(.dark) .landing-card-header,
+:root:not(.dark) .landing-stats-grid {
+  border-color: var(--rp-border);
+}
+
+:root:not(.dark) .landing-stat-value,
+:root:not(.dark) .text-display,
+:root:not(.dark) .text-editorial {
+  color: var(--rp-heading);
+}
+
+:root:not(.dark) .landing-stat-label {
+  color: var(--rp-mist);
+}
+
+:root:not(.dark) .landing-stat-sub {
+  color: var(--rp-muted);
+}
+
+:root:not(.dark) .landing-section-label {
+  color: var(--rp-jade);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY READABILITY — MONOSPACE LABELS, EYEBROWS & MICRO-META
+   Bump 9px–11px monospace labels up to crisp 11.5px–13.5px across both modes
+   ========================================================================== */
+:root .rp-bp-code,
+:root .rp-card-top,
+:root .rp-clients-eyebrow,
+:root .rp-bento-eyebrow,
+:root .rp-bp-eyebrow,
+:root .rp-ent-eyebrow,
+:root .rp-demo-eyebrow,
+:root .rp-privacy-eyebrow,
+:root .rp-summary-label,
+:root .rp-doc-sec-num,
+:root .rp-doc-h3 {
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+:root .rp-card-meta-right,
+:root .rp-clients-cta,
+:root .rp-toc-list {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+:root .rp-hero-badge,
+:root .rp-clients-footnote,
+:root .rp-tag-row,
+:root .rp-stat-label,
+:root .rp-bp-stat-caption,
+:root .rp-bp-tags,
+:root .rp-bp-footer,
+:root .rp-ent-note,
+:root .rp-ent-contact-label,
+:root .rp-footer-status-inner,
+:root .rp-footer-col-title,
+:root .rp-demo-steps,
+:root .rp-demo-perks,
+:root .rp-demo-label,
+:root .rp-privacy-meta,
+:root .rp-print-btn,
+:root .rp-toc-title,
+:root .rp-sec3-label,
+:root .rp-privacy-contact-key {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:root .rp-bp-stat-caption {
+  max-width: 10.5rem;
+}
+
+:root .rp-hero-stat-label,
+:root .rp-chart-times,
+:root .rp-footer-bottom-inner,
+:root .rp-demo-ind-num {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+:root .rp-demo-live-pill,
+:root .rp-footer-badge-soon-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   FORCED COLORS / HIGH CONTRAST ACCESSIBILITY FALLBACK
+   ========================================================================== */
+@media (forced-colors: active) {
+  .rp-theme-toggle,
+  .rp-nav-capsule,
+  .rp-bento-card,
+  .rp-bp-card,
+  .rp-ent-card,
+  .rp-demo-dialog {
+    border: 1px solid CanvasText;
+  }
+}
