@@ -276,8 +276,22 @@ export function Footer() {
               LinkedIn
             </a>
             <a href="#" className="rp-footer-social-link">X</a>
-            <a href="#" className="rp-footer-social-link">Instagram</a>
-            <a href="#" className="rp-footer-social-link">Facebook</a>
+            <a
+              href="https://www.instagram.com/responpintar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rp-footer-social-link"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61579004443551"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rp-footer-social-link"
+            >
+              Facebook
+            </a>
             <a href="#" className="rp-footer-social-link">YouTube</a>
           </div>
         </div>
