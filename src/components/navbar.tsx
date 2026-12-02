@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import { useChatbotDemoModal } from '../context/chatbot-demo-context';
@@ -22,6 +22,22 @@ export function Navbar(props: NavbarProps = {}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const isDark = activeTheme === 'dark';
   const isEn = locale === 'en';
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileOpen]);
 
   const copy = {
     navLabel: isEn ? 'Main navigation' : 'Navigasi utama',
@@ -63,7 +79,7 @@ export function Navbar(props: NavbarProps = {}) {
       <nav id="nav" className="rp-nav-capsule" aria-label={copy.navLabel}>
         {/* Brand */}
         <Link to="/" className="rp-nav-brand">
-          <svg viewBox="0 0 32 32" style={{ width: '32px', height: '32px' }} fill="none" aria-hidden="true">
+          <svg viewBox="0 0 32 32" className="rp-nav-brand-icon" fill="none" aria-hidden="true">
             <path
               d="M6 5h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"
               stroke="var(--rp-jade)"
@@ -97,7 +113,7 @@ export function Navbar(props: NavbarProps = {}) {
         </div>
 
         {/* Right Actions */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="rp-nav-actions">
           <button
             type="button"
             onClick={toggleLocale}
@@ -124,7 +140,7 @@ export function Navbar(props: NavbarProps = {}) {
             href="https://crm.responpintar.com/auth/login"
             target="_blank"
             rel="noopener noreferrer"
-            className="rp-nav-cta"
+            className="rp-nav-cta rp-nav-cta-desktop"
           >
             <span>{copy.cta}</span>
             <span className="rp-nav-cta-circle" aria-hidden="true">&rarr;</span>
@@ -191,6 +207,16 @@ export function Navbar(props: NavbarProps = {}) {
             {isDark ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
             <span>{copy.mobileThemeText}</span>
           </button>
+          <a
+            href="https://crm.responpintar.com/auth/login"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            className="rp-nav-cta rp-nav-mobile-cta"
+          >
+            <span>{copy.cta}</span>
+            <span className="rp-nav-cta-circle" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       )}
     </header>
